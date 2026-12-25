@@ -1,0 +1,37 @@
+# Uses the published version the way the README tells people to, on a throwaway branch.
+name: Release check
+
+on:
+  push:
+    tags: [v1]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SCRATCH: garland-release-check-${{ github.run_id }}
+  REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+
+jobs:
+  published:
+    if: github.event.repository.fork == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make a throwaway branch
+        run: |
+          mkdir scratch && cd scratch && git init -q -b "$SCRATCH"
+          printf '# A project\n\nOnly text, no pictures.\n' > README.md
+          printf '# Ein Projekt\r\n\r\nNur Text' > README.de.md
+          git config core.autocrlf false
+          git add -A
+          git -c user.name=release-check -c user.email=release-check@users.noreply.github.com commit -qm "Release check"
+          git push -q "$REMOTE" "$SCRATCH"
+      - uses: ihworker/readme-garland@v1
+        with: { look: evergreen, date: 2026-12-25, branch: "${{ env.SCRATCH }}" }
+      - run: cd scratch && git pull -q "$REMOTE" "$SCRATCH" && grep -c "Merry Christmas" README.md && grep -c "Frohe Weihnachten" README.de.md
+      - uses: ihworker/readme-garland@v1
+        with: { look: evergreen, date: 2027-03-01, branch: "${{ env.SCRATCH }}" }
+      - run: cd scratch && git pull -q "$REMOTE" "$SCRATCH" && test "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "$(git rev-list --max-parents=0 HEAD)^{tree}")" && echo "Every byte is back" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        run: git -C scratch push -q "$REMOTE" --delete "$SCRATCH"

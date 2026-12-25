@@ -69,7 +69,7 @@ jobs:
   garland:
     runs-on: ubuntu-latest
     steps:
-      - uses: ihworker/readme-garland@main
+      - uses: ihworker/readme-garland@v1
         with:
           look: evergreen
           date: ${{ inputs.date }}
