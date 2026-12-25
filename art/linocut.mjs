@@ -1,18 +1,22 @@
 // Linocut: Halloween carved in black and bone with one ghostly green. A crooked house, bats, a cat that blinks.
-import { RAIN, RAIN_MOVES, fallingIn, n, picture, rng, sheet } from "./lib.mjs";
+import { RAIN, RAIN_MOVES, along, clock, dip, n, picture, rng, sheet, swing } from "./lib.mjs";
 
+const { cycle, fallingIn } = clock(0.1);
 const PALETTE = {
   light: { ink: "#17151f", cut: "#ffffff", glow: "#a9c93a", glow2: "#dfe98a", text: "#17151f", moon: "#e9e4d2", moonCut: "#cfc8ae", mist: "#7f8a96", pump: "#3d3a4c", hill2: "#3a3748" },
   dark: { ink: "#3d4559", cut: "#0d1117", glow: "#c4e04a", glow2: "#f0f7a8", text: "#eee9d8", moon: "#eee9d8", moonCut: "#cdc6ac", mist: "#8d99a8", night: true, pump: "#5a6480", hill2: "#272d3b" },
 };
-const MOTION = `${RAIN_MOVES}
-.bat{animation:bat 19s linear infinite}@keyframes bat{0%{transform:translate(0,0)}25%{transform:translate(46px,-16px)}50%{transform:translate(12px,-26px)}75%{transform:translate(-38px,-8px)}100%{transform:translate(0,0)}}.v1{animation-delay:-6s;animation-duration:23s}.v2{animation-delay:-13s;animation-duration:16s}
-.flap{animation:flap .42s ease-in-out infinite alternate}@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
-.web{animation:web 7s ease-in-out infinite}@keyframes web{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}.line{animation:line 7s ease-in-out infinite}@keyframes line{0%,100%{transform:scaleY(1)}50%{transform:scaleY(var(--s))}}
-.blink{animation:blink 6s steps(1) infinite}.k1{animation-delay:-2.3s}.k2{animation-delay:-4.1s}@keyframes blink{0%,91%{opacity:1}92%,96%{opacity:0}97%{opacity:1}}
-.glim{animation:glim 3.4s ease-in-out infinite}.g1{animation-delay:-1.1s}.g2{animation-delay:-2.2s}@keyframes glim{0%,100%{opacity:1}45%{opacity:.62}60%{opacity:.9}}
-.fog{animation:fog 26s ease-in-out infinite}.o1{animation-duration:33s;animation-delay:-12s}@keyframes fog{0%,100%{transform:translateX(-18px)}50%{transform:translateX(22px)}}
-.tailc{animation:tailc 4.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}@keyframes tailc{0%,100%{transform:rotate(0)}50%{transform:rotate(11deg)}}`;
+const MOTION = [
+  RAIN_MOVES,
+  cycle("bat", 20, 100, (t) => `transform:translate(${n(40 * swing(t), 1)}px,${n(-13 * (1 - Math.cos(t * 2 * Math.PI)), 1)}px)`, { variants: { v1: 0.3, v2: 0.65 } }),
+  cycle("flap", 0.6, 3, (t) => `transform:scaleY(${[1, 0.62, 0.35][Math.round(t * 3)]})`),
+  cycle("web", 7, 35, (t) => `transform:translateY(${n(22 * dip(t), 1)}px)`),
+  cycle("line", 7, 35, (t) => `transform:scaleY(calc(1 + (var(--s) - 1)*${n(dip(t), 3)}))`),
+  cycle("blink", 6, 20, (t) => `opacity:${t >= 0.9 && t < 0.95 ? 0 : 1}`, { variants: { k1: 0.35, k2: 0.65 } }),
+  cycle("glim", 4, 10, (t) => `opacity:${n(along([[0, 1], [0.45, 0.62], [0.6, 0.9], [1, 1]])(t), 2)}`, { variants: { g1: 0.3, g2: 0.6 } }),
+  cycle("fog", 20, 50, (t) => `transform:translateX(${n(20 * swing(t), 1)}px)`, { variants: { o1: 0.4 } }),
+  cycle("tailc", 4, 10, (t) => `transform:rotate(${n(11 * dip(t), 1)}deg)`).replace("{", "{transform-box:fill-box;transform-origin:0% 100%;"),
+].join("\n");
 
 const defs = (p) => `<g id="wing"><path d="M0-1C4-7 8-8 12-7 13-11 18-14 25-14 22-11 21-8 22-4 18-6 15-4 14 0 11-3 7-2 5 3 3 1 1 1 0 3Z"/></g>
 <g id="bat"><g class="flap"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/></g><path d="M-2.600-5-2-1.500V4Q0 8 2 4V-1.500L2.600-5 .9-3H-.9Z"/></g>

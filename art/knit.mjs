@@ -1,7 +1,8 @@
 // Knit: everything is worked in stitches. Lettering, reindeer and snow live on one stitch grid,
 // so the scene moves the way a pattern would: one stitch at a time.
-import { FALL, RAIN, RAIN_MOVES, fallingIn, n, picture, rng, sheet } from "./lib.mjs";
+import { RAIN, RAIN_MOVES, clock, n, picture, rng, sheet, swing } from "./lib.mjs";
 
+const { trip, cycle, fallingIn } = clock(0.1);
 const PALETTE = {
   light: { r: "#b3202f", d: "#8c1523", w: "#f8f5ef", g: "#1f6148", y: "#e3b23c", b: "#27507a", k: "#3a2a2a", s: "#efc3a4", i: "#cfe0ec", n: "#6d4630", ground: "r", field: "g", tree: { g: "w", w: "r" }, cord: "#9a7b57", cordLit: "#d9c19b", shadow: 0.2 },
   dark: { r: "#c23340", d: "#8f2130", w: "#f1ede4", g: "#2f7d5f", y: "#e8bd52", b: "#23416f", k: "#1b1a22", s: "#efc3a4", i: "#7fa6cf", n: "#7d5439", ground: "b", field: "b", tree: {}, cord: "#a88b66", cordLit: "#e2cda9", shadow: 0.45 },
@@ -10,20 +11,35 @@ const PALETTE = {
 /** Stitch size: width, height, and how deep the V dips. */
 const GAUGE = { wide: [5, 4, 2.5], narrow: [4, 3.2, 2] };
 
-/** Colour chart to paths. Every stitch is a chevron, so neighbours close up without seams. */
+/**
+ * Colour chart to paths. Every stitch is a chevron, so neighbours close up without seams. The most
+ * common colour of a full chart is laid down once as a plain sheet, and equal rows are joined, so
+ * the browser draws hundreds of shapes instead of thousands.
+ */
 function chart(cols, rows, color, [W, H, D], p) {
-  const runs = {};
-  for (let y = 0; y < rows; y++)
+  const cells = Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) => color(x, y))), count = {};
+  let full = true;
+  for (const c of cells.flat()) if (c) count[c] = (count[c] ?? 0) + 1; else full = false;
+  const base = full ? Object.keys(count).sort((a, b) => count[b] - count[a])[0] : null;
+  const runs = {}, open = new Map();
+  for (let y = 0; y < rows; y++) {
+    const next = new Map();
     for (let x = 0; x < cols; ) {
-      const c = color(x, y);
+      const c = cells[y][x];
       let len = 1;
-      while (x + len < cols && color(x + len, y) === c) len++;
-      if (c) (runs[c] ??= []).push([x, y, len]);
+      while (x + len < cols && cells[y][x + len] === c) len++;
+      if (c && c !== base) {
+        const key = `${c}:${x}:${len}`, above = open.get(key);
+        if (above) { above[3]++; next.set(key, above); } else { const run = [x, y, len, 1]; (runs[c] ??= []).push(run); next.set(key, run); }
+      }
       x += len;
     }
+    open.clear();
+    next.forEach((v, k) => open.set(k, v));
+  }
   const down = `l${n(W / 2)} ${n(D)} ${n(W / 2)}-${n(D)}`, up = `l-${n(W / 2)} ${n(D)}-${n(W / 2)}-${n(D)}`;
-  return Object.entries(runs).map(([c, list]) =>
-    `<path d="${list.map(([x, y, len]) => `M${n(x * W)} ${n(y * H)}${down.repeat(len)}v${n(H)}${up.repeat(len)}z`).join("")}" fill="${p[c]}" stroke="${p[c]}" stroke-width=".35"/>`).join("");
+  return (base ? `<path d="M0 0H${n(cols * W)}V${n(rows * H + D)}H0Z" fill="${p[base]}"/>` : "") + Object.entries(runs).map(([c, list]) =>
+    `<path d="${list.map(([x, y, len, tall]) => `M${n(x * W)} ${n(y * H)}${down.repeat(len)}v${n(H * tall)}${up.repeat(len)}z`).join("")}" fill="${p[c]}" stroke="${p[c]}" stroke-width=".35"/>`).join("");
 }
 
 const sprite = (art) => { const rows = art.replace(/^\n|\n$/g, "").split("\n"); return { rows, w: Math.max(...rows.map((l) => l.length)), h: rows.length }; };
@@ -152,17 +168,16 @@ function fringe(r, x, y, len, count, gap, dir, colors, p) {
 }
 
 const STILL = `${RAIN}.go{transform:translateX(var(--rest))}.l1,.l2,.x0,.x1{opacity:0}`;
-const MOTION = `.z{animation:z 5.500s ease-in-out infinite;transform-origin:0 0}.z1{animation-duration:6.400s;animation-delay:-2s}.z2{animation-duration:5.900s;animation-delay:-3.700s}.z3{animation-duration:6.900s;animation-delay:-1.200s}
-.f{animation:f linear infinite}.go{animation:go var(--d) steps(var(--n)) infinite}
-.l0{animation:l .54s steps(1) infinite}.l1{animation:l .54s steps(1) -.18s infinite}.l2{animation:l .54s steps(1) -.36s infinite}
-.e{animation:e 3.600s ease-in-out infinite}.e1{animation-delay:-1.200s}.e2{animation-delay:-2.400s}${RAIN_MOVES}
-@keyframes z{0%,100%{transform:rotate(-2.200deg)}50%{transform:rotate(2.200deg)}}
-@keyframes f{from{transform:translateY(var(--a))}to{transform:translateY(var(--b))}}
-@keyframes go{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
-.x0{animation:x0 var(--t) steps(1) infinite}.x1{animation:x1 var(--t) steps(1) infinite}.x2{animation:x2 var(--t) steps(1) infinite}@keyframes x0{0%{opacity:1}14%,100%{opacity:0}}@keyframes x1{0%{opacity:0}14%{opacity:1}30%,100%{opacity:0}}@keyframes x2{0%{opacity:0}30%{opacity:1}74%,100%{opacity:0}}
-.y0{animation:y 5s steps(1) infinite}.y1{animation:y 7s steps(1) -3s infinite}@keyframes y{0%,70%{opacity:1}71%,92%{opacity:.25}93%{opacity:1}}
-@keyframes l{0%{opacity:1}33.300%,100%{opacity:0}}
-@keyframes e{0%,100%{opacity:.4}50%{opacity:.08}}`.replace(/(\.\d)00/g, "$1");
+const FRAME = (from, to) => (t) => `opacity:${t >= from && t < to ? 1 : 0}`;
+const MOTION = [
+  cycle("z", 6, 20, (t) => `transform:rotate(${n(2.2 * swing(t), 2)}deg)`, { variants: { z1: 0.25, z2: 0.5, z3: 0.75 } }),
+  ".f{animation-name:f}@keyframes f{from{transform:translateY(var(--a))}to{transform:translateY(var(--b))}}.go{animation-name:go}@keyframes go{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}",
+  ...[0, 1, 2].map((i) => cycle(`l${i}`, 0.6, 3, FRAME(i / 3, (i + 1) / 3), { run: 23 })),
+  // A firework: open at rest, then dark, then a spark, a small burst and open again.
+  cycle("x0", 4, 20, FRAME(0.6, 0.75)), cycle("x1", 4, 20, FRAME(0.75, 0.9)), cycle("x2", 4, 20, (t) => `opacity:${t < 0.42 || t >= 0.9 ? 1 : 0}`),
+  cycle("e", 4, 10, (t) => `opacity:${n(0.22 + 0.17 * swing(t), 2)}`, { variants: { e1: 0.3, e2: 0.6 } }),
+  RAIN_MOVES,
+].join("\n");
 
 const open = (w, h, G, defs = "") => sheet(w, h, STILL, MOTION, texture("kt", G) + ribbing("rb", G) + defs);
 
@@ -171,8 +186,8 @@ function stitchSnow(r, cols, rows, count, G, p, color = "w") {
   const [W, H, D] = G, steps = rows + 2;
   let s = "";
   for (let i = 0; i < count; i++) {
-    const x = r.int(1, cols - 2), y = r.int(0, rows - 1), time = r.range(5.5, 11);
-    s += `<path class="f" style="--a:${n(-(y + 1) * H)}px;--b:${n((steps - y - 1) * H)}px;animation-duration:${n(time)}s;animation-timing-function:steps(${steps});animation-delay:-${n((time * (y + 1)) / steps, 2)}s" d="M${n(x * W)} ${n(y * H)}l${n(W / 2)} ${n(D)} ${n(W / 2)}-${n(D)}v${n(H)}l-${n(W / 2)} ${n(D)}-${n(W / 2)}-${n(D)}z"/>`;
+    const x = r.int(1, cols - 2), y = r.int(0, rows - 1), t = trip((steps * r.int(2, 5)) / 10, (y + 1) / steps, steps);
+    s += `<path class="f" style="--a:${n(-(y + 1) * H)}px;--b:${n((steps - y - 1) * H)}px;${t.style}" d="M${n(x * W)} ${n(y * H)}l${n(W / 2)} ${n(D)} ${n(W / 2)}-${n(D)}v${n(H)}l-${n(W / 2)} ${n(D)}-${n(W / 2)}-${n(D)}z"/>`;
   }
   return `<g fill="${p[color]}">${s}</g>`;
 }
@@ -187,8 +202,8 @@ function ride(cols, y, G, p, restAt) {
   const rein = chart(total, 1, (x) => (x >= SLEIGH.w - 1 && x < SLEIGH.w + 2 * gap + DEER[0].w && (x < SLEIGH.w + gap + 1 || x > SLEIGH.w + gap + DEER[0].w - 4) ? "y" : null), G, p);
   const team = place(0, y, drawSprite(SLEIGH, G, p)) + place(0, y + 7, rein) + deer(SLEIGH.w + gap, 0) + deer(SLEIGH.w + 2 * gap + DEER[0].w, 1);
   const travel = cols + total + 8;
-  const from = (-total - 2) * W;
-  return `<g class="go" style="--rest:${n(restAt * W)}px;--a:${n(from)}px;--b:${n(from + travel * W)}px;--n:${travel};--d:${n(travel * 0.09)}s;animation-delay:-${n((restAt + total + 2) * 0.09)}s">${team}</g>`;
+  const from = (-total - 2) * W, t = trip(travel / 10, (restAt + total + 2) / travel);
+  return `<g class="go" style="--rest:${n(restAt * W)}px;--a:${n(from)}px;--b:${n(from + travel * W)}px;${t.style}">${team}</g>`;
 }
 
 /** The banner. Its size is fixed; the greeting is counted out to fit when the lettering is built. */
@@ -389,7 +404,7 @@ const SPARKS = [
 ......#......`),
 ];
 /** A firework in three frames; the still version shows it open. */
-const spark = (x, y, c, G, p, t, lag) => `<g style="--t:${t}s">${SPARKS.map((f, i) => `<g class="x${i}" style="animation-delay:-${lag}s" transform="translate(${n((x - (f.w - 1) / 2) * G[0])} ${n((y - (f.h - 1) / 2) * G[1])})">${chart(f.w, f.h, (cx, cy) => (at(f, cx, cy) ? c : null), G, p)}</g>`).join("")}</g>`;
+const spark = (x, y, c, G, p, lag) => `<g>${SPARKS.map((f, i) => `<g class="x${i}" style="animation-delay:-${lag}s" transform="translate(${n((x - (f.w - 1) / 2) * G[0])} ${n((y - (f.h - 1) / 2) * G[1])})">${chart(f.w, f.h, (cx, cy) => (at(f, cx, cy) ? c : null), G, p)}</g>`).join("")}</g>`;
 
 const HOUSES = [
   sprite(`
@@ -439,13 +454,13 @@ function midnight(cols, G, p, narrow) {
     return bg;
   };
   const d = `M0 0H${w}V${n(h)}H0Z`, sky = narrow
-    ? [[14, 24, "y", 3.4, 0.4], [40, 22, "w", 4.1, 1.9], [66, 24, "i", 3.7, 2.8]]
-    : [[14, 12, "y", 3.4, 0.4], [38, 13, "i", 4.3, 1.7], [62, 11, "w", 3.8, 2.4], [86, 13, "y", 4.6, 3.1], [108, 11, "i", 3.6, 1.1], [130, 13, "w", 4.2, 2.2], [152, 12, "y", 3.9, 0.9]];
+    ? [[14, 24, "y", 0.4], [40, 22, "w", 1.8], [66, 24, "i", 2.8]]
+    : [[14, 12, "y", 0.4], [38, 13, "i", 1.6], [62, 11, "w", 2.4], [86, 13, "y", 3], [108, 11, "i", 1.2], [130, 13, "w", 2.2], [152, 12, "y", 0.8]];
   const year = narrow ? [0, 1, 2, 3].map((i) => `<g transform="translate(${n((Math.floor(cols / 2) - 20 + i * 10) * W)} ${n(6 * H)})"><path d="{{digit${i + 1}}}" fill="${p.y}"/></g>`).join("") : "";
   const ends = Math.floor(rows / 2), knots = ["w", bg];
   return {
     w, h,
-    body: `${drop(d, p, 1.1)}${fringe(rng(4), 1, H, narrow ? 12 : 20, ends, 2 * H, "left", knots, p)}${fringe(rng(6), w - 1, H, narrow ? 12 : 20, ends, 2 * H, "right", knots, p)}<clipPath id="sc"><path d="${d}"/></clipPath><clipPath id="sk"><path d="M0 ${n(3 * H)}H${w}V${n(line * H)}H0Z"/></clipPath><g clip-path="url(#sc)">${chart(cols, rows, back, G, p)}<g clip-path="url(#sk)"><g transform="translate(0 ${n(3 * H)})" opacity=".7">${stitchSnow(rng(21), cols, line - 3, narrow ? 12 : 26, G, p, "w")}</g>${sky.map(([x, y, c, t, lag]) => spark(x, y, c, G, p, t, lag)).join("")}</g>${year}<path d="${d}" fill="url(#kt)"/><path d="${d}" fill="none" stroke="#14060a" stroke-width="8" opacity=".1"/></g>`,
+    body: `${drop(d, p, 1.1)}${fringe(rng(4), 1, H, narrow ? 12 : 20, ends, 2 * H, "left", knots, p)}${fringe(rng(6), w - 1, H, narrow ? 12 : 20, ends, 2 * H, "right", knots, p)}<clipPath id="sc"><path d="${d}"/></clipPath><clipPath id="sk"><path d="M0 ${n(3 * H)}H${w}V${n(line * H)}H0Z"/></clipPath><g clip-path="url(#sc)">${chart(cols, rows, back, G, p)}<g clip-path="url(#sk)"><g transform="translate(0 ${n(3 * H)})" opacity=".7">${stitchSnow(rng(21), cols, line - 3, narrow ? 12 : 26, G, p, "w")}</g>${sky.map(([x, y, c, lag]) => spark(x, y, c, G, p, lag)).join("")}</g>${year}<path d="${d}" fill="url(#kt)"/><path d="${d}" fill="none" stroke="#14060a" stroke-width="8" opacity=".1"/></g>`,
   };
 }
 

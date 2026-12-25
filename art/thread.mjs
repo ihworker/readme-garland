@@ -1,18 +1,22 @@
 // Red Thread: Valentine's Day drawn with a single line. It ties a heart above, two cats play with the ball below.
-import { RAIN, RAIN_MOVES, fallingIn, n, picture, rng, sheet } from "./lib.mjs";
+import { RAIN, RAIN_MOVES, along, clock, n, picture, rng, sheet, swing } from "./lib.mjs";
 
+const { cycle, fallingIn } = clock(0.1);
 const PALETTE = {
   light: { thread: "#d12c3f", soft: "#f7d3d8", ink: "#2b2730", fur: ["#2f2b36", "#ead9cb"], eye: "#f2c14e", moon: "#fbe6e4", roof: "#8c3b46", tile: "#6f2c37", text: "#2b2730", night: false },
   dark: { thread: "#f0556a", soft: "#4a2430", ink: "#efe6e4", fur: ["#4b4658", "#f1e8e2"], eye: "#f7cd62", moon: "#ffe9d8", roof: "#7a3542", tile: "#5a2530", text: "#fbeeea", night: true },
 };
-const MOTION = `${RAIN_MOVES}
-.draw{animation:draw 14s ease-in-out -6s infinite}@keyframes draw{0%{stroke-dashoffset:1}32%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
-.beat{animation:beat 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.b1{animation-delay:-.6s}.b2{animation-delay:-1.2s}@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}42%{transform:scale(1.07)}}
-.tl{animation:tl 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes tl{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
-.paw{animation:paw 2.6s ease-in-out infinite}@keyframes paw{0%,60%,100%{transform:rotate(0)}72%{transform:rotate(-16deg)}84%{transform:rotate(5deg)}}
-.ball{animation:ball 2.6s ease-in-out infinite}@keyframes ball{0%,62%,100%{transform:translateX(0)rotate(0)}78%{transform:translateX(7px)rotate(38deg)}}
-.up{animation:up 9s ease-in infinite}.u1{animation-delay:-3s}.u2{animation-delay:-6s}@keyframes up{0%{transform:translate(0,10px)scale(.5);opacity:0}15%{opacity:1}80%{opacity:.9}100%{transform:translate(var(--x),-62px)scale(1.05);opacity:0}}
-.wink{animation:wink 5.6s steps(1) infinite}.w1{animation-delay:-2.7s}@keyframes wink{0%,93%{opacity:1}94%,98%{opacity:0}}`;
+const MOTION = [
+  RAIN_MOVES,
+  // The thread draws itself once, then stays.
+  ".draw{animation:draw 3.2s steps(32) 1}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}",
+  cycle("beat", 2, 10, (t) => `transform:scale(${n(along([[0, 1], [0.2, 1.12], [0.3, 1], [0.4, 1.07], [0.5, 1], [1, 1]])(t), 2)})`, { variants: { b1: 0.3, b2: 0.6 } }).replace("{", "{transform-box:fill-box;transform-origin:center;"),
+  cycle("tl", 4, 20, (t) => `transform:rotate(${n(3.6 * swing(t), 1)}deg)`).replace("{", "{transform-box:fill-box;transform-origin:50% 100%;"),
+  cycle("paw", 2.4, 12, (t) => `transform:rotate(${n(along([[0, 0], [0.6, 0], [0.72, -16], [0.86, 5], [1, 0]])(t))}deg)`),
+  cycle("ball", 2.4, 12, (t) => { const v = along([[0, 0], [0.62, 0], [0.78, 1], [1, 0]])(t); return `transform:translateX(${n(7 * v, 1)}px)rotate(${n(38 * v, 0)}deg)`; }),
+  cycle("up", 4, 20, (t) => `transform:translate(${n(1.6 * swing(t), 1)}px,${n(-3 * swing(t), 1)}px)`, { variants: { u1: 0.35, u2: 0.7 } }),
+  cycle("wink", 6, 20, (t) => `opacity:${t >= 0.9 && t < 0.95 ? 0 : 1}`),
+].join("\n");
 
 const HEART = "M0 9C-14-1-14-14-6-14-2.500-14-.7-11.500 0-9.500.7-11.500 2.500-14 6-14 14-14 14-1 0 9Z".replace(/\.500/g, ".5");
 const defs = (p) => `<path id="ht" d="${HEART}"/><g id="yarn"><circle r="15" fill="${p.thread}"/><path d="M-13-6Q0-16 12-8M-15 1Q-2-11 14-1M-14 6Q0-4 15 5M-10 11Q2 2 12 9M-6-14Q-12 0-3 15M2-15Q-4 0 5 14M9-12Q5 0 11 10" fill="none" stroke="#7d1424" stroke-width="1.1" opacity=".55"/><path d="M-11-8Q-3-14 5-13" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></g>`;
@@ -50,7 +54,7 @@ function roof(p, w, h, k) {
   for (let x = -S / 2; x < w + S; x += S) edge += `M${n(x)} ${n(y + 5 * k)}V${n(y + 1 * k)}Q${n(x + S / 2)} ${n(y - 6 * k)} ${n(x + S)} ${n(y + k)}V${n(y + 5 * k)}Z`;
   return { y, body: `<path d="M0 ${n(y + 2 * k)}H${w}V${h}H0Z" fill="${p.roof}"/><path d="${tiles}" fill="none" stroke="${p.tile}" stroke-width="${n(1.8 * k)}"/><path d="${edge}" fill="${p.tile}"/>` };
 }
-const chimney = (x, y, k, p) => `<g transform="translate(${n(x)} ${n(y)})scale(${k})"><path d="M-17 6V-42H17V6Z" fill="${p.roof}"/><path d="M-17-28H17M-17-14H17M-6-42V-28M7-28V-14M-6-14V4" stroke="${p.tile}" stroke-width="1.6"/><path d="M-21-50H21V-41H-21Z" fill="${p.tile}"/></g><g transform="translate(${n(x)} ${n(y - 58 * k)})">${[0, 1, 2].map((i) => `<g class="up u${i}" style="--x:${[14, -8, 20][i]}px" opacity="${[1, 0.8, 0.55][i]}"><use href="#ht" transform="translate(${[2, -5, 9][i] * k} ${n((-6 - i * 20) * k)})rotate(${[8, -12, 14][i]})scale(${n((0.6 + i * 0.12) * k, 2)})" fill="${i === 1 ? p.thread : p.thread}"/></g>`).join("")}</g>`;
+const chimney = (x, y, k, p) => `<g transform="translate(${n(x)} ${n(y)})scale(${k})"><path d="M-17 6V-42H17V6Z" fill="${p.roof}"/><path d="M-17-28H17M-17-14H17M-6-42V-28M7-28V-14M-6-14V4" stroke="${p.tile}" stroke-width="1.6"/><path d="M-21-50H21V-41H-21Z" fill="${p.tile}"/></g><g transform="translate(${n(x)} ${n(y - 58 * k)})">${[0, 1, 2].map((i) => `<g class="up u${i}" opacity="${[1, 0.8, 0.55][i]}"><use href="#ht" transform="translate(${[2, -5, 9][i] * k} ${n((-6 - i * 20) * k)})rotate(${[8, -12, 14][i]})scale(${n((0.6 + i * 0.12) * k, 2)})" fill="${i === 1 ? p.thread : p.thread}"/></g>`).join("")}</g>`;
 
 function rooftop(p, w, h, narrow) {
   const k = narrow ? 0.82 : 1, r = roof(p, w, h, k), cx = w * (narrow ? 0.4 : 0.44), m = narrow ? 52 : 66, px = w * (narrow ? 0.77 : 0.735), y = r.y + 1;
