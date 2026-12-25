@@ -1,0 +1,8 @@
+{
+  "name": "readme-garland-sketches",
+  "private": true,
+  "type": "module",
+  "description": "Generators for the Christmas sketches. Not part of the tool.",
+  "scripts": { "build": "node src/build.mjs" },
+  "dependencies": { "harfbuzzjs": "1.6.4" }
+}
