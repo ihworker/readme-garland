@@ -43,6 +43,10 @@ look: knit
 
 Jeder Buchstabe und jedes Rentier ist Masche für Masche ausgezählt.
 
+Am 27. Dezember wechselt jeder Look von selbst in seine Neujahrsfassung:
+
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark.svg"><img src="docs/previews/evergreen-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark.svg"><img src="docs/previews/paper-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark.svg"><img src="docs/previews/knit-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture>
+
 ## In dein Repository einbauen
 
 Lege die Datei `.github/workflows/garland.yml` mit diesem Inhalt an:

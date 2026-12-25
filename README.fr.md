@@ -43,6 +43,10 @@ look: knit
 
 Chaque lettre et chaque renne sont comptés maille par maille.
 
+Le 27 décembre, chaque style passe tout seul à sa version du Nouvel An :
+
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark.svg"><img src="docs/previews/evergreen-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark.svg"><img src="docs/previews/paper-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark.svg"><img src="docs/previews/knit-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture>
+
 ## Ajoutez-le à votre dépôt
 
 Créez le fichier `.github/workflows/garland.yml` avec ce contenu :
