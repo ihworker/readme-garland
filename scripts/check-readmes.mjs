@@ -58,7 +58,7 @@ const keep = (name, step, file, bytes) => {
 };
 
 async function check(name, commit) {
-  const repo = await open(name, commit), second = values.github ? github({ token: process.env.GITHUB_TOKEN, repository: name, branch: "" }).verify : undefined;
+  const repo = await open(name, commit), second = values.github ? github({ token: process.env.GITHUB_TOKEN, repository: name, branch: "", patience: 3700000 }).verify : undefined;
   const rows = {}, original = new Map();
   for (const mode of ["strips", "header"]) {
     repo.overlay.clear();
@@ -82,7 +82,7 @@ async function check(name, commit) {
 
 const names = Object.keys(list).filter((n) => !values.only || n.toLowerCase().includes(values.only.toLowerCase())), results = {}, failures = [];
 let next = 0;
-await Promise.all(Array.from({ length: 8 }, async () => {
+await Promise.all(Array.from({ length: values.github ? 3 : 8 }, async () => {
   while (next < names.length) {
     const name = names[next++];
     try { results[name] = await check(name, list[name]); } catch (error) { failures.push(`${name}: ${error.message}`); }
@@ -94,6 +94,7 @@ let table = "| README | Strips | Header picture |\n| --- | --- | --- |\n", count
 for (const name of names) for (const [file, row] of Object.entries(results[name] ?? {})) {
   counts.files++;
   for (const mode of ["strips", "header"]) if (row[mode] === "dressed") counts[mode]++;
+    else if (/GitHub (?:would|could)/.test(row[mode] ?? "")) failures.push(`${name}/${file}: ${row[mode]}`);
   const cell = (v) => (v === "dressed" ? "dressed, then back byte for byte" : `left alone: ${v ?? ""}`).replaceAll("|", "\\|");
   table += `| [${name}/${file}](https://github.com/${name}/blob/${list[name]}/${file.split("/").map(encodeURIComponent).join("/")}) | ${cell(row.strips)} | ${cell(row.header)} |\n`;
 }

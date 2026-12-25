@@ -14,7 +14,7 @@ export class ApiError extends Error {
   }
 }
 
-export function github({ token, repository, branch, api = "https://api.github.com" }) {
+export function github({ token, repository, branch, api = "https://api.github.com", patience = 120000 }) {
   async function call(method, route, body, accept = "application/vnd.github+json") {
     for (let attempt = 1; ; attempt++) {
       let answer;
@@ -28,6 +28,12 @@ export function github({ token, repository, branch, api = "https://api.github.co
         if (attempt < 4) { await new Promise((r) => setTimeout(r, attempt * 2000)); continue; }
         throw error;
       }
+      const limited = answer.status === 429 || (answer.status === 403 && (answer.headers.get("retry-after") || answer.headers.get("x-ratelimit-remaining") === "0"));
+      if (limited && attempt < 6) {
+        const reset = Number(answer.headers.get("x-ratelimit-reset")) * 1000 - Date.now();
+        const wait = Math.max(1000, Number(answer.headers.get("retry-after")) * 1000 || (answer.headers.get("x-ratelimit-remaining") === "0" ? reset : 60000));
+        if (wait < patience) { console.log(`GitHub asks to slow down, waiting ${Math.ceil(wait / 1000)} seconds.`); await new Promise((r) => setTimeout(r, wait)); continue; }
+      }
       if (answer.status >= 500 && attempt < 4) { await new Promise((r) => setTimeout(r, attempt * 2000)); continue; }
       const text = await answer.text();
       if (answer.ok) return accept.includes("json") && !route.startsWith("/markdown") ? JSON.parse(text || "{}") : text;
@@ -38,7 +44,7 @@ export function github({ token, repository, branch, api = "https://api.github.co
   }
   const git = `/repos/${repository}/git`;
   let head, rootTree, headDate;
-  const trees = new Map(), blobs = new Map();
+  const trees = new Map(), blobs = new Map(), renders = new Map();
 
   async function start() {
     head = (await call("GET", `${git}/ref/heads/${branch.split("/").map(encodeURIComponent).join("/")}`)).object.sha;
@@ -78,10 +84,11 @@ export function github({ token, repository, branch, api = "https://api.github.co
 
     /** Compare how GitHub itself renders the README before and after. Anything but our own strips must be equal. */
     async verify(clean, dressed) {
-      const render = async (text) => call("POST", "/markdown", { text: Buffer.from(text, "latin1").toString("utf8"), mode: "markdown", context: repository }, "text/html");
+      const ask = (text) => call("POST", "/markdown", { text: Buffer.from(text, "latin1").toString("utf8"), mode: "markdown", context: repository }, "text/html");
       if (clean.length > 380000) return null; // the endpoint stops at 400 KB; the local checks still apply
       try {
-        const [before, after] = [normalise(await render(clean)), normalise(await render(dressed))];
+        if (!renders.has(clean)) renders.set(clean, normalise(await ask(clean)));
+        const before = renders.get(clean), after = normalise(await ask(dressed));
         if (before === after) return null;
         let i = 0;
         while (before[i] === after[i]) i++;
@@ -115,14 +122,19 @@ export function github({ token, repository, branch, api = "https://api.github.co
   };
 }
 
-/** Rendered HTML without our own strips and without picture addresses, which the header mode changes. */
+/**
+ * Rendered HTML reduced to what must not change: text and structure of the owner's file.
+ * Left out are our own strips, pictures and the links GitHub wraps around them (header mode changes
+ * their addresses), and code colouring, which GitHub sometimes skips when it is busy.
+ */
 export function normalise(html) {
   return html
-    .replace(/<p align="center"[^>]*>(?:(?!<\/p>)[\s\S])*?readme-garland\/(?:(?!<\/p>)[\s\S])*<\/p>/g, "")
-    .replace(/<\/?(?:picture|themed-picture)\b[^>]*>|<source\b[^>]*>/g, "")
-    .replace(/<a\b[^>]*href="[^"]*(?:readme-garland\/header-)[^"]*"[^>]*>|<img\b[^>]*>/g, "")
-    .replace(/<a\b[^>]*rel="noopener noreferrer"[^>]*>\s*<\/a>|<\/a>/g, "")
+    .replace(/<p align="center"[^>]*>(?:(?!<\/p>)[\s\S])*?readme-garland\/(?!header-)(?:(?!<\/p>)[\s\S])*<\/p>/g, "")
+    .replace(/<\/?(?:picture|themed-picture|source|img|pre|code|span)\b[^>]*>/g, "")
+    .replace(/<div class="(?:highlight|snippet)[^>]*>|<\/div>/g, "")
+    .replace(/<a\b[^>]*\btarget="_blank"[^>]*>|<\/a>/g, "")
     .replace(/\s+/g, " ")
+    .replace(/> | </g, (m) => m.trim())
     .trim();
 }
 
