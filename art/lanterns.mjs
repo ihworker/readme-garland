@@ -97,7 +97,7 @@ const fish = (w, narrow, line, still) => {
     const t = trip(seconds, (rest + 60) / (w + 120));
     return `<g class="swim" style="--rest:${n(t.share * (w + 120) - 60)}px;--a:-60px;--b:${w + 60}px;${t.style}"><g transform="translate(0 ${y})">${koi(k, patch)}</g></g>`;
   };
-  return go(narrow ? 120 : 330, line + 26, narrow ? 0.72 : 0.92, "#c3272b", 26) + go(narrow ? 250 : 520, line + 42, narrow ? 0.58 : 0.74, "#d9583f", 32);
+  return go(narrow ? 120 : 330, line + 26, narrow ? 0.72 : 0.92, "#c3272b", 26) + go(narrow ? 250 : 520, line + 42, narrow ? 0.58 : 0.74, "#d9583f", 30);
 };
 
 function bottom({ theme, narrow }) {

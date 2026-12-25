@@ -38,7 +38,12 @@ test("motion is slow, shares one clock and comes to an end", () => {
     assert.ok(!/infinite|<animate/.test(svg), `${name} never stops`);
     for (const [, time] of svg.matchAll(/animation(?:-duration|-delay)?:[^;}"]*?(-?[\d.]+)s\b/g)) assert.ok(Math.abs(time * 10 - Math.round(time * 10)) < 1e-6, `${name}: ${time}s is not on the clock`);
     assert.ok(!/animation[^;}"]*(?:ease|linear|cubic)/.test(svg), `${name} moves on every frame`);
-    for (const [, css] of svg.matchAll(/style="([^"]*animation-duration[^"]*)"/g)) assert.match(css, /animation-timing-function:steps\(\d+\);.*animation-iteration-count:[\d.]+/, name);
+    for (const [, css] of svg.matchAll(/style="([^"]*animation-duration[^"]*)"/g)) {
+      const get = (key) => parseFloat(new RegExp(`${key}:(-?[\\d.]+)`).exec(css)?.[1]);
+      assert.match(css, /animation-timing-function:steps\(\d+\)/, name);
+      assert.ok(get("animation-duration") * get("animation-iteration-count") + get("animation-delay") <= 30.5, `${name}: ${css}`);
+    }
+    for (const [, time, rounds] of svg.matchAll(/animation:\w+ ([\d.]+)s \S+ (\d+)/g)) assert.ok(time * rounds <= 30.5, `${name}: ${time}s, ${rounds} times`);
   }
 });
 

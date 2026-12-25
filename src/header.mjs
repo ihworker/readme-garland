@@ -9,7 +9,7 @@ import { readImage } from "./image.mjs";
 import { inspect, lineEnding } from "./block.mjs";
 import { FOLDER, dressPicture } from "./looks.mjs";
 
-const LIMIT = 2 * 1024 * 1024;
+const LIMIT = 1024 * 1024; // it ends up in up to four files, so this is already several megabytes for the repository
 const COLUMN = 838; // width of the README column on a desktop page
 const BADGE = /shields\.io|badge|codecov\.io|coveralls|travis-ci|circleci|fossa\.com|opencollective\.com|contrib\.rocks|trendshift|star-history|producthunt|deepwiki|gitpod|sonarcloud|hits\.|komarev|readme-stats|skillicons|\/actions\/workflows\//i;
 const MARK = "<!-- readme-garland:header -->", CLOSE = "</picture><!-- readme-garland:/header -->", QUIET = "<!-- readme-garland:quiet -->";
@@ -124,7 +124,7 @@ async function dressOne(text, found, { look, holiday, year, still, base, load })
     const image = readImage(bytes);
     if (!image) throw no("is not a PNG, JPEG, WebP, GIF or SVG file");
     if (image.moves) throw no("is animated and would stop moving inside another picture");
-    if (bytes.length > LIMIT) throw no(`weighs ${(bytes.length / 1048576).toFixed(1)} MB. The dressed copy has to carry it inside, and the limit is 2 MB`);
+    if (bytes.length > LIMIT) throw no(`weighs ${(bytes.length / 1048576).toFixed(1)} MB. The dressed copy has to carry it inside, and the limit is 1 MB`);
     const shown = shownWidth(found.img, image);
     if (shown < 300) throw no(`is only ${Math.round(shown)} pixels wide on the page`);
     if (image.width / image.height < 0.8 || image.width / image.height > 9) throw no("has a shape that leaves no room for a garland");
