@@ -85,9 +85,9 @@ jobs:
 
 Если README начинается с большой картинки, гирлянду можно повесить вокруг неё. Напиши `mode: header`.
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-Твоя картинка видна целиком, на неё падает только снег. После праздника на место возвращается оригинал. README без картинки останется как есть, и запуск об этом скажет.
+Твоя картинка видна целиком, на неё падает только снег. После праздника на место возвращается оригинал. README без картинки останется как есть, и запуск об этом скажет. Наряженные копии несут твою картинку внутри и остаются в истории репозитория: на каждый праздник уходит примерно пять её размеров. Картинки больше 1 МБ не трогаются.
 
 ## Праздники
 
@@ -129,7 +129,7 @@ holidays: christmas, new-year, halloween
 
 Проверено на [141 README из 52 известных проектов](docs/checked-readmes.md). 138 нарядились и вернулись байт в байт. Три не тронуты: два оказались ссылками на другой файл, один не в Markdown.
 
-Картинки лежат в `.github/readme-garland`, пока идёт праздник, и уходят вместе с ним. Зависимостей нет, с чужих серверов ничего не загружается.
+Картинки лежат в `.github/readme-garland`, пока идёт праздник, и уходят вместе с ним. Зависимостей нет, с чужих серверов ничего не загружается. Если публикуешь README ещё где-то, например в npm, сначала сними украшения: картинки туда не попадут.
 
 ## Одна строка вместо файла: для тихих и защищённых репозиториев
 
@@ -138,11 +138,11 @@ holidays: christmas, new-year, halloween
 Не хочешь об этом помнить или главная ветка не принимает коммиты от Actions? Вставь одну строку в начало README и одну в конец. Файл с расписанием не нужен. Картинки меняются сами, а вне праздников они пустые.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 Замени `evergreen` на `paper` или `knit`, а `en` на свой язык. Чтобы были все праздники, добавь впереди `all/`: `readme-garland/all/paper/ru`.
@@ -154,8 +154,8 @@ holidays: christmas, new-year, halloween
 | `look` | `evergreen` | `evergreen`, `paper` или `knit` |
 | `holidays` | `christmas, new-year` | имена из таблицы выше или `all` |
 | `mode` | `strips` | `strips` полоски вокруг README, `header` гирлянда вокруг твоей картинки |
-| `timezone` | `UTC` | например `Europe/Moscow`, чтобы день менялся вместе с твоим |
-| `language` | `auto` | `auto` смотрит на имя файла; или назови язык, например `ru` |
+| `timezone` | `UTC` | например `Europe/Moscow`; решает, какой сейчас день. Время запуска задаёт строка `cron`, она в UTC |
+| `language` | `auto` | язык README, по имени которого он не понятен, например `ru`; `auto` значит английский |
 | `calendar` | `auto` | `auto` зависит от языка; `western` или `orthodox` для всех файлов сразу |
 | `motion` | `auto` | `off` убирает движение у всех картинок для всех |
 | `link` | `true` | `false`, если нажатие на полоску не должно вести сюда |

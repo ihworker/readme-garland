@@ -85,9 +85,9 @@ jobs:
 
 إذا كان ملف README يبدأ بصورة كبيرة، يمكن أن توضع الزينة حول تلك الصورة. اكتب `mode: header`.
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-تبقى صورتك كاملة، ولا يتساقط فوقها سوى الثلج. بعد العيد تعود الصورة الأصلية إلى مكانها. أما الملف الذي لا صورة فيه فيبقى كما هو، ويخبرك التشغيل بذلك.
+تبقى صورتك كاملة، ولا يتساقط فوقها سوى الثلج. بعد العيد تعود الصورة الأصلية إلى مكانها. أما الملف الذي لا صورة فيه فيبقى كما هو، ويخبرك التشغيل بذلك. تحمل النسخ المزينة صورتك بداخلها وتبقى في سجل المستودع: احسب نحو خمسة أضعاف حجمها لكل عيد. أما الصور التي تزيد على 1 ميغابايت فلا تُمس.
 
 ## الأعياد
 
@@ -129,7 +129,7 @@ holidays: christmas, new-year, halloween
 
 جُرّب على [141 ملف README من 52 مشروعًا معروفًا](docs/checked-readmes.md). زُيّن 138 منها وعادت بايتًا ببايت، وتُركت ثلاثة كما هي: اثنان منها رابطان إلى ملف آخر وواحد ليس بصيغة Markdown.
 
-تبقى الصور في `.github/readme-garland` طوال العيد ثم ترحل معه. لا توجد أي اعتماديات، ولا يُحمّل شيء من خوادم أخرى.
+تبقى الصور في `.github/readme-garland` طوال العيد ثم ترحل معه. لا توجد أي اعتماديات، ولا يُحمّل شيء من خوادم أخرى. إذا كنت تنشر README في مكان آخر أيضًا، مثل npm، فأزل الزينة أولًا، لأن الصور لا تنتقل معه.
 
 ## سطر واحد بدلًا من ذلك، للمستودعات الهادئة أو المحمية
 
@@ -138,11 +138,11 @@ holidays: christmas, new-year, halloween
 إذا كنت لا تريد التفكير في ذلك، أو كان الفرع الرئيسي لا يقبل commits من Actions، فألصق سطرًا في أول ملف README وسطرًا في آخره. لا حاجة إلى أي workflow. تتغير الصور من تلقاء نفسها وتكون فارغة خارج الأعياد.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 استبدل `evergreen` بـ `paper` أو `knit`، واستبدل `en` بلغتك. ولجميع الأعياد أضف `all/` قبلها: `readme-garland/all/paper/ar`.
@@ -154,8 +154,8 @@ holidays: christmas, new-year, halloween
 | `look` | `evergreen` | `evergreen` أو `paper` أو `knit` |
 | `holidays` | `christmas, new-year` | أسماء من الجدول أعلاه أو `all` |
 | `mode` | `strips` | `strips` حول الملف، أو `header` حول صورتك |
-| `timezone` | `UTC` | مثل `Asia/Riyadh` ليتغير اليوم مع يومك |
-| `language` | `auto` | `auto` يقرأ اسم الملف، أو اكتب لغة مثل `ar` |
+| `timezone` | `UTC` | مثل `Asia/Riyadh`، ويحدد أي يوم نحن فيه. أما وقت التشغيل فيحدده سطر `cron` بتوقيت UTC |
+| `language` | `auto` | لغة ملف README الذي لا يدل اسمه عليها، مثل `ar`؛ و`auto` تعني الإنجليزية |
 | `calendar` | `auto` | `auto` يتبع اللغة، و`western` أو `orthodox` لجميع الملفات |
 | `motion` | `auto` | `off` يجعل كل الصور ساكنة للجميع |
 | `link` | `true` | `false` إذا لم ترد أن يقود النقر على الشريط إلى هذه الصفحة |

@@ -85,9 +85,9 @@ Pour le voir tout de suite, ouvrez **Actions**, choisissez **README garland**, c
 
 Si votre README commence par une grande image, la guirlande peut se poser autour de cette image. Écrivez `mode: header`.
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-Votre image reste entière : seule la neige tombe dessus. Après la fête, l'original reprend sa place. Un README sans image reste tel quel, et l'exécution le signale.
+Votre image reste entière : seule la neige tombe dessus. Après la fête, l'original reprend sa place. Un README sans image reste tel quel, et l'exécution le signale. Les copies décorées contiennent votre image et restent dans l'historique du dépôt : comptez environ cinq fois sa taille par fête. Les images de plus de 1 Mo ne sont pas touchées.
 
 ## Fêtes
 
@@ -129,7 +129,7 @@ Si un fichier ne peut pas être décoré sans risque, il n'est pas touché et l'
 
 Essayé sur [141 README de 52 projets connus](docs/checked-readmes.md). 138 ont été décorés puis rendus à l'octet près. Trois n'ont pas été touchés : deux sont des liens vers un autre fichier et un n'est pas en Markdown.
 
-Les images se trouvent dans `.github/readme-garland` pendant la fête et partent avec elle. Aucune dépendance, et rien n'est chargé depuis d'autres serveurs.
+Les images se trouvent dans `.github/readme-garland` pendant la fête et partent avec elle. Aucune dépendance, et rien n'est chargé depuis d'autres serveurs. Si vous publiez aussi le README ailleurs, par exemple sur npm, retirez d'abord les décorations : les images ne voyagent pas avec lui.
 
 ## Une simple ligne, pour les dépôts calmes ou protégés
 
@@ -138,11 +138,11 @@ Dans les dépôts publics, GitHub met en pause les workflows planifiés après 6
 Si vous préférez ne pas y penser, ou si votre branche principale n'accepte pas les commits d'Actions, collez une ligne en haut du README et une en bas. Aucun workflow n'est nécessaire. Les images changent toutes seules et sont vides en dehors des fêtes.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 Remplacez `evergreen` par `paper` ou `knit`, et `en` par votre langue. Pour toutes les fêtes, ajoutez `all/` devant : `readme-garland/all/paper/fr`.
@@ -154,8 +154,8 @@ Remplacez `evergreen` par `paper` ou `knit`, et `en` par votre langue. Pour tout
 | `look` | `evergreen` | `evergreen`, `paper` ou `knit` |
 | `holidays` | `christmas, new-year` | noms du tableau ci-dessus, ou `all` |
 | `mode` | `strips` | `strips` autour du README, ou `header` autour de votre image |
-| `timezone` | `UTC` | par exemple `Europe/Paris`, pour que le jour change en même temps que chez vous |
-| `language` | `auto` | `auto` lit le nom du fichier ; ou indiquez-en une, par exemple `fr` |
+| `timezone` | `UTC` | par exemple `Europe/Paris` ; détermine quel jour on est. L'heure de départ dépend de la ligne `cron`, en UTC |
+| `language` | `auto` | la langue d'un README dont le nom ne la précise pas, par exemple `fr` ; `auto` signifie anglais |
 | `calendar` | `auto` | `auto` suit la langue ; `western` ou `orthodox` s'applique à tous les fichiers |
 | `motion` | `auto` | `off` rend toutes les images immobiles pour tout le monde |
 | `link` | `true` | `false` si un clic sur la bande ne doit pas mener à cette page |

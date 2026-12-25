@@ -85,9 +85,9 @@ To see it right away, open **Actions**, choose **README garland**, press **Run w
 
 If your README starts with a large picture, the garland can go around that picture instead. Write `mode: header`.
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-Your picture stays whole: only snow falls over it. After the holiday the original is back in its place. A README without a picture is left as it is, and the run says so.
+Your picture stays whole: only snow falls over it. After the holiday the original is back in its place. A README without a picture is left as it is, and the run says so. The dressed copies carry your picture inside and stay in the history of the repository: count on about five times its size for each holiday. Pictures over 1 MB are left alone.
 
 ## Holidays
 
@@ -129,7 +129,7 @@ If a file cannot be dressed safely, it is not touched, and the run tells you why
 
 It was tried on [141 READMEs from 52 well-known projects](docs/checked-readmes.md). 138 were dressed and came back byte for byte. Three were left alone: two are links to another file and one is not Markdown.
 
-The pictures live in `.github/readme-garland` while the holiday lasts and leave with it. It has no dependencies, and nothing is loaded from other servers.
+The pictures live in `.github/readme-garland` while the holiday lasts and leave with it. It has no dependencies, and nothing is loaded from other servers. If you publish the README somewhere else too, for example to npm, take the decorations down first: the pictures do not travel with it.
 
 ## One line instead, for quiet or protected repositories
 
@@ -138,11 +138,11 @@ In public repositories GitHub pauses scheduled workflows after 60 days without a
 If you would rather not think about it, or your main branch does not accept commits from Actions, paste one line at the top of the README and one at the bottom. No workflow is needed. The pictures change by themselves and are blank outside the holidays.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 Replace `evergreen` with `paper` or `knit`, and `en` with your language. For every holiday, put `all/` in front: `readme-garland/all/paper/de`.
@@ -154,8 +154,8 @@ Replace `evergreen` with `paper` or `knit`, and `en` with your language. For eve
 | `look` | `evergreen` | `evergreen`, `paper` or `knit` |
 | `holidays` | `christmas, new-year` | names from the table above, or `all` |
 | `mode` | `strips` | `strips` around the README, or `header` around your picture |
-| `timezone` | `UTC` | for example `Europe/Berlin`, so that the day changes when yours does |
-| `language` | `auto` | `auto` reads the file name; or name one, for example `de` |
+| `timezone` | `UTC` | for example `Europe/Berlin`; decides which day it is. When the run starts is up to the `cron` line, which is in UTC |
+| `language` | `auto` | the language of a README whose name does not say it, for example `de`; `auto` means English |
 | `calendar` | `auto` | `auto` follows the language; `western` or `orthodox` sets it for all files |
 | `motion` | `auto` | `off` keeps every picture still for everyone |
 | `link` | `true` | `false` if a click on a strip should not lead to this page |

@@ -85,9 +85,9 @@ Para verlo ahora mismo, abre **Actions**, elige **README garland**, pulsa **Run 
 
 Si tu README empieza con una imagen grande, la guirnalda puede ir alrededor de esa imagen. Escribe `mode: header`.
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-Tu imagen se ve entera: solo le cae nieve por encima. Después de la fiesta, la original vuelve a su sitio. Un README sin imagen se queda como está, y la ejecución lo avisa.
+Tu imagen se ve entera: solo le cae nieve por encima. Después de la fiesta, la original vuelve a su sitio. Un README sin imagen se queda como está, y la ejecución lo avisa. Las copias adornadas llevan tu imagen dentro y quedan en el historial del repositorio: cuenta con unas cinco veces su tamaño por cada fiesta. Las imágenes de más de 1 MB no se tocan.
 
 ## Fiestas
 
@@ -129,7 +129,7 @@ Si un archivo no se puede adornar con seguridad, no se toca, y la ejecución te 
 
 Se probó con [141 README de 52 proyectos conocidos](docs/checked-readmes.md). 138 se adornaron y volvieron byte por byte. Tres se dejaron en paz: dos son enlaces a otro archivo y uno no es Markdown.
 
-Las imágenes están en `.github/readme-garland` mientras dura la fiesta y se van con ella. No tiene dependencias y no carga nada de otros servidores.
+Las imágenes están en `.github/readme-garland` mientras dura la fiesta y se van con ella. No tiene dependencias y no carga nada de otros servidores. Si también publicas el README en otro sitio, por ejemplo en npm, quita antes los adornos: las imágenes no viajan con él.
 
 ## Una sola línea, para repositorios tranquilos o protegidos
 
@@ -138,11 +138,11 @@ En los repositorios públicos GitHub pausa los workflows programados tras 60 dí
 Si prefieres no pensar en ello, o tu rama principal no acepta commits de Actions, pega una línea al principio del README y otra al final. No hace falta ningún workflow. Las imágenes cambian solas y fuera de las fiestas están vacías.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 Cambia `evergreen` por `paper` o `knit`, y `en` por tu idioma. Para todas las fiestas, pon `all/` delante: `readme-garland/all/paper/es`.
@@ -154,8 +154,8 @@ Cambia `evergreen` por `paper` o `knit`, y `en` por tu idioma. Para todas las fi
 | `look` | `evergreen` | `evergreen`, `paper` o `knit` |
 | `holidays` | `christmas, new-year` | nombres de la tabla de arriba, o `all` |
 | `mode` | `strips` | `strips` alrededor del README, o `header` alrededor de tu imagen |
-| `timezone` | `UTC` | por ejemplo `Europe/Madrid`, para que el día cambie cuando cambia el tuyo |
-| `language` | `auto` | `auto` lee el nombre del archivo; o indica uno, por ejemplo `es` |
+| `timezone` | `UTC` | por ejemplo `Europe/Madrid`; decide qué día es. La hora de inicio la marca la línea `cron`, en UTC |
+| `language` | `auto` | el idioma de un README cuyo nombre no lo indica, por ejemplo `es`; `auto` significa inglés |
 | `calendar` | `auto` | `auto` sigue al idioma; `western` u `orthodox` vale para todos los archivos |
 | `motion` | `auto` | `off` deja quietas todas las imágenes para todo el mundo |
 | `link` | `true` | `false` si un clic en la franja no debe llevar a esta página |

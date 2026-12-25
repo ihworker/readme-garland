@@ -85,9 +85,9 @@ jobs:
 
 README が大きな画像で始まる場合は、その画像のまわりを飾ることもできます。`mode: header` と書いてください。
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-画像は全体が見えたままで、上に降るのは雪だけです。祝日が終わると元の画像に戻ります。画像のない README はそのまま残り、実行結果にもそう書かれます。
+画像は全体が見えたままで、上に降るのは雪だけです。祝日が終わると元の画像に戻ります。画像のない README はそのまま残り、実行結果にもそう書かれます。飾った画像には元の画像が含まれ、リポジトリの履歴に残ります。祝日ごとに元の約 5 倍の容量が増えると考えてください。1 MB を超える画像には手を付けません。
 
 ## 祝日
 
@@ -129,7 +129,7 @@ holidays: christmas, new-year, halloween
 
 [有名な 52 プロジェクトの 141 個の README](docs/checked-readmes.md) で試しました。138 個は飾りつけたあと 1 バイトも違わず戻りました。3 個には触れていません。2 個は別のファイルへのリンクで、1 個は Markdown ではありませんでした。
 
-画像は祝日のあいだだけ `.github/readme-garland` に置かれ、終わると一緒に消えます。依存パッケージはなく、ほかのサーバーから読み込むものもありません。
+画像は祝日のあいだだけ `.github/readme-garland` に置かれ、終わると一緒に消えます。依存パッケージはなく、ほかのサーバーから読み込むものもありません。README を npm など別の場所にも公開する場合は、先に飾りを外してください。画像は一緒に運ばれません。
 
 ## 1 行だけで使う（静かなリポジトリや保護されたリポジトリ向け）
 
@@ -138,11 +138,11 @@ holidays: christmas, new-year, halloween
 気にしたくない場合や、メインブランチが Actions のコミットを受け付けない場合は、README の先頭に 1 行、末尾に 1 行を貼ってください。ワークフローは不要です。画像は自動で切り替わり、祝日以外は空白になります。
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 `evergreen` は `paper` か `knit` に、`en` は自分の言語に変えられます。すべての祝日を使うには前に `all/` をつけます。例: `readme-garland/all/paper/ja`
@@ -154,8 +154,8 @@ holidays: christmas, new-year, halloween
 | `look` | `evergreen` | `evergreen`、`paper`、`knit` のどれか |
 | `holidays` | `christmas, new-year` | 上の表の名前、または `all` |
 | `mode` | `strips` | README を挟む `strips`、または画像を囲む `header` |
-| `timezone` | `UTC` | 例: `Asia/Tokyo`。日付があなたの地域に合わせて変わります |
-| `language` | `auto` | `auto` はファイル名から判断。`ja` のように指定もできます |
+| `timezone` | `UTC` | 例: `Asia/Tokyo`。今日が何日かを決めます。実行の開始時刻は `cron` の行で決まり、UTC です |
+| `language` | `auto` | ファイル名から言語がわからない README の言語。例: `ja`。`auto` は英語です |
 | `calendar` | `auto` | `auto` は言語に従います。`western` と `orthodox` は全ファイルに適用 |
 | `motion` | `auto` | `off` ですべての画像を全員に対して静止させます |
 | `link` | `true` | 帯をクリックしてもこのページに移動させたくないときは `false` |

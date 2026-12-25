@@ -85,9 +85,9 @@ Um es sofort zu sehen, öffne **Actions**, wähle **README garland**, drücke **
 
 Beginnt deine README mit einem großen Bild, kann die Girlande auch um dieses Bild gelegt werden. Schreibe dazu `mode: header`.
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-Dein Bild bleibt vollständig sichtbar, nur Schnee fällt darüber. Nach dem Feiertag steht das Original wieder an seinem Platz. Eine README ohne Bild bleibt, wie sie ist, und der Lauf sagt das auch.
+Dein Bild bleibt vollständig sichtbar, nur Schnee fällt darüber. Nach dem Feiertag steht das Original wieder an seinem Platz. Eine README ohne Bild bleibt, wie sie ist, und der Lauf sagt das auch. Die geschmückten Kopien enthalten dein Bild und bleiben im Verlauf des Repositorys: Rechne pro Feiertag mit etwa dem Fünffachen seiner Größe. Bilder über 1 MB bleiben unberührt.
 
 ## Feiertage
 
@@ -129,7 +129,7 @@ Lässt sich eine Datei nicht sicher schmücken, wird sie nicht angefasst, und de
 
 Ausprobiert an [141 READMEs aus 52 bekannten Projekten](docs/checked-readmes.md). 138 wurden geschmückt und kamen Byte für Byte zurück. Drei blieben unberührt: zwei verweisen auf eine andere Datei, eine ist kein Markdown.
 
-Die Bilder liegen während des Feiertags in `.github/readme-garland` und verschwinden mit ihm. Es gibt keine Abhängigkeiten, und nichts wird von fremden Servern geladen.
+Die Bilder liegen während des Feiertags in `.github/readme-garland` und verschwinden mit ihm. Es gibt keine Abhängigkeiten, und nichts wird von fremden Servern geladen. Wenn du die README auch woanders veröffentlichst, zum Beispiel auf npm, nimm den Schmuck vorher ab: Die Bilder reisen nicht mit.
 
 ## Stattdessen eine Zeile, für ruhige oder geschützte Repositories
 
@@ -138,11 +138,11 @@ In öffentlichen Repositories pausiert GitHub geplante Workflows nach 60 Tagen o
 Willst du nicht daran denken müssen, oder nimmt dein Hauptbranch keine Commits von Actions an, dann füge eine Zeile oben und eine unten in die README ein. Ein Workflow ist nicht nötig. Die Bilder wechseln von selbst und sind außerhalb der Feiertage leer.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 Ersetze `evergreen` durch `paper` oder `knit` und `en` durch deine Sprache. Für alle Feiertage setze `all/` davor: `readme-garland/all/paper/de`.
@@ -154,8 +154,8 @@ Ersetze `evergreen` durch `paper` oder `knit` und `en` durch deine Sprache. Für
 | `look` | `evergreen` | `evergreen`, `paper` oder `knit` |
 | `holidays` | `christmas, new-year` | Namen aus der Tabelle oben oder `all` |
 | `mode` | `strips` | `strips` um die README oder `header` um dein Bild |
-| `timezone` | `UTC` | zum Beispiel `Europe/Berlin`, damit der Tag bei dir wechselt |
-| `language` | `auto` | `auto` liest den Dateinamen; oder nenne eine, etwa `de` |
+| `timezone` | `UTC` | zum Beispiel `Europe/Berlin`; bestimmt, welcher Tag gerade ist. Wann der Lauf startet, steht in der Zeile `cron`, in UTC |
+| `language` | `auto` | die Sprache einer README, deren Name sie nicht verrät, etwa `de`; `auto` bedeutet Englisch |
 | `calendar` | `auto` | `auto` folgt der Sprache; `western` oder `orthodox` gilt für alle Dateien |
 | `motion` | `auto` | `off` hält alle Bilder für alle still |
 | `link` | `true` | `false`, wenn ein Klick auf den Streifen nicht hierher führen soll |

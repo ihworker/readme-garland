@@ -85,9 +85,9 @@ Hemen görmek için **Actions** sekmesini aç, **README garland** seç, **Run wo
 
 README büyük bir görselle başlıyorsa, süsleme o görselin çevresine de konabilir. `mode: header` yaz.
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-Görselin tamamı görünür kalır, üzerine yalnızca kar yağar. Özel günden sonra orijinali yerine döner. Görseli olmayan bir README olduğu gibi kalır ve çalıştırma bunu bildirir.
+Görselin tamamı görünür kalır, üzerine yalnızca kar yağar. Özel günden sonra orijinali yerine döner. Görseli olmayan bir README olduğu gibi kalır ve çalıştırma bunu bildirir. Süslenmiş kopyalar görselini içinde taşır ve deponun geçmişinde kalır: her özel gün için boyutunun yaklaşık beş katını hesaba kat. 1 MB üzerindeki görsellere dokunulmaz.
 
 ## Özel günler
 
@@ -129,7 +129,7 @@ Bir dosya güvenle süslenemiyorsa ona dokunulmaz ve çalıştırma nedenini sö
 
 [52 tanınmış projenin 141 README dosyasında](docs/checked-readmes.md) denendi. 138’i süslendi ve baytı baytına geri döndü. Üçüne dokunulmadı: ikisi başka bir dosyaya bağlantı, biri Markdown değil.
 
-Görseller özel gün boyunca `.github/readme-garland` klasöründe durur ve onunla birlikte gider. Bağımlılık yoktur, başka sunuculardan hiçbir şey yüklenmez.
+Görseller özel gün boyunca `.github/readme-garland` klasöründe durur ve onunla birlikte gider. Bağımlılık yoktur, başka sunuculardan hiçbir şey yüklenmez. README'yi başka bir yerde, örneğin npm'de de yayımlıyorsan önce süsleri kaldır: görseller onunla birlikte gitmez.
 
 ## Sakin ya da korumalı depolar için tek satır
 
@@ -138,11 +138,11 @@ GitHub, herkese açık depolarda 60 gün boyunca hareket olmazsa zamanlanmış i
 Bunu hiç düşünmek istemiyorsan ya da ana dalın Actions’tan commit kabul etmiyorsa, README’nin başına bir satır, sonuna bir satır yapıştır. İş akışı gerekmez. Görseller kendiliğinden değişir, özel günler dışında boştur.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 `evergreen` yerine `paper` ya da `knit`, `en` yerine kendi dilini yaz. Bütün özel günler için başına `all/` ekle: `readme-garland/all/paper/tr`.
@@ -154,8 +154,8 @@ Bunu hiç düşünmek istemiyorsan ya da ana dalın Actions’tan commit kabul e
 | `look` | `evergreen` | `evergreen`, `paper` ya da `knit` |
 | `holidays` | `christmas, new-year` | yukarıdaki tablodan adlar ya da `all` |
 | `mode` | `strips` | README çevresinde `strips` ya da görselinin çevresinde `header` |
-| `timezone` | `UTC` | örneğin `Europe/Istanbul`, gün seninle birlikte değişsin diye |
-| `language` | `auto` | `auto` dosya adına bakar; ya da birini yaz, örneğin `tr` |
+| `timezone` | `UTC` | örneğin `Europe/Istanbul`; hangi günde olduğumuzu belirler. Çalışmanın başlama saati `cron` satırındadır, UTC ile |
+| `language` | `auto` | adı dilini belirtmeyen bir README için dil, örneğin `tr`; `auto` İngilizce demektir |
 | `calendar` | `auto` | `auto` dile uyar; `western` ya da `orthodox` bütün dosyalar için geçerlidir |
 | `motion` | `auto` | `off` bütün görselleri herkes için hareketsiz tutar |
 | `link` | `true` | şeride tıklamak bu sayfaya götürmesin istiyorsan `false` |

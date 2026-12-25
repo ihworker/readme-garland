@@ -85,9 +85,9 @@ jobs:
 
 如果你的 README 以一張大圖開頭，裝飾也可以圍繞這張圖。寫上 `mode: header` 即可。
 
-<a href="docs/previews/evergreen-header-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-你的圖片始終完整可見，上面只會飄雪。節日過後，原圖回到原處。沒有圖片的 README 會保持不變，執行紀錄裡也會說明。
+你的圖片始終完整可見，上面只會飄雪。節日過後，原圖回到原處。沒有圖片的 README 會保持不變，執行紀錄裡也會說明。裝飾後的副本裡帶著你的圖片，並會留在儲存庫歷史中：每個節日大約增加原圖五倍的大小。超過 1 MB 的圖片不會被更動。
 
 ## 節日
 
@@ -129,7 +129,7 @@ holidays: christmas, new-year, halloween
 
 已在 [52 個知名專案的 141 份 README](docs/checked-readmes.md) 上試過。138 份裝扮後一個位元組不差地恢復。三份沒有動：兩份是指向其他檔案的連結，一份不是 Markdown。
 
-節日期間，圖片放在 `.github/readme-garland` 裡，節後一起消失。沒有任何相依套件，也不會從其他伺服器載入內容。
+節日期間，圖片放在 `.github/readme-garland` 裡，節後一起消失。沒有任何相依套件，也不會從其他伺服器載入內容。如果你還把 README 發布到別處，例如 npm，請先取下裝飾，因為圖片不會一起過去。
 
 ## 只用一行：適合安靜的或受保護的儲存庫
 
@@ -138,11 +138,11 @@ holidays: christmas, new-year, halloween
 如果你不想操心這件事，或者主分支不接受 Actions 的提交，可以在 README 開頭貼上一行，結尾貼上一行。不需要工作流程。圖片會自動更換，節日之外則是空白。
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 把 `evergreen` 換成 `paper` 或 `knit`，把 `en` 換成你的語言。想要全部節日，就在前面加上 `all/`：`readme-garland/all/paper/zh-TW`。
@@ -154,8 +154,8 @@ holidays: christmas, new-year, halloween
 | `look` | `evergreen` | `evergreen`、`paper` 或 `knit` |
 | `holidays` | `christmas, new-year` | 上表中的名稱，或 `all` |
 | `mode` | `strips` | `strips` 圍繞 README，`header` 圍繞你的圖片 |
-| `timezone` | `UTC` | 例如 `Asia/Taipei`，讓日期與你當地同步 |
-| `language` | `auto` | `auto` 讀取檔名；也可以指定，例如 `zh-TW` |
+| `timezone` | `UTC` | 例如 `Asia/Taipei`，決定今天是哪一天。執行何時開始由 `cron` 那一行決定，使用 UTC 時間 |
+| `language` | `auto` | 檔名沒有標明語言的 README 所用的語言，例如 `zh-TW`；`auto` 表示英語 |
 | `calendar` | `auto` | `auto` 跟隨語言；`western` 或 `orthodox` 對所有檔案生效 |
 | `motion` | `auto` | `off` 讓所有人看到的圖片都靜止 |
 | `link` | `true` | 如果不希望點擊裝飾時跳到本頁，填 `false` |
