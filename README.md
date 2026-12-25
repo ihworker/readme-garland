@@ -1,7 +1,3 @@
-<!-- readme-garland:top (added for the holiday, goes away by itself; write outside these marks) -->
-<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-top-en-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-top-en-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-top-en-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/christmas-top-en-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-top-en-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-top-en-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-top-en-dark.svg"><img src=".github/readme-garland/christmas-top-en-light.svg" width="100%" alt="Merry Christmas"></picture></a></p>
-<!-- readme-garland:/top -->
-
 # README garland
 
 Dresses your README for the holidays and puts everything back afterwards, byte for byte.
@@ -168,7 +164,3 @@ A look is a folder of drawings, a language is one small file. No code to change:
 ## License
 
 MIT. All drawings were made for this project. The greetings are drawn with [open-licensed fonts](art/fonts.json).
-
-<!-- readme-garland:bottom pad=1 eol=1 (added for the holiday, goes away by itself; write outside these marks) -->
-<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/christmas-bottom-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark.svg"><img src=".github/readme-garland/christmas-bottom-light.svg" width="100%" alt=""></picture></a></p>
-<!-- readme-garland:/bottom -->

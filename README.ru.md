@@ -1,7 +1,3 @@
-<!-- readme-garland:top (added for the holiday, goes away by itself; write outside these marks) -->
-<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-top-ru-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/new-year-top-ru-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-top-ru-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/new-year-top-ru-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-top-ru-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/new-year-top-ru-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-top-ru-dark.svg"><img src=".github/readme-garland/new-year-top-ru-light.svg" width="100%" alt="С Новым годом"></picture></a></p>
-<!-- readme-garland:/top -->
-
 # README garland
 
 Наряжает README к праздникам, а потом возвращает всё как было, байт в байт.
@@ -168,7 +164,3 @@ holidays: christmas, new-year, halloween
 ## Лицензия
 
 MIT. Все рисунки сделаны для этого проекта. Поздравления нарисованы [шрифтами с открытой лицензией](art/fonts.json).
-
-<!-- readme-garland:bottom pad=1 eol=1 (added for the holiday, goes away by itself; write outside these marks) -->
-<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-bottom-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/new-year-bottom-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/new-year-bottom-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/new-year-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/new-year-bottom-dark.svg"><img src=".github/readme-garland/new-year-bottom-light.svg" width="100%" alt=""></picture></a></p>
-<!-- readme-garland:/bottom -->
