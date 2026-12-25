@@ -86,12 +86,15 @@ const css = (p) => `
 .g{--s:${p.stem}}.b{--l:${p.back[0]};--d:${p.back[1]}}.m{--l:${p.mid[0]};--d:${p.mid[1]}}.f{--l:${p.front[0]};--d:${p.front[1]}}
 .i{--l:${p.snowTop};--d:${p.snowLow};--s:none}.i path{stroke-width:1.7}
 .h{--hl:${p.night ? "#3f8a5c" : "#35784f"};--hd:${p.night ? "#1d5538" : "#174a30"}}
-.g path{fill:none;stroke-linecap:round;stroke-width:1.35}${RAIN}`;
+.g path{fill:none;stroke-linecap:round;stroke-width:1.35}${RAIN}.tick{transform:rotate(-30deg)}`;
 const MOTION = `
 .w{animation:w 4.8s ease-in-out infinite}.w1{animation-delay:-1.3s}.w2{animation-delay:-2.7s}.w3{animation-delay:-3.9s}
 ${FALL}${RAIN_MOVES}.k{animation:k 9s ease-in-out infinite;transform-box:fill-box;transform-origin:45% 95%}
 @keyframes w{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes k{0%,44%,60%,100%{transform:none}47%,50%{transform:rotate(-7deg)}53%,57%{transform:rotate(4deg)}}`;
+@keyframes k{0%,44%,60%,100%{transform:none}47%,50%{transform:rotate(-7deg)}53%,57%{transform:rotate(4deg)}}
+.sway{animation:sway 6s ease-in-out infinite}.s1{animation-duration:7.2s;animation-delay:-2s}.s2{animation-duration:5.4s;animation-delay:-3.5s}@keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.tick{animation:tick 60s steps(60) infinite}@keyframes tick{from{transform:rotate(-30deg)}to{transform:rotate(0)}}.sec{animation:sec 60s steps(60) infinite}@keyframes sec{to{transform:rotate(360deg)}}
+.boom{animation:boom 5.6s ease-out infinite}.b1{animation-delay:-1.5s}.b2{animation-delay:-2.9s}.b3{animation-delay:-4.2s}@keyframes boom{0%{transform:scale(.08);opacity:0}6%{opacity:1}48%{transform:scale(1);opacity:1}78%,100%{transform:scale(1.1);opacity:0}}`;
 
 const defs = (p, r) => `
 <g id="s0">${spray(r, 74, [[0.16, 1, 0.5], [0.3, -1, 0.5], [0.48, 1, 0.4], [0.6, -1, 0.34]])}</g>
@@ -263,6 +266,106 @@ function header({ theme, narrow }, { extra = () => "", spotsAt = [] } = {}) {
     parts.map((q) => q.bulbs).join("") + "</svg>";
 }
 
+// ---------------------------------------------------------------- New Year
+
+const GLASS = { berry: ["#b3202f", "#6d0d1b", "#f3c9a0"], gold: ["#d9a62e", "#8a5c0f", "#fff3c9"], teal: ["#1f7f82", "#0c4247", "#cfeee8"], silver: ["#b9c7d6", "#66788c", "#ffffff"], navy: ["#2f5590", "#142a52", "#dfe9f8"] };
+
+const glassDefs = `<radialGradient id="gh" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".22" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+<linearGradient id="br" x2="1" y2="1"><stop offset="0" stop-color="#ffeeb8"/><stop offset=".45" stop-color="#d09a35"/><stop offset="1" stop-color="#84570f"/></linearGradient>
+<g id="cap"><path d="M-3.2 0h6.4v4.4h-6.4z" fill="url(#br)"/><path d="M-3.2 1.6h6.4M-3.2 3.2h6.4" stroke="#7a5212" stroke-width=".5"/><circle cy="-1.8" r="2" fill="none" stroke="#b98427" stroke-width="1"/></g>`;
+
+/** Blown glass on a thread: a ball, a drop or an icicle, hung from (0, 0) by `drop` units. */
+function glass(kind, tone, drop, k = 1) {
+  const [body, deep, trim] = GLASS[tone];
+  const shapes = {
+    ball: ["M0 4C8 4 13.500 10 13.500 17.500 13.500 25 8 31 0 31-8 31-13.500 25-13.500 17.500-13.500 10-8 4 0 4Z", `<path d="M-13 14.500Q0 20 13 14.500V20.500Q0 26 -13 20.500Z" fill="${deep}" opacity=".55"/><path d="M-13.200 14.500Q0 20 13.200 14.500M-13 20.500Q0 26 13 20.500" fill="none" stroke="${trim}" stroke-width=".9"/><path d="M-9 18.600l2.200-2 2.200 2-2.200 2.200zM-2.200 20.300l2.200-2 2.200 2-2.200 2.200zM4.600 18.600l2.200-2 2.200 2-2.200 2.200z" fill="${trim}"/>`],
+    drop: ["M0 4C7 4 11 9 11 15 11 23 4 28 1.800 36L0 45-1.800 36C-4 28-11 23-11 15-11 9-7 4 0 4Z", `<path d="M-10.800 13Q0 17 10.800 13M-10 19Q0 23.500 10 19" fill="none" stroke="${trim}" stroke-width="1"/><path d="M-10.500 14.500Q0 18.500 10.500 14.500L9.800 18Q0 22-9.800 18Z" fill="${trim}" opacity=".35"/><circle cy="32" r="1.300" fill="${trim}"/>`],
+    icicle: ["M0 4C4 4 5 8 4.400 14 3.800 26 1.800 40 0 54-1.800 40-3.800 26-4.400 14-5 8-4 4 0 4Z", `<path d="M-4.600 10Q0 14 4.600 8M-4.200 17Q0 21 4.200 15M-3.600 24Q0 28 3.600 22M-2.800 31Q0 35 2.800 29M-2 38Q0 41 2 36" fill="none" stroke="${trim}" stroke-width=".9" opacity=".85"/>`],
+  };
+  const [d, art] = shapes[kind];
+  return `<path d="M0 0V${n(drop)}" stroke="#b98427" stroke-width=".8"/><g transform="translate(0 ${n(drop)})scale(${n(k, 2)})"><path d="${d}" fill="${body}"/>${art}<path d="${d}" fill="url(#gh)"/><use href="#cap"/></g>`.replace(/(\.\d)00/g, "$1");
+}
+const hanging = (x, y, i, body) => `<g transform="translate(${x} ${y})"><g class="sway s${i % 3}">${body}</g></g>`;
+
+/** A brass clock, five minutes to midnight. Its minute hand really moves. */
+function clock(R) {
+  let ticks = "";
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * 2 * Math.PI, long = i % 5 === 0, from = R * (long ? 0.68 : 0.76), to = R * 0.82;
+    ticks += `M${n(Math.sin(a) * from)} ${n(-Math.cos(a) * from)}L${n(Math.sin(a) * to)} ${n(-Math.cos(a) * to)}`;
+  }
+  const hand = (l, w) => `M${n(-w)} ${n(l * 0.16)}L${n(-w * 0.7)} ${n(-l * 0.72)} 0 ${n(-l)} ${n(w * 0.7)} ${n(-l * 0.72)} ${n(w)} ${n(l * 0.16)}Z`;
+  return `<circle cy="3" r="${n(R * 1.02)}" fill="#04101f" opacity=".25"/><circle r="${R}" fill="url(#br)"/><circle r="${n(R * 0.9)}" fill="#7a5212"/><circle r="${n(R * 0.87)}" fill="#fbf4e2"/><circle r="${n(R * 0.87)}" fill="url(#gh)" opacity=".35"/><path d="${ticks}" stroke="#3b2a16" stroke-width="${n(R * 0.035, 2)}"/><circle r="${n(R * 0.56)}" fill="none" stroke="#c89b46" stroke-width=".7"/><path d="${hand(R * 0.46, R * 0.055)}" transform="rotate(-3)" fill="#22303f"/><g class="tick"><path d="${hand(R * 0.72, R * 0.04)}" fill="#22303f"/></g><g class="sec"><path d="M0 ${n(R * 0.18)}V${n(-R * 0.74)}" stroke="#b3202f" stroke-width="${n(R * 0.028, 2)}"/></g><circle r="${n(R * 0.07)}" fill="#b3202f"/><path d="M${n(-R * 0.5)} ${n(-R * 0.6)}Q0 ${n(-R * 0.98)} ${n(R * 0.3)} ${n(-R * 0.74)}" fill="none" stroke="#fff" stroke-width="${n(R * 0.05)}" stroke-linecap="round" opacity=".55"/>`;
+}
+
+/** Gold dust among the snow. */
+function dust(r, w, h, count, header = false) {
+  let s = "";
+  for (let i = 0; i < count; i++) {
+    const f = header ? { ...fallingIn(r, w, [20, 34]), y: 0 } : falling(r, w, h, [10, 18]);
+    s += `<g ${f.attrs}><path transform="translate(${n(f.x)} ${n(f.y)})rotate(${r.int(0, 80)})scale(${n(r.range(0.7, 1.3), 2)})" d="M0-3 .8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z"/></g>`;
+  }
+  return `<g fill="#dba63a">${s}</g>`;
+}
+
+function newYearTop({ theme, narrow }) {
+  const p = PALETTE[theme], r = rng(narrow ? 70 : 52), [w, h] = narrow ? [360, 152] : [880, 200], mid = w / 2;
+  const R = narrow ? 24 : 35, cy = narrow ? 30 : 43;
+  const curve = narrow ? [mid - 22, 36, mid - 70, 58, 80, 52, 20, 22] : [mid - 32, 50, mid - 130, 88, 170, 82, 36, 32];
+  const mirror = curve.map((v, i) => (i % 2 ? v : w - v));
+  const lush = (t) => (narrow ? 0.34 : 0.5) + (narrow ? 0.12 : 0.18) * Math.sin(Math.PI * t);
+  const spots = [[mid, cy, R + 8]];
+  const a = garland(r, curve, p, { step: narrow ? 10 : 13, lush, lights: 1.5, avoid: spots }), c = garland(r, mirror, p, { step: narrow ? 10 : 13, lush, lights: 1.5, avoid: spots });
+  const toys = narrow
+    ? [[26, 26, "drop", "berry", 34, 0.62], [54, 40, "ball", "gold", 14, 0.6], [334, 26, "drop", "teal", 34, 0.62], [306, 40, "ball", "berry", 14, 0.6]]
+    : [[58, 44, "ball", "berry", 36, 1.02], [104, 58, "drop", "gold", 46, 1], [150, 68, "icicle", "silver", 14, 0.95], [196, 76, "ball", "teal", 40, 0.72], [276, 78, "ball", "gold", 5, 0.5], [604, 78, "ball", "berry", 5, 0.5], [684, 76, "ball", "gold", 40, 0.72], [730, 68, "icicle", "silver", 14, 0.95], [776, 58, "drop", "teal", 46, 1], [822, 44, "ball", "navy", 36, 1.02]];
+  return open(w, h, p, r, glassDefs) + flakes(rng(5), w, h, narrow ? 10 : 22, p) + dust(rng(6), w, h, narrow ? 8 : 20) +
+    toys.map(([x, y, kind, tone, drop, k], i) => hanging(x, y, i, glass(kind, tone, drop, k))).join("") + a.greens + c.greens + a.wire + c.wire + a.bulbs + c.bulbs +
+    `<g transform="translate(${mid} ${cy})">${clock(R)}</g>` + cluster(mid - R * 0.92, cy + R * 0.5, 30, narrow ? 0.44 : 0.66, { cones: 0, leaves: [-160, 100], berries: 3 }) + cluster(mid + R * 0.92, cy + R * 0.5, -30, narrow ? 0.44 : 0.66, { cones: 0, leaves: [-20, 80], berries: 3 }) + GREETING(p);
+}
+
+/** Fireworks: rays that end in sparks. */
+function burst(r, x, y, R, color, i) {
+  let rays = "", sparks = "";
+  const count = r.int(13, 17), turn = r.range(0, 1);
+  for (let k = 0; k < count * 2; k++) {
+    const a = ((k + turn) / (count * 2)) * 2 * Math.PI, far = k % 2 ? R * r.range(0.9, 1) : R * r.range(0.5, 0.62), c = Math.cos(a), s = Math.sin(a);
+    rays += `M${n(c * far * 0.34)} ${n(s * far * 0.34)}Q${n(c * far * 0.75)} ${n(s * far * 0.75 - 1)} ${n(c * far)} ${n(s * far + far * 0.07)}`;
+    sparks += `<circle cx="${n(c * far)}" cy="${n(s * far + far * 0.07)}" r="${k % 2 ? 1.7 : 1.2}"/>`;
+  }
+  return `<g transform="translate(${n(x)} ${n(y)})"><g class="boom b${i % 4}"><path d="${rays}" fill="none" stroke="${color}" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><g fill="${color}">${sparks}</g></g></g>`;
+}
+
+function newYearBottom({ theme, narrow }) {
+  return bottom({ theme, narrow }, ({ p, r, w, h, k, back, front, fir, shade, glints }) => {
+    const tones = p.night ? ["#ffd668", "#ff7f86", "#6fd6cf", "#a9c8ff"] : ["#d79a1e", "#c0283a", "#1f8a86", "#3b66a8"];
+    const sky = narrow ? [[70, 38, 32, 0], [180, 26, 22, 1], [292, 40, 34, 2]] : [[96, 44, 38, 0], [226, 38, 30, 1], [440, 26, 22, 3], [664, 40, 33, 2], [792, 46, 40, 0]];
+    const base = h - (narrow ? 34 : 38), size = narrow ? 0.82 : 1.12, step = narrow ? 50 : 74, x0 = w / 2 - step * 1.5;
+    const digit = (i, extra) => `<path d="{{digit${i + 1}}}" ${extra}/>`;
+    const digits = [0, 1, 2, 3].map((i) => {
+      const deep = [5, 4, 3, 2, 1].map((o) => digit(i, `transform="translate(${n(o * 0.9)} ${n(o * 0.9)})" fill="#7a4f0e"`)).join("");
+      return `<g transform="translate(${n(x0 + i * step)} ${base})rotate(${[-3, 2, -1.5, 3][i]})scale(${size})"><g fill="${p.snowTop}" stroke="${p.night ? "none" : "#c3d3e4"}" stroke-width=".5">${digit(i, 'transform="translate(1 -5)"')}</g>${deep}${digit(i, 'fill="url(#br)"')}<g clip-path="none">${digit(i, 'fill="none" stroke="#fff3cf" stroke-width="1" opacity=".7"')}</g></g>`;
+    }).join("");
+    const toy = (x, y, tone, s, turn) => `<g transform="translate(${n(x)} ${n(y)})rotate(${turn})scale(${s})"><g transform="translate(0-17.5)">${glass("ball", tone, 0)}</g></g>`;
+    const lying = narrow ? toy(56, h - 24, "berry", 0.62, 70) + toy(312, h - 26, "teal", 0.6, -64) : toy(236, h - 32, "berry", 0.86, 66) + toy(268, h - 25, "silver", 0.62, -100) + toy(640, h - 30, "teal", 0.84, -58);
+    const bs = narrow ? 0.34 : 0.44, bx = x0 + step * 3 + (narrow ? 4 : 6), by = base - 70 * size;
+    return `<defs>${glassDefs}</defs>` + sky.map(([x, y, R, c], i) => burst(r, x, y, R, tones[c], i)).join("") + flakes(rng(8), w, h - 26, narrow ? 10 : 22, p) +
+      `<g mask="url(#mk)"><path d="${back}" fill="url(#d0)"/></g>` + (narrow ? fir(24, h - 48, 66) + fir(336, h - 50, 74) : fir(66, h - 54, 86) + fir(118, h - 52, 54) + fir(756, h - 60, 62) + fir(812, h - 56, 88)) +
+      digits + `<g transform="translate(${n(bx + 26 * k)} ${n(by - 97 * bs)})scale(${-bs} ${bs})"><g class="k">${FINCH}</g></g>` +
+      `<g mask="url(#mk)"><path d="${front}" fill="url(#d1)"/></g>` + shade(w / 2, h - 20, narrow ? 100 : 150, 4) + lying + `<g fill="#fff">${glints}</g></svg>`;
+  });
+}
+
+const newYearHeader = ({ theme, narrow }) => {
+  const at = narrow ? [[62, 40, "ball", "berry", 3, 0.42], [132, 44, "ball", "gold", 3, 0.4], [308, 44, "ball", "teal", 3, 0.4], [378, 40, "ball", "navy", 3, 0.42]]
+    : [[90, 54, "ball", "berry", 8, 0.66], [160, 62, "drop", "gold", 6, 0.62], [226, 58, "ball", "teal", 6, 0.52], [654, 58, "ball", "gold", 6, 0.52], [720, 62, "drop", "teal", 6, 0.62], [790, 54, "ball", "navy", 8, 0.66]];
+  return header({ theme, narrow }, {
+    spotsAt: [[narrow ? 220 : 440, narrow ? 34 : 44, 34]],
+    extra: () => `<defs>${glassDefs}</defs>` + at.map(([x, y, kind, tone, drop, k], i) => hanging(x, y, i, glass(kind, tone, drop, k))).join("") + (narrow ? "" : `<g transform="translate(440 42)">${clock(30)}</g>`),
+  });
+};
+
 export const draw = {
   christmas: { top: christmasTop, bottom, header },
+  "new-year": { top: newYearTop, bottom: newYearBottom, header: newYearHeader },
 };

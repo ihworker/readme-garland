@@ -15,6 +15,7 @@ export function localDir(root) {
   return {
     list: async (dir) => (existsSync(full(dir)) ? readdirSync(full(dir)).sort().map((name) => ({ name, path: path.posix.join(dir, name), type: kind(path.posix.join(dir, name)) })) : []),
     read: async (p) => (existsSync(full(p)) && kind(p) === "file" ? readFileSync(full(p)) : null),
+    same: async (p, bytes) => existsSync(full(p)) && kind(p) === "file" && readFileSync(full(p)).equals(bytes),
     link: async (p) => { try { return kind(p) === "link" ? readlinkSync(full(p)) : null; } catch { return null; } },
     fetch: download,
     save(changes) {

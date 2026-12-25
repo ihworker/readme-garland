@@ -121,7 +121,7 @@ for (const id of looks) {
       set[w] = Object.fromEntries([..."0123456789"].map((d) => {
         if (look.kind === "stitches") {
           const map = raster(d, f.file, f.pixel, f.variations);
-          return [d, stitches(map, look[w].stitch, Math.round((look.digits.cols - map.w) / 2), look.digits.rows - map.h)];
+          return [d, stitches(map, look.digits[w], Math.round((look.digits.cols - map.w) / 2), look.digits.rows - map.h)];
         }
         const o = outline(d, f.file, look.digits.size, { variations: f.variations });
         return [d, outline(d, f.file, look.digits.size, { variations: f.variations, x: -(o.box[0] + o.box[2]) / 2 }).d];

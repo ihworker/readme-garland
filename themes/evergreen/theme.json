@@ -20,28 +20,13 @@
   "lettering": {
     "kind": "outline",
     "fonts": {
-      "Latin": [
-        "fondamento",
-        "kurale"
-      ],
-      "Cyrillic": [
-        "kurale"
-      ],
-      "Arabic": [
-        "aref-ruqaa"
-      ],
-      "Hans": [
-        "ma-shan-zheng"
-      ],
-      "Hant": [
-        "lxgw-wenkai-tc"
-      ],
-      "Japanese": [
-        "yuji-syuku"
-      ],
-      "Korean": [
-        "song-myung"
-      ]
+      "Latin": ["fondamento", "kurale"],
+      "Cyrillic": ["kurale"],
+      "Arabic": ["aref-ruqaa"],
+      "Hans": ["ma-shan-zheng"],
+      "Hant": ["lxgw-wenkai-tc"],
+      "Japanese": ["yuji-syuku"],
+      "Korean": ["song-myung"]
     },
     "scale": {
       "Arabic": 1.3,
@@ -63,8 +48,18 @@
       "max": 256
     },
     "digits": {
-      "font": "elsie",
+      "font": "yeseva",
       "size": 100
+    },
+    "new-year": {
+      "wide": {
+        "y": 156,
+        "size": 56
+      },
+      "narrow": {
+        "y": 112,
+        "size": 34
+      }
     }
   }
 }

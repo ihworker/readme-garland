@@ -3,6 +3,8 @@
 <style id="motion">.z{animation:z 7s ease-in-out infinite;transform-origin:0 0}.z1{animation-duration:8.6s;animation-delay:-3s}.z2{animation-duration:6.2s;animation-delay:-4.5s}.z3{animation-duration:9.4s;animation-delay:-1.5s}
 .fall{animation:fall linear infinite}@keyframes fall{from{transform:translate(var(--a),var(--b))}to{transform:translate(var(--c),var(--d))}}.rain{animation:rain linear infinite}@keyframes rain{from{transform:translate(calc(var(--x)*-.5),-14px)}to{transform:translate(calc(var(--x)*.5),calc(var(--h)*1px + 14px))}}.r{animation:r 46s linear infinite}.u{animation:u 5s ease-out infinite}.u1{animation-delay:-1.25s}.u2{animation-delay:-2.5s}.u3{animation-delay:-3.75s}
 .v{animation:v 23s steps(1) infinite}.v1{animation-delay:-5s}.v2{animation-delay:-11s}.v3{animation-delay:-17s}
+.pop{animation:pop 6.4s ease-out infinite}.o1{animation-delay:-1.7s}.o2{animation-delay:-3.3s}.o3{animation-delay:-4.9s}@keyframes pop{0%{transform:scale(0)rotate(-40deg);opacity:0}8%{opacity:1}34%,70%{transform:scale(1);opacity:1}90%,100%{transform:scale(1.06);opacity:0}}
+.bob{animation:bob 7s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @keyframes z{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
 @keyframes r{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
 @keyframes u{from{transform:translate(0,0)scale(.35);opacity:0}18%{opacity:1}to{transform:translate(26px,-20px)scale(1.25);opacity:0}}

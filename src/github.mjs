@@ -72,6 +72,7 @@ export function github({ token, repository, branch, api = "https://api.github.co
     get lastCommit() { return headDate; },
     list: async (dir) => (await tree(dir)).filter((e) => e.type !== "commit").map((e) => ({ name: e.path, path: dir ? `${dir}/${e.path}` : e.path, type: type(e) })),
     read: async (p) => { const e = await entry(p); return e && e.type === "blob" && type(e) === "file" ? blob(e.sha) : null; },
+    same: async (p, bytes) => (await entry(p))?.sha === blobId(bytes),
     link: async (p) => { const e = await entry(p); return e && type(e) === "link" ? (await blob(e.sha)).toString("utf8") : null; },
     fetch: download,
 
@@ -81,7 +82,11 @@ export function github({ token, repository, branch, api = "https://api.github.co
       if (clean.length > 380000) return null; // the endpoint stops at 400 KB; the local checks still apply
       try {
         const [before, after] = [normalise(await render(clean)), normalise(await render(dressed))];
-        return before === after ? null : "GitHub would show the rest of the file differently with a strip around it";
+        if (before === after) return null;
+        let i = 0;
+        while (before[i] === after[i]) i++;
+        console.log(`Rendered differently from here on.\n  before: ${before.slice(Math.max(0, i - 60), i + 160)}\n  after:  ${after.slice(Math.max(0, i - 60), i + 160)}`);
+        return "GitHub would show the rest of the file differently with a strip around it";
       } catch (error) {
         if (error instanceof ApiError) return `GitHub could not preview it right now (${error.status}); the next run tries again`;
         throw error;
@@ -96,6 +101,8 @@ export function github({ token, repository, branch, api = "https://api.github.co
         if (bytes === null) { if (old) items.push({ path: p, mode: old.mode, type: "blob", sha: null }); continue; }
         const mode = old?.mode === "100755" ? "100755" : "100644";
         if (old?.sha === blobId(bytes)) continue;
+        // Our own pictures are plain ASCII and can travel inside the tree: one request for all of them.
+        if (/\.(?:svg|json)$/.test(p) && !bytes.some((c) => c > 126)) { items.push({ path: p, mode, type: "blob", content: bytes.toString("latin1") }); continue; }
         const sha = (await call("POST", `${git}/blobs`, { content: bytes.toString("base64"), encoding: "base64" })).sha;
         items.push({ path: p, mode, type: "blob", sha });
       }

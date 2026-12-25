@@ -47,7 +47,9 @@
     "digits": {
       "font": "jersey-10",
       "cols": 8,
-      "rows": 11
+      "rows": 10,
+      "wide": [5, 4, 2.5],
+      "narrow": [4, 3.2, 2]
     }
   }
 }

@@ -20,28 +20,13 @@
   "lettering": {
     "kind": "outline",
     "fonts": {
-      "Latin": [
-        "elsie",
-        "yeseva"
-      ],
-      "Cyrillic": [
-        "yeseva"
-      ],
-      "Arabic": [
-        "rakkas"
-      ],
-      "Hans": [
-        "noto-serif-sc"
-      ],
-      "Hant": [
-        "noto-serif-tc"
-      ],
-      "Japanese": [
-        "kaisei-decol"
-      ],
-      "Korean": [
-        "gowun-batang"
-      ]
+      "Latin": ["elsie", "yeseva"],
+      "Cyrillic": ["yeseva"],
+      "Arabic": ["rakkas"],
+      "Hans": ["noto-serif-sc"],
+      "Hant": ["noto-serif-tc"],
+      "Japanese": ["kaisei-decol"],
+      "Korean": ["gowun-batang"]
     },
     "scale": {
       "Arabic": 1.35,
@@ -52,11 +37,7 @@
     },
     "threads": {
       "from": -4,
-      "at": [
-        0.05,
-        0.5,
-        0.94
-      ]
+      "at": [0.05, 0.5, 0.94]
     },
     "wide": {
       "x": 440,
@@ -71,8 +52,28 @@
       "max": 286
     },
     "digits": {
-      "font": "elsie",
+      "font": "rakkas",
       "size": 100
+    },
+    "new-year": {
+      "wide": {
+        "y": 134,
+        "size": 58,
+        "max": 480,
+        "threads": {
+          "from": 20,
+          "at": [0.05, 0.5, 0.94]
+        }
+      },
+      "narrow": {
+        "y": 108,
+        "size": 33,
+        "max": 270,
+        "threads": {
+          "from": 20,
+          "at": [0.05, 0.94]
+        }
+      }
     }
   }
 }

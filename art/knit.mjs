@@ -151,7 +151,7 @@ function fringe(r, x, y, len, count, gap, dir, colors, p) {
   return Object.entries(by).map(([c, d]) => `<path d="${d}" fill="none" stroke="#14060a" stroke-width="2.600" opacity=".35" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${p[c]}" stroke-width="1.900" stroke-linecap="round"/>`).join("").replace(/(\.\d)00/g, "$1");
 }
 
-const STILL = `${RAIN}.go{transform:translateX(var(--rest))}.l1,.l2{opacity:0}`;
+const STILL = `${RAIN}.go{transform:translateX(var(--rest))}.l1,.l2,.x0,.x1{opacity:0}`;
 const MOTION = `.z{animation:z 5.500s ease-in-out infinite;transform-origin:0 0}.z1{animation-duration:6.400s;animation-delay:-2s}.z2{animation-duration:5.900s;animation-delay:-3.700s}.z3{animation-duration:6.900s;animation-delay:-1.200s}
 .f{animation:f linear infinite}.go{animation:go var(--d) steps(var(--n)) infinite}
 .l0{animation:l .54s steps(1) infinite}.l1{animation:l .54s steps(1) -.18s infinite}.l2{animation:l .54s steps(1) -.36s infinite}
@@ -159,6 +159,8 @@ const MOTION = `.z{animation:z 5.500s ease-in-out infinite;transform-origin:0 0}
 @keyframes z{0%,100%{transform:rotate(-2.200deg)}50%{transform:rotate(2.200deg)}}
 @keyframes f{from{transform:translateY(var(--a))}to{transform:translateY(var(--b))}}
 @keyframes go{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
+.x0{animation:x0 var(--t) steps(1) infinite}.x1{animation:x1 var(--t) steps(1) infinite}.x2{animation:x2 var(--t) steps(1) infinite}@keyframes x0{0%{opacity:1}14%,100%{opacity:0}}@keyframes x1{0%{opacity:0}14%{opacity:1}30%,100%{opacity:0}}@keyframes x2{0%{opacity:0}30%{opacity:1}74%,100%{opacity:0}}
+.y0{animation:y 5s steps(1) infinite}.y1{animation:y 7s steps(1) -3s infinite}@keyframes y{0%,70%{opacity:1}71%,92%{opacity:.25}93%{opacity:1}}
 @keyframes l{0%{opacity:1}33.300%,100%{opacity:0}}
 @keyframes e{0%,100%{opacity:.4}50%{opacity:.08}}`.replace(/(\.\d)00/g, "$1");
 
@@ -344,6 +346,150 @@ function christmasHeader({ theme, narrow }) {
     `<g transform="translate(${n((w - s.w) / 2)} {{total}})"><g transform="translate(0-${rise})">${s.body}</g></g></svg>`;
 }
 
+// ---------------------------------------------------------------- New Year
+
+/** A small pennant with one digit of the year counted into it. */
+function pennant(G, p, i, base, trim) {
+  const [W, H] = G, cols = 12, rows = 21, w = cols * W, h = rows * H;
+  const d = `M0 0H${n(w)}V${n(h * 0.78)}L${n(w / 2)} ${n(h)} 0 ${n(h * 0.78)}Z`;
+  const c = (x, y) => (y === 1 || y === 3 ? trim : y === 2 ? (x % 2 ? "y" : base) : y > 15 && Math.abs(x - 5.5) < 1 + (20 - y) * 0.2 && y % 2 ? "y" : base);
+  return piece(d, cols, rows, c, G, p).replace(/<path d="[^"]*" fill="url\(#kt\)"\/>/, (tex) => `<g transform="translate(${2 * W} ${5 * H})"><path d="{{digit${i}}}" transform="translate(0 ${H})" fill="${p.k}" opacity=".55"/><path d="{{digit${i}}}" fill="${p.w}"/></g>${tex}`);
+}
+
+const SPARKS = [
+  sprite(`
+.....
+..#..
+.###.
+..#..
+.....`),
+  sprite(`
+....#....
+.#..#..#.
+..#...#..
+....#....
+##.###.##
+....#....
+..#...#..
+.#..#..#.
+....#....`),
+  sprite(`
+......#......
+..#...#...#..
+...#.....#...
+.#....#....#.
+...#..#..#...
+.............
+###.##.##.###
+.............
+...#..#..#...
+.#....#....#.
+...#.....#...
+..#...#...#..
+......#......`),
+];
+/** A firework in three frames; the still version shows it open. */
+const spark = (x, y, c, G, p, t, lag) => `<g style="--t:${t}s">${SPARKS.map((f, i) => `<g class="x${i}" style="animation-delay:-${lag}s" transform="translate(${n((x - (f.w - 1) / 2) * G[0])} ${n((y - (f.h - 1) / 2) * G[1])})">${chart(f.w, f.h, (cx, cy) => (at(f, cx, cy) ? c : null), G, p)}</g>`).join("")}</g>`;
+
+const HOUSES = [
+  sprite(`
+.....w.....
+....www....
+...wwwww...
+..wwwwwww..
+.wwRRRRRww.
+.RRRRRRRRR.
+.RyyRRRyyR.
+.RyyRRRyyR.
+.RRRRkRRRR.
+.RRRRkRRRR.`),
+  sprite(`
+...ww....
+..wwww...
+.wwwwww..
+wwwwwwww.
+.GGGGGG..
+.GyGGyG..
+.GGGGGG..
+.GyGGyG..
+.GGGGGG..
+.GyGGkG..
+.GGGGkG..`),
+  sprite(`
+.wwwwwwwwwww.
+wwwwwwwwwwwww
+.YYYYYYYYYYY.
+.YkkYYYYYkkY.
+.YkkYYkYYkkY.
+.YYYYYkYYYYY.`),
+];
+
+/** Midnight on a scarf: a street with lit windows and fireworks above it. */
+function midnight(cols, G, p, narrow) {
+  const [W, H] = G, rows = narrow ? 46 : 37, w = cols * W, h = rows * H, bg = p.party, line = rows - 7, r = rng(narrow ? 5 : 9);
+  const tone = { R: bg === "r" ? "b" : "r", G: "g", Y: "i" };
+  const street = [];
+  for (let x = 2, i = 0; x < cols - 13; i++) { const s = HOUSES[(i * 2 + 1) % 3]; street.push([s, x]); x += s.w + r.int(1, narrow ? 3 : 6); }
+  const edge = (x, row) => (row === 0 || row === 2 ? "w" : row === 1 ? (mod(x, 4) < 2 ? "y" : bg) : null);
+  const back = (x, y) => {
+    const e = edge(x, y < 3 ? y : rows - 1 - y);
+    if (e) return e;
+    if (y >= line) return y === line && mod(x * 5, 9) < 2 ? bg : "w";
+    for (const [s, sx] of street) { const c = at(s, x - sx, y - (line - s.h)); if (c) return tone[c] ?? c; }
+    return bg;
+  };
+  const d = `M0 0H${w}V${n(h)}H0Z`, sky = narrow
+    ? [[14, 24, "y", 3.4, 0.4], [40, 22, "w", 4.1, 1.9], [66, 24, "i", 3.7, 2.8]]
+    : [[14, 12, "y", 3.4, 0.4], [38, 13, "i", 4.3, 1.7], [62, 11, "w", 3.8, 2.4], [86, 13, "y", 4.6, 3.1], [108, 11, "i", 3.6, 1.1], [130, 13, "w", 4.2, 2.2], [152, 12, "y", 3.9, 0.9]];
+  const year = narrow ? [0, 1, 2, 3].map((i) => `<g transform="translate(${n((Math.floor(cols / 2) - 20 + i * 10) * W)} ${n(6 * H)})"><path d="{{digit${i + 1}}}" fill="${p.y}"/></g>`).join("") : "";
+  const ends = Math.floor(rows / 2), knots = ["w", bg];
+  return {
+    w, h,
+    body: `${drop(d, p, 1.1)}${fringe(rng(4), 1, H, narrow ? 12 : 20, ends, 2 * H, "left", knots, p)}${fringe(rng(6), w - 1, H, narrow ? 12 : 20, ends, 2 * H, "right", knots, p)}<clipPath id="sc"><path d="${d}"/></clipPath><clipPath id="sk"><path d="M0 ${n(3 * H)}H${w}V${n(line * H)}H0Z"/></clipPath><g clip-path="url(#sc)">${chart(cols, rows, back, G, p)}<g clip-path="url(#sk)"><g transform="translate(0 ${n(3 * H)})" opacity=".7">${stitchSnow(rng(21), cols, line - 3, narrow ? 12 : 26, G, p, "w")}</g>${sky.map(([x, y, c, t, lag]) => spark(x, y, c, G, p, t, lag)).join("")}</g>${year}<path d="${d}" fill="url(#kt)"/><path d="${d}" fill="none" stroke="#14060a" stroke-width="8" opacity=".1"/></g>`,
+  };
+}
+
+const PARTY = { light: { ground: "b", party: "b" }, dark: { ground: "r", party: "r" } };
+
+function newYearTop({ theme, narrow }) {
+  seq = 0;
+  const p = { ...PALETTE[theme], ...PARTY[theme] }, G = GAUGE.wide, [w, h] = narrow ? [360, 158] : [880, 160];
+  const sag = (x) => (narrow ? 8 : 10) + (narrow ? 12 : 22) * (1 - ((2 * x) / w - 1) ** 2);
+  const cord = `M-4 ${n(sag(0))}Q${w / 2} ${n(2 * sag(w / 2) - sag(0))} ${w + 4} ${n(sag(w))}`;
+  const b = banner(p, narrow), fit = Math.min(1, (narrow ? w - 14 : 536) / b.w), bw = b.w * fit, bx = (w - bw) / 2, by = narrow ? 22 : 30;
+  const pegs = (narrow ? [0.06, 0.5, 0.94] : [0.04, 0.35, 0.65, 0.96]).map((k) => peg(bx + bw * k, sag(bx + bw * k))).join("");
+  const other = p.ground === "b" ? "r" : "b";
+  const flags = narrow ? "" : [[46, 1, other, "w"], [122, 2, "g", "w"], [w - 122, 3, "g", "w"], [w - 46, 4, other, "w"]].map(([x, i, base, trim]) => hung(x, sag(x), 30, pennant(G, p, i, base, trim), i)).join("");
+  return open(w, h, G, WORDS(narrow)) + `<path d="${cord}" fill="none" stroke="${p.cord}" stroke-width="2.2"/><path d="${cord}" fill="none" stroke="${p.cordLit}" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>` + flags + `<g transform="translate(${n(bx)} ${by})scale(${n(fit, 3)})">${b.body}</g>` + pegs + (narrow ? "" : bulbs([84, 164, 716, 796], sag, p)) + "</svg>";
+}
+
+function newYearBottom({ theme, narrow }) {
+  seq = 0;
+  const p = { ...PALETTE[theme], ...PARTY[theme] }, G = narrow ? GAUGE.narrow : GAUGE.wide, [w, h] = narrow ? [360, 164] : [880, 166];
+  const s = midnight(narrow ? 82 : 166, G, p, narrow);
+  return open(w, h, G) + `<g transform="translate(${n((w - s.w) / 2)} 6)">${s.body}</g></svg>`;
+}
+
+function newYearHeader({ theme, narrow }) {
+  seq = 0;
+  const p = { ...PALETTE[theme], ...PARTY[theme] }, G = narrow ? GAUGE.narrow : GAUGE.wide, r = rng(31), w = narrow ? 440 : 880, above = narrow ? 50 : 62;
+  const s = midnight(narrow ? 100 : 166, G, { ...p }, false), rise = narrow ? 126 : 158, other = p.ground === "b" ? "r" : "b";
+  const wool = theme === "light" ? ["#c3d6e6", "#9dbbd4"] : ["#ffffff", "#c9d8e8"];
+  let snow = "";
+  for (let i = 0; i < (narrow ? 16 : 30); i++) {
+    const f = fallingIn(r, w, [22, 36]);
+    snow += `<g ${f.attrs}><use href="#kf" transform="translate(${n(f.x)} 0)scale(${n(r.range(0.2, 0.42), 2)})"/></g>`;
+  }
+  const sag = (x) => (narrow ? 9 : 12) + (narrow ? 12 : 20) * (1 - ((2 * x) / w - 1) ** 2);
+  const cord = `M-4 ${sag(0)}Q${w / 2} ${narrow ? 33 : 52} ${w + 4} ${sag(0)}`, k = narrow ? 0.5 : 0.62;
+  const things = (narrow ? [[82, 1], [172, 2], [268, 3], [358, 4]] : [[176, 1], [352, 2], [528, 3], [704, 4]]).map(([x, i]) => hung(x, sag(x), 12 * G[0] / 2, pennant(G, p, i, i % 2 ? other : "g", "w"), i, k)).join("");
+  const lights = narrow ? [30, 126, 220, 314, 410] : [40, 84, 128, 226, 264, 302, 402, 440, 478, 578, 616, 654, 752, 796, 840];
+  return open(w, "{{total}}", G, `<g id="kf">${pompom(rng(77), 0, 0, 9, ...wool)}</g><clipPath id="hc"><path d="M0 0H${w}V{{height}}H0Z"/></clipPath>`) + picture(w, above) +
+    `<g transform="translate(0 ${above})" clip-path="url(#hc)"><g style="--h:{{height}}">${snow}</g></g><path d="${cord}" fill="none" stroke="${p.cord}" stroke-width="2.2"/><path d="${cord}" fill="none" stroke="${p.cordLit}" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>` + things + bulbs(lights, sag, p) +
+    `<g transform="translate(${n((w - s.w) / 2)} {{total}})"><g transform="translate(0-${rise})">${s.body}</g></g></svg>`;
+}
+
 export const draw = {
   christmas: { top: christmasTop, bottom: christmasBottom, header: christmasHeader },
+  "new-year": { top: newYearTop, bottom: newYearBottom, header: newYearHeader },
 };

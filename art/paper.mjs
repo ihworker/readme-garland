@@ -54,6 +54,8 @@ const STILL = `${RAIN}.r{transform:translateX(var(--rest))}`;
 const MOTION = `.z{animation:z 7s ease-in-out infinite;transform-origin:0 0}.z1{animation-duration:8.600s;animation-delay:-3s}.z2{animation-duration:6.200s;animation-delay:-4.500s}.z3{animation-duration:9.400s;animation-delay:-1.500s}
 ${FALL}${RAIN_MOVES}.r{animation:r 46s linear infinite}.u{animation:u 5s ease-out infinite}.u1{animation-delay:-1.250s}.u2{animation-delay:-2.500s}.u3{animation-delay:-3.750s}
 .v{animation:v 23s steps(1) infinite}.v1{animation-delay:-5s}.v2{animation-delay:-11s}.v3{animation-delay:-17s}
+.pop{animation:pop 6.4s ease-out infinite}.o1{animation-delay:-1.7s}.o2{animation-delay:-3.3s}.o3{animation-delay:-4.9s}@keyframes pop{0%{transform:scale(0)rotate(-40deg);opacity:0}8%{opacity:1}34%,70%{transform:scale(1);opacity:1}90%,100%{transform:scale(1.06);opacity:0}}
+.bob{animation:bob 7s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @keyframes z{0%,100%{transform:rotate(-2.600deg)}50%{transform:rotate(2.600deg)}}
 @keyframes r{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
 @keyframes u{from{transform:translate(0,0)scale(.35);opacity:0}18%{opacity:1}to{transform:translate(26px,-20px)scale(1.250);opacity:0}}
@@ -187,7 +189,7 @@ const hill = (w, h, pts) => {
 };
 
 /** The whole town, drawn on a strip `h` tall. Used under the README and along the foot of a header. */
-function town(r, w, h, narrow, p) {
+function town(r, w, h, narrow, p, party = false) {
   const X = (v) => (v / 880) * w;
   const s = narrow ? 0.86 : 1;
   const far = hill(w, h, [[-6, h - 78], [X(120), h - 104], [X(290), h - 74], [X(470), h - 112], [X(650), h - 80], [X(800), h - 108], [w + 6, h - 84]]);
@@ -210,7 +212,8 @@ function town(r, w, h, narrow, p) {
     }
     return 60;
   };
-  out += church(narrow ? 148 : 396, h - ground(narrow ? 170 : 420) + 5, narrow ? 0.86 : 1.02, p);
+  if (party === true) out = fireworks(w, h, narrow, p) + out;
+  out += (party ? clocktower : church)(narrow ? 148 : 396, h - ground(narrow ? 170 : 420) + 5, narrow ? 0.86 : 1.02, p);
   row.forEach(([type, ww, hh, x], i) => { out += house(r, x, h - ground(x + ww / 2) + 6, ww, hh, type, p.walls[(i * 3 + 1) % p.walls.length], p, narrow ? 0.94 : 1); });
   const lane = narrow ? [[10, 56, 0.6, 1], [132, 58, 0.55, 1], [205, 60, 0.5, 1], [352, 60, 0.62, 1]] : [[28, 58, 0.72, 1], [66, 60, 0.6, 1], [204, 58, 0.5, 1], [376, 52, 0.55, 1], [466, 56, 0.55, 1], [634, 58, 0.5, 1], [776, 54, 0.62, 1], [812, 56, 0.76, 1], [852, 60, 0.62, 1]];
   lane.forEach(([x, y, k, t]) => { out += fir(x, h - y + 12, k, p.tree[t], p); });
@@ -219,10 +222,11 @@ function town(r, w, h, narrow, p) {
   for (let x = 4; x < w; x += 9) sleepers += `M${x} ${h - 38}h4`;
   out += layer(bank, p.hills[2], p, 0.6) + `<path d="${sleepers}" stroke="${p.night ? "#24406c" : "#8a7566"}" stroke-width="2.200"/><path d="M0 ${h - 40}H${w}" stroke="${p.night ? "#c4d6ec" : "#5d6b78"}" stroke-width="1.300"/>`.replace(/(\.\d)00/g, "$1");
   const rest = narrow ? 84 : 232;
-  out += `<g class="r" style="--rest:${rest}px;--a:${w + 10}px;--b:-190px;animation-delay:-${n((46 * (w + 10 - rest)) / (w + 200))}s"><g transform="translate(0 ${h - 40})scale(${s})">${train(p)}</g></g>`;
+  if (!party) out += `<g class="r" style="--rest:${rest}px;--a:${w + 10}px;--b:-190px;animation-delay:-${n((46 * (w + 10 - rest)) / (w + 200))}s"><g transform="translate(0 ${h - 40})scale(${s})">${train(p)}</g></g>`;
   out += layer(near, p.hills[3], p, 0.9, p.hillEdge);
   const front = narrow ? [[34, 24, 0.95, 0], [66, 18, 0.66, 0], [322, 24, 0.9, 0]] : [[40, 24, 1.2, 0], [84, 20, 0.84, 0], [690, 14, 0.74, 0], [806, 20, 1.02, 0], [846, 26, 1.26, 0]];
   front.forEach(([x, y, k, t]) => { out += fir(x, h - y + 8, k, p.tree[t], p); });
+  if (party) return out + lamps(w, h, narrow, p);
   return out + deer(narrow ? 236 : 566, h - (narrow ? 12 : 17), narrow ? 0.72 : 0.84, p);
 }
 
@@ -253,6 +257,121 @@ function christmasHeader({ theme, narrow }) {
     `<g transform="translate(0 {{total}})" clip-path="url(#cp)"><g transform="translate(0-${tall})">${town(rng(3), w, tall, narrow, p)}</g></g></svg>`;
 }
 
+// ---------------------------------------------------------------- New Year
+
+const PARTY = {
+  light: { wall: "#e4eef5", fans: [["#1f3f74", "#2f5a9c"], ["#d9a62e", "#f0cb68"], ["#b01f2e", "#d14a52"], ["#2b7f86", "#4aa7a8"], ["#f4f7fa", "#cfdde9"]], text: "#1b3767", textLit: "#3a63a5", string: "#8296aa" },
+  dark: { wall: "#101d3d", fans: [["#28508f", "#3d72bd"], ["#c4922a", "#edc765"], ["#a32634", "#cf4a55"], ["#23757d", "#43a3a3"], ["#c5d3e6", "#8ea5c4"]], text: "#ffe2a0", textLit: "#fff6dc", string: "#8ea5c4" },
+};
+
+/** A pleated paper fan. `from` and `to` in degrees; a full turn makes a rosette. */
+function fan(R, [dark, lit], from, to, pleats, p, ring = null) {
+  let a = "", b = "", rim = "";
+  const at = (deg, rad) => `${n(Math.cos((deg * Math.PI) / 180) * rad)} ${n(Math.sin((deg * Math.PI) / 180) * rad)}`;
+  const step = (to - from) / pleats;
+  for (let i = 0; i < pleats; i++) {
+    const s = from + i * step, m = s + step / 2;
+    a += `M0 0L${at(s, R * 0.94)} ${at(m, R)}Z`;
+    b += `M0 0L${at(m, R)} ${at(s + step, R * 0.94)}Z`;
+    if (ring) rim += `M${at(s, R * 0.66)}L${at(m, R * 0.7)} ${at(s + step, R * 0.66)} ${at(s + step, R * 0.56)} ${at(m, R * 0.6)} ${at(s, R * 0.56)}Z`;
+  }
+  const shape = `<path d="${a}${b}"/>`;
+  return `<g transform="translate(1 2.5)" opacity="${n(p.shadow * 0.9, 2)}">${shape}</g><g transform="translate(2 5.5)" opacity="${n(p.shadow * 0.55, 2)}">${shape}</g><path d="${b}" fill="${lit}"/><path d="${a}" fill="${dark}"/>${ring ? `<path d="${rim}" fill="${ring}" opacity=".9"/>` : ""}<circle r="${n(R * 0.13)}" fill="${ring ?? lit}"/><circle r="${n(R * 0.13)}" fill="none" stroke="#04101f" stroke-opacity=".2"/>`;
+}
+
+/** A curled paper ribbon. */
+function ribbon(x, y, len, color, i) {
+  let d = "M0 0", back = "";
+  for (let k = 0; k < len; k++) {
+    d += `q${k % 2 ? -9 : 9} 5 0 10`;
+    if (k % 2) back += `M0 ${k * 10}q-9 5 0 10`;
+  }
+  return `<g transform="translate(${x} ${y})"><g class="z z${i % 4}"><path d="${d}" fill="none" stroke="${color}" stroke-width="3.4"/><path d="${back}" fill="none" stroke="#04101f" stroke-width="3.4" opacity=".28"/></g></g>`;
+}
+
+function confetti(r, w, h, count, q, header = false) {
+  let s = "";
+  for (let i = 0; i < count; i++) {
+    const f = header ? { ...fallingIn(r, w, [22, 36]), y: 0 } : falling(r, w, h, [10, 19]);
+    s += `<g ${f.attrs}><path transform="translate(${n(f.x)} ${n(f.y)})rotate(${r.int(0, 170)})" d="M-2.6-1.5H2.6V1.5H-2.6Z" fill="${r.pick(q.fans.slice(0, 4))[1]}"/></g>`;
+  }
+  return s;
+}
+
+/** Fans along the upper edge: [x, y, radius, colours, whole?]. */
+function fans(list, q, p) {
+  return list.map(([x, y, R, c, whole], i) => `<g transform="translate(${x} ${y})">${whole ? `<g class="z z${i % 4}"><path d="M0 0V${whole}" stroke="${q.string}" stroke-width=".9"/><g transform="translate(0 ${whole})">${fan(R, q.fans[c], 0, 360, 26, p, q.fans[(c + 1) % 4][1])}</g></g>` : fan(R, q.fans[c], -4, 184, 17, p, q.fans[(c + 1) % 5][1])}</g>`).join("");
+}
+
+function newYearTop({ theme, narrow }) {
+  const p = { ...PALETTE[theme], ...PARTY[theme] }, q = PARTY[theme], [w, h] = narrow ? [360, 164] : [880, 196];
+  p.thread = q.string;
+  // The wall behind the party, its lower edge cut into pennants.
+  const teeth = narrow ? 15 : 22, step = w / teeth;
+  let wall = `M0-8V${h - 34}`;
+  for (let i = 0; i < teeth; i++) wall += `L${n((i + 0.5) * step)} ${h - 14} ${n((i + 1) * step)} ${h - 34}`;
+  const list = narrow
+    ? [[0, 0, 62, 0], [360, 0, 62, 2], [58, -6, 40, 1], [302, -6, 40, 3], [108, -10, 44, 2], [252, -10, 44, 0], [180, -12, 46, 1], [28, -8, 13, 4, 128], [334, -8, 12, 1, 132]]
+    : [[0, 0, 96, 0], [880, 0, 96, 3], [108, -8, 74, 2], [772, -8, 74, 0], [206, -14, 62, 1], [674, -14, 62, 2], [296, -18, 60, 3], [584, -18, 60, 1], [440, -22, 74, 0], [370, -14, 44, 4], [510, -14, 44, 4], [64, -8, 25, 1, 134], [150, -8, 17, 3, 146], [816, -8, 25, 2, 132], [730, -8, 17, 1, 148]];
+  const ribbons = narrow ? [] : [[196, 36, 9, 2, 0], [684, 36, 9, 0, 1], [24, 80, 8, 3, 2], [858, 82, 8, 1, 3]];
+  return open(w, h, WORDS) + layer(`${wall}V-8Z`, q.wall, p, 0.8) + ribbons.map(([x, y, l, c, i]) => ribbon(x, y, l, q.fans[c][1], i)).join("") + confetti(rng(9), w, h - 20, narrow ? 14 : 34, q) +
+    fans(list, q, p) + words(p, narrow) + "</svg>";
+}
+
+/** Rosettes that open in the sky over the town. */
+function fireworks(w, h, narrow, p) {
+  const q = PARTY[p.night ? "dark" : "light"];
+  const at = narrow ? [[60, h - 140, 22, 1], [290, h - 146, 25, 2], [120, h - 158, 15, 3]] : [[88, h - 146, 30, 1], [206, h - 158, 22, 3], [566, h - 150, 26, 2], [690, h - 160, 20, 0], [798, h - 144, 30, 1]];
+  return at.map(([x, y, R, c], i) => `<g transform="translate(${x} ${y})"><g class="pop o${i % 4}">${fan(R, q.fans[c], 0, 360, 18, { shadow: p.shadow * 0.5 })}${star(12, R * 0.62, R * 0.2, "#fff", q.fans[c][1])}</g></g>`).join("");
+}
+
+function clocktower(x, y, k, p) {
+  const wall = p.night ? "#8794a8" : "#efe6d6", roof = p.night ? "#2b5666" : "#3f7480";
+  return `<g transform="translate(${n(x)} ${n(y)})scale(${k})"><path d="M8 0V-82H46V0Z" transform="translate(2.500 1.500)" fill="#04101f" opacity="${p.shadow}"/><path d="M8 0V-82H46V0Z" fill="${wall}"/><path d="M32 0V-82H46V0Z" fill="#04101f" opacity=".1"/><path d="M4-82H50V-77H4Z" fill="${roof}"/><path d="M7-82 27-116 47-82Z" fill="${roof}"/><path d="M27-116 47-82H31Z" fill="#04101f" opacity=".18"/><path d="M27-116 17.500-99Q22-96 27-99 32-96 36.500-99Z" fill="${p.snow}"/><path d="M2-81Q9-88 16-83 22-88 27-83 33-88 38-83 45-88 52-81Z" fill="${p.snow}"/><path d="M27-116V-126" stroke="${p.trim}" stroke-width="1.200"/><path d="M27-126 38-122.500 27-119Z" fill="#c33443"/><circle cx="27" cy="-60" r="14.500" fill="${roof}"/><circle cx="27" cy="-60" r="12.500" fill="${p.night ? "#ffeeb8" : "#fffaf0"}"/><path d="M27-71V-68.500M27-51.500V-49M16-60H18.500M35.500-60H38" stroke="#3b2f35" stroke-width="1.200"/><path d="M27-60V-69.500M27-60 25.500-66.500" stroke="#3b2f35" stroke-width="1.600" stroke-linecap="round"/><path d="M15-34v-7q3-4.500 6 0v7ZM33-34v-7q3-4.500 6 0v7ZM15-14v-8q3-4.500 6 0v8ZM33-14v-8q3-4.500 6 0v8Z" fill="${p.window}"/><path d="M22.500 0V-10q4.500-5 9 0V0Z" fill="${p.night ? "#2a1a22" : "#4b2d2a"}"/></g>`.replace(/(\.\d)00/g, "$1");
+}
+
+/** A string of paper lanterns in front of the town instead of the deer. */
+function lamps(w, h, narrow, p) {
+  const q = PARTY[p.night ? "dark" : "light"], posts = narrow ? [100, 190, 280] : [170, 330, 490, 650], y = h - (narrow ? 50 : 56);
+  let s = "", line = "";
+  posts.forEach((x, i) => {
+    s += `<path d="M${x} ${h - 12}V${y}" stroke="${p.night ? "#16243f" : "#5a3a31"}" stroke-width="2.4"/><circle cx="${x}" cy="${y - 1.5}" r="2.6" fill="${q.fans[1][0]}"/>`;
+    if (i) {
+      const x0 = posts[i - 1], mid = (x0 + x) / 2;
+      line += `M${x0} ${y}Q${mid} ${y + 26} ${x} ${y}`;
+      [0.2, 0.5, 0.8].forEach((t, j) => {
+        const lx = x0 + (x - x0) * t, ly = y + 52 * t * (1 - t), c = q.fans[(i + j) % 4];
+        s += `<g transform="translate(${n(lx)} ${n(ly)})"><path d="M-1.500 0h3v2h-3z" fill="${q.fans[1][0]}"/><path d="M0 1.500C5.500 1.500 6.500 5 6.500 7.500S5.500 13.500 0 13.500-6.500 10-6.500 7.500-5.500 1.500 0 1.500Z" fill="${p.night ? "#ffd56a" : c[1]}"/><path d="M0 1.500C2.500 4 2.500 11 0 13.500-2.500 11-2.500 4 0 1.500M-5 3.500Q-3.500 7.500-5 11.500M5 3.500Q3.500 7.500 5 11.500" fill="none" stroke="${c[0]}" stroke-width=".9"/></g>`.replace(/(\.\d)00/g, "$1");
+      });
+    }
+  });
+  return `<path d="${line}" fill="none" stroke="${p.night ? "#c4d6ec" : "#5d6b78"}" stroke-width="1.1"/>${s}`;
+}
+
+/** The airship that brings the year. The digits come from the lettering, one path each. */
+function airship(p, k) {
+  const q = PARTY[p.night ? "dark" : "light"], hull = "M-92 0C-92-22-52-33 0-33S86-22 96 0C86 22 52 33 0 33S-92 22-92 0Z";
+  const digits = [0, 1, 2, 3].map((i) => `<path d="{{digit${i + 1}}}" transform="translate(${-45 + i * 30} 14.500)scale(.42)"/>`).join("").replace(/\.500/g, ".5");
+  return `<g transform="scale(${k})"><path d="M66-6 104-34 112-30 100 0 112 30 104 34 66 6Z" fill="${q.fans[2][0]}"/><path d="M66-6 104-34 112-30 100 0Z" fill="${q.fans[2][1]}"/>${lift(hull, p, 0.8)}<path d="${hull}" fill="${p.night ? "#e9dcbd" : "#fffaf0"}"/><clipPath id="hu"><path d="${hull}"/></clipPath><g clip-path="url(#hu)"><path d="M-100 12Q0 40 104 12V40H-100Z" fill="#04101f" opacity=".12"/><path d="M-100-20Q0-46 104-20V-13Q0-38-100-13Z" fill="${q.fans[1][0]}"/><path d="M-100 20Q0 46 104 20V13Q0 38-100 13Z" fill="${q.fans[1][0]}"/><path d="M-96-34V34H-74Q-84 0-74-34Z" fill="${q.fans[2][0]}"/></g><g fill="#04101f" opacity=".18" transform="translate(1 1.6)">${digits}</g><g fill="${p.night ? "#a32634" : "#b01f2e"}">${digits}</g><path d="M-22 32-18 40M22 32 18 40" stroke="${p.thread}" stroke-width="1.2"/><path d="M-26 40H26L20 52H-18Z" fill="${q.fans[0][0]}"/><path d="M-18 43h6v4h-6zM-8 43h6v4h-6zM2 43h6v4h-6zM12 43h6v4h-6z" fill="${p.window}"/><path d="M-26 40H26" stroke="${q.fans[1][1]}" stroke-width="1.6"/></g>`;
+}
+
+function newYearBottom({ theme, narrow }) {
+  const p = PALETTE[theme], q = PARTY[theme], r = rng(narrow ? 6 : 3), [w, h] = narrow ? [360, 214] : [880, 226], k = narrow ? 0.74 : 0.86, rest = narrow ? 196 : 640;
+  return open(w, h, `<clipPath id="cp"><path d="${frame(w, h, p)}"/></clipPath>`) + `<g clip-path="url(#cp)">${confetti(rng(9), w, h - 60, narrow ? 12 : 30, q)}${town(r, w, h, narrow, p, true)}` +
+    `<g class="r" style="--rest:${rest}px;--a:${w + 110}px;--b:-110px;animation-delay:-${n((46 * (w + 110 - rest)) / (w + 220))}s"><g class="bob"><g transform="translate(0 ${narrow ? 34 : 40})">${airship(p, k)}</g></g></g></g></svg>`;
+}
+
+function newYearHeader({ theme, narrow }) {
+  const p = PALETTE[theme], q = PARTY[theme], w = narrow ? 440 : 880, above = narrow ? 30 : 34, tall = narrow ? 150 : 170;
+  const list = narrow
+    ? [[0, -6, 48, 0], [440, -6, 48, 3], [66, -12, 40, 2], [374, -12, 40, 0], [130, -16, 40, 1], [310, -16, 40, 2], [184, -20, 40, 3], [256, -20, 40, 1], [220, -20, 46, 0]]
+    : [[0, -4, 62, 0], [880, -4, 62, 3], [84, -12, 54, 2], [796, -12, 54, 0], [168, -18, 54, 1], [712, -18, 54, 2], [250, -20, 52, 3], [630, -20, 52, 1], [330, -20, 50, 0], [550, -20, 50, 3], [440, -24, 64, 2], [386, -14, 34, 4], [494, -14, 34, 4]];
+  return open(w, "{{total}}", `<clipPath id="cp"><path d="M0-${tall + 60}H${w}V${p.night ? `-6Q${w} 0 ${w - 6} 0H6Q0 0 0-6` : "0H0"}Z"/></clipPath><clipPath id="hc"><path d="M0 0H${w}V{{height}}H0Z"/></clipPath>`) + picture(w, above) +
+    `<g transform="translate(0 ${above})" clip-path="url(#hc)"><g style="--h:{{height}}">${confetti(rng(9), w, 0, narrow ? 16 : 32, q, true)}</g></g>${fans(list, q, p)}` +
+    `<g transform="translate(0 {{total}})" clip-path="url(#cp)"><g transform="translate(0-${tall})">${town(rng(3), w, tall, narrow, p, "quiet")}</g></g></svg>`;
+}
+
 export const draw = {
   christmas: { top: christmasTop, bottom: christmasBottom, header: christmasHeader },
+  "new-year": { top: newYearTop, bottom: newYearBottom, header: newYearHeader },
 };

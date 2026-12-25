@@ -164,8 +164,8 @@ export async function plan(repo, options, date, verify = async () => null) {
   const files = Object.keys(assets).sort();
   if (files.length) assets["manifest.json"] = `${JSON.stringify({ about: "Holiday pictures from readme-garland. They go away after the holiday.", readmes: dressed, files }, null, 2)}\n`;
   for (const [name, svg] of Object.entries(assets)) {
-    const before = await repo.read(`${ASSETS}/${name}`), after = Buffer.from(svg, "utf8");
-    if (!before?.equals(after)) changes.set(`${ASSETS}/${name}`, after);
+    const after = Buffer.from(svg, "utf8");
+    if (!(await repo.same(`${ASSETS}/${name}`, after))) changes.set(`${ASSETS}/${name}`, after);
   }
   for (const name of [...(old.files ?? []), ...(old.files ? ["manifest.json"] : [])]) if (!(name in assets)) changes.set(`${ASSETS}/${name}`, null);
   return { changes, report, holiday: holidayToday };
