@@ -1,0 +1,53 @@
+{
+  "name": "Knit",
+  "description": "Everything is worked in stitches, the greeting too. The sleigh crosses the scarf one stitch at a time.",
+  "author": "readme-garland",
+  "license": "MIT",
+  "holidays": {
+    "christmas": true,
+    "new-year": true
+  },
+  "header": {
+    "wide": {
+      "above": 62,
+      "below": 128
+    },
+    "narrow": {
+      "above": 50,
+      "below": 100
+    }
+  },
+  "lettering": {
+    "kind": "stitches",
+    "fonts": {
+      "Latin": ["jersey-10"],
+      "Cyrillic": ["noto-sans-sc"],
+      "Arabic": ["noto-kufi"],
+      "Hans": ["noto-sans-sc"],
+      "Hant": ["noto-sans-tc"],
+      "Japanese": ["noto-sans-tc"],
+      "Korean": ["do-hyeon"]
+    },
+    "wide": {
+      "stitch": [4, 3.2, 2],
+      "cols": 134,
+      "rows": 30,
+      "pad": 3,
+      "zone": [7, 22],
+      "lines": 1
+    },
+    "narrow": {
+      "stitch": [3.8, 3.05, 1.9],
+      "cols": 90,
+      "rows": 40,
+      "pad": 3,
+      "zone": [7, 32],
+      "lines": 2
+    },
+    "digits": {
+      "font": "jersey-10",
+      "cols": 8,
+      "rows": 11
+    }
+  }
+}

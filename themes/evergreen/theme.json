@@ -1,0 +1,70 @@
+{
+  "name": "Evergreen",
+  "description": "A fir garland with warm lights over the page, a snowy evening below it.",
+  "author": "readme-garland",
+  "license": "MIT",
+  "holidays": {
+    "christmas": "home",
+    "new-year": "home"
+  },
+  "header": {
+    "wide": {
+      "above": 48,
+      "below": 10
+    },
+    "narrow": {
+      "above": 42,
+      "below": 8
+    }
+  },
+  "lettering": {
+    "kind": "outline",
+    "fonts": {
+      "Latin": [
+        "fondamento",
+        "kurale"
+      ],
+      "Cyrillic": [
+        "kurale"
+      ],
+      "Arabic": [
+        "aref-ruqaa"
+      ],
+      "Hans": [
+        "ma-shan-zheng"
+      ],
+      "Hant": [
+        "lxgw-wenkai-tc"
+      ],
+      "Japanese": [
+        "yuji-syuku"
+      ],
+      "Korean": [
+        "song-myung"
+      ]
+    },
+    "scale": {
+      "Arabic": 1.3,
+      "Hans": 1.12,
+      "Hant": 1.05,
+      "Japanese": 0.95,
+      "Korean": 1.0
+    },
+    "wide": {
+      "x": 440,
+      "y": 138,
+      "size": 58,
+      "max": 480
+    },
+    "narrow": {
+      "x": 180,
+      "y": 104,
+      "size": 34.5,
+      "max": 256
+    },
+    "digits": {
+      "font": "elsie",
+      "size": 100
+    }
+  }
+}

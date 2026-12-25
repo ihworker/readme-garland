@@ -1,0 +1,12 @@
+{
+  "name": "한국어",
+  "aliases": ["kr", "ko-kr"],
+  "greetings": {
+    "christmas": "메리 크리스마스",
+    "new-year": "새해 복 많이 받으세요",
+    "lunar-new-year": "즐거운 설날 되세요",
+    "valentines": "해피 발렌타인데이",
+    "easter": "행복한 부활절",
+    "halloween": "해피 할로윈"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "简体中文",
+  "aliases": ["zh", "cn", "zh-hans", "zh-sg", "zhcn", "hans"],
+  "greetings": {
+    "christmas": "圣诞快乐",
+    "new-year": "新年快乐",
+    "lunar-new-year": "春节快乐",
+    "valentines": "情人节快乐",
+    "easter": "复活节快乐",
+    "halloween": "万圣节快乐"
+  }
+}

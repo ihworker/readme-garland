@@ -1,0 +1,13 @@
+{
+  "name": "Русский",
+  "aliases": ["ru-ru"],
+  "calendar": "orthodox",
+  "greetings": {
+    "christmas": "С Рождеством",
+    "new-year": "С Новым годом",
+    "lunar-new-year": "С Лунным Новым годом",
+    "valentines": "С Днём влюблённых",
+    "easter": "С Пасхой",
+    "halloween": "С Хеллоуином"
+  }
+}

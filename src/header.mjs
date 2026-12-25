@@ -1,0 +1,144 @@
+// The second mode: the owner's own header picture, dressed.
+//
+// Only the address of the picture changes. The new address carries the old one after "#was=",
+// so putting it back needs nothing but the README itself.
+import { createHash } from "node:crypto";
+import path from "node:path";
+import { Leave } from "./errors.mjs";
+import { readImage } from "./image.mjs";
+import { inspect } from "./block.mjs";
+import { FOLDER, dressPicture } from "./looks.mjs";
+
+const LIMIT = 2 * 1024 * 1024;
+const COLUMN = 838; // width of the README column on a desktop page
+const BADGE = /shields\.io|badge|codecov\.io|coveralls|travis-ci|circleci|fossa\.com|opencollective\.com|contrib\.rocks|trendshift|star-history|producthunt|deepwiki|gitpod|sonarcloud|hits\.|komarev|readme-stats|skillicons|\/actions\/workflows\//i;
+const OPEN = "<picture><!-- readme-garland:header -->", CLOSE = "</picture><!-- readme-garland:/header -->", QUIET = "<!-- readme-garland:quiet -->";
+const reduced = "(prefers-reduced-motion: reduce)", dark = "(prefers-color-scheme: dark)";
+
+const encode = (s) => s.replace(/[^A-Za-z0-9_.~\/:-]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`);
+const decode = (s) => s.replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+
+const SOURCE = `<source media="[^"]*" srcset="[^"]*${FOLDER}/header-[^"]*">`;
+const OPEN_RE = new RegExp(`${OPEN}(?:${SOURCE})*`, "g");
+const QUIET_RE = new RegExp(`${QUIET}${SOURCE}`, "g");
+const WAS_RE = new RegExp(`[^\\s"'()<>,]*${FOLDER}/header-[a-z0-9-]+\\.svg#was=([A-Za-z0-9_.~%/:-]*)`, "g");
+
+export const hasDressedHeader = (text) => text.includes(`${FOLDER}/header-`) || text.includes("<!-- readme-garland:header -->");
+
+/** Put the original addresses back and drop the tags that were added around them. */
+export const undressHeader = (text) => text.replace(OPEN_RE, "").replaceAll(CLOSE, "").replace(QUIET_RE, "").replace(WAS_RE, (_, was) => decode(was));
+
+/** Blank out code and comments, keeping every offset. */
+const mask = (text) =>
+  text.replace(/<!--[\s\S]*?-->|^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[^\n]*$|(`+)[^`\n][^\n]*?\2/gm, (m) => m.replace(/[^\n]/g, " "));
+
+const attr = (tag, name) => {
+  const m = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, "i").exec(tag);
+  if (!m) return null;
+  const value = m[1] ?? m[2] ?? m[3];
+  return { value, at: m.index + m[0].lastIndexOf(value) };
+};
+
+/** An HTML tag, with ">" allowed inside quoted values. */
+const tags = (names) => new RegExp(`<(${names})\\b(?:[^>"']|"[^"]*"|'[^']*')*>`, "gi");
+
+/** Pictures near the top, in reading order. Each has the addresses to replace with their offsets. */
+function pictures(text) {
+  const clean = mask(text), list = [];
+  const second = [...clean.matchAll(/^ {0,3}##[ \t]/gm)][1]?.index ?? clean.length;
+  const zone = clean.slice(0, Math.min(second, 20000));
+  const inside = (i) => list.some((p) => i >= p.start && i < p.end);
+  for (const m of zone.matchAll(/<picture\b[^>]*>[\s\S]*?<\/picture>/gi)) {
+    const urls = [];
+    let img = null;
+    for (const t of m[0].matchAll(tags("source|img"))) {
+      const isImg = t[1].toLowerCase() === "img", src = attr(t[0], isImg ? "src" : "srcset");
+      if (!src) continue;
+      if (isImg) img = t[0];
+      urls.push({ at: m.index + t.index + src.at, url: src.value, media: isImg ? "" : attr(t[0], "media")?.value ?? "", tag: m.index + t.index, set: !isImg });
+    }
+    if (img) list.push({ start: m.index, end: m.index + m[0].length, kind: "picture", img, urls });
+  }
+  for (const m of zone.matchAll(tags("img"))) {
+    const src = attr(m[0], "src");
+    if (src && !inside(m.index)) list.push({ start: m.index, end: m.index + m[0].length, kind: "img", img: m[0], urls: [{ at: m.index + src.at, url: src.value, media: "", tag: m.index }] });
+  }
+  for (const m of zone.matchAll(/!\[(?:[^\[\]]|\[[^\]]*\])*\](?:\(\s*(<[^>\n]*>|[^\s()<>]+)[^)\n]*\)|\[([^\]\n]*)\])/g)) {
+    if (inside(m.index)) continue;
+    const base = { start: m.index, end: m.index + m[0].length, kind: "markdown", img: "" };
+    if (m[1]) {
+      const url = m[1].replace(/^<|>$/g, "");
+      list.push({ ...base, urls: [{ at: m.index + m[0].indexOf(m[1], m[0].lastIndexOf("](")) + (m[1].startsWith("<") ? 1 : 0), url, media: "", tag: m.index }] });
+    } else {
+      const name = m[2].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), def = new RegExp(`^ {0,3}\\[${name}\\]:[ \\t]*<?([^\\s>]+)`, "im").exec(clean);
+      const uses = clean.toLowerCase().split(`[${m[2].toLowerCase()}]`).length - 1;
+      if (def) list.push({ ...base, shared: uses > 2, urls: [{ at: def.index + def[0].length - def[1].length, url: def[1], media: "", tag: m.index }] });
+    }
+  }
+  return list.sort((a, b) => a.start - b.start);
+}
+
+/** How wide the picture appears on a desktop page. */
+function shownWidth(img, image) {
+  const width = attr(img, "width")?.value, height = attr(img, "height")?.value;
+  if (width && /%$/.test(width)) return (COLUMN * parseFloat(width)) / 100;
+  if (width) return Math.min(COLUMN, parseFloat(width) || image.width);
+  if (height && !/%$/.test(height)) return Math.min(COLUMN, (parseFloat(height) / image.height) * image.width);
+  return Math.min(COLUMN, image.width);
+}
+
+const unescape = (url) => url.replace(/&amp;/g, "&");
+
+/**
+ * Dress the header. `load(url)` returns the bytes of a picture named in the README.
+ * @returns {Promise<{text: string, files: Record<string, string>}>}
+ */
+export async function dressHeader(text, { look, holiday, still, base, load }) {
+  inspect(text);
+  const found = pictures(text).find((p) => !BADGE.test(p.urls.at(-1).url));
+  if (!found) throw new Leave("there is no header picture near the top. Use mode: strips instead");
+  const name = found.urls.at(-1).url.length > 80 ? `${found.urls.at(-1).url.slice(0, 77)}...` : found.urls.at(-1).url;
+  const no = (why) => new Leave(`the first picture (${name}) ${why}. Use mode: strips instead`);
+  if (found.shared) throw no("is used more than once in this file");
+  if (attr(found.img, "align")?.value.match(/^(?:left|right)$/i)) throw no("sits beside the text, not above it");
+  if (attr(found.img, "height")) throw no("has a fixed height, so there is no room for a garland");
+  const files = {}, edits = [];
+  for (const u of found.urls) {
+    if (u.set && /[\s,]/.test(u.url.trim())) throw no("comes in several sizes at once (srcset)");
+    const bytes = await load(unescape(u.url)).catch((e) => { throw no(`could not be read (${e.message})`); });
+    if (bytes.toString("latin1", 0, 40).startsWith("version https://git-lfs")) throw no("is stored in Git LFS");
+    const image = readImage(bytes);
+    if (!image) throw no("is not a PNG, JPEG, WebP, GIF or SVG file");
+    if (image.moves) throw no("is animated and would stop moving inside another picture");
+    if (bytes.length > LIMIT) throw no(`weighs ${(bytes.length / 1048576).toFixed(1)} MB. The dressed copy has to carry it inside, and the limit is 2 MB`);
+    const shown = shownWidth(found.img, image);
+    if (shown < 300) throw no(`is only ${Math.round(shown)} pixels wide on the page`);
+    if (image.width / image.height < 0.8 || image.width / image.height > 9) throw no("has a shape that leaves no room for a garland");
+    const make = (theme, quiet) => {
+      const svg = dressPicture({ look, holiday, theme, still: quiet, image, bytes, shown });
+      const file = `header-${holiday}-${createHash("sha256").update(svg).digest("hex").slice(0, 10)}-${theme}${quiet && !still ? "-calm" : ""}.svg`;
+      files[file] = svg;
+      return base + file;
+    };
+    const theme = /dark/i.test(u.media) ? "dark" : "light";
+    edits.push({ at: u.at, cut: u.url.length, put: `${make(theme, still)}#was=${encode(u.url)}` });
+    if (found.kind === "picture") {
+      if (!still && !u.media.includes(",")) edits.push({ at: u.tag, cut: 0, put: `${QUIET}<source media="${u.media ? `${u.media} and ` : ""}${reduced}" srcset="${make(theme, true)}">` });
+    } else {
+      const sources = still
+        ? `<source media="${dark}" srcset="${make("dark", true)}">`
+        : `<source media="${dark} and ${reduced}" srcset="${make("dark", true)}"><source media="${reduced}" srcset="${make("light", true)}"><source media="${dark}" srcset="${make("dark", false)}">`;
+      edits.push({ at: found.start, cut: 0, put: OPEN + sources }, { at: found.end, cut: 0, put: CLOSE });
+    }
+  }
+  const out = edits.sort((a, b) => b.at - a.at || b.cut - a.cut).reduce((s, e) => s.slice(0, e.at) + e.put + s.slice(e.at + e.cut), text);
+  if (undressHeader(out) !== text) throw no("could not be put back exactly in a dry run");
+  return { text: out, files };
+}
+
+/** Turn an address from a README into a path in the repository, or null for a web address. */
+export function repoPath(url, file) {
+  if (/^[a-z][a-z+.-]*:|^\/\//i.test(url)) return null;
+  const clean = decodeURIComponent(url.replace(/[?#].*$/, ""));
+  return clean.startsWith("/") ? path.posix.normalize(clean.slice(1)) : path.posix.normalize(path.posix.join(path.posix.dirname(file), clean));
+}

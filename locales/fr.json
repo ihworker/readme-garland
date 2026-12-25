@@ -1,0 +1,12 @@
+{
+  "name": "Français",
+  "aliases": ["fr-fr", "fr-ca"],
+  "greetings": {
+    "christmas": "Joyeux Noël",
+    "new-year": "Bonne année",
+    "lunar-new-year": "Bon Nouvel An lunaire",
+    "valentines": "Joyeuse Saint-Valentin",
+    "easter": "Joyeuses Pâques",
+    "halloween": "Joyeux Halloween"
+  }
+}

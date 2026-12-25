@@ -1,0 +1,12 @@
+{
+  "name": "Español",
+  "aliases": ["es-es", "es-mx", "es-419"],
+  "greetings": {
+    "christmas": "Feliz Navidad",
+    "new-year": "Feliz Año Nuevo",
+    "lunar-new-year": "Feliz Año Nuevo Lunar",
+    "valentines": "Feliz San Valentín",
+    "easter": "Felices Pascuas",
+    "halloween": "Feliz Halloween"
+  }
+}

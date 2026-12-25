@@ -1,0 +1,11 @@
+{
+  "name": "English",
+  "greetings": {
+    "christmas": "Merry Christmas",
+    "new-year": "Happy New Year",
+    "lunar-new-year": "Happy Lunar New Year",
+    "valentines": "Happy Valentine's Day",
+    "easter": "Happy Easter",
+    "halloween": "Happy Halloween"
+  }
+}

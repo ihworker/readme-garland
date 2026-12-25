@@ -1,0 +1,16 @@
+{
+  "name": "readme-garland",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dresses a GitHub README for the holidays and puts everything back afterwards.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "readme-garland": "src/cli.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node art/build.mjs && node art/letter.mjs",
+    "check-readmes": "node scripts/check-readmes.mjs"
+  },
+  "devDependencies": { "harfbuzzjs": "1.6.4" }
+}

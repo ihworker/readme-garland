@@ -1,0 +1,8 @@
+{
+  "name": "Christmas",
+  "default": true,
+  "date": "12-25",
+  "before": 10,
+  "after": 1,
+  "calendars": { "orthodox": { "date": "01-07", "before": 3, "after": 1 } }
+}

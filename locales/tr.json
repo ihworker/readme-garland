@@ -1,0 +1,12 @@
+{
+  "name": "Türkçe",
+  "aliases": ["tr-tr"],
+  "greetings": {
+    "christmas": "Mutlu Noeller",
+    "new-year": "Mutlu Yıllar",
+    "lunar-new-year": "Ay Yılınız Kutlu Olsun",
+    "valentines": "Sevgililer Gününüz Kutlu Olsun",
+    "easter": "Paskalyanız Kutlu Olsun",
+    "halloween": "Mutlu Cadılar Bayramı"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Português",
+  "aliases": ["pt", "br", "pt-pt", "ptbr"],
+  "holidays": { "valentines": { "date": "06-12" } },
+  "greetings": {
+    "christmas": "Feliz Natal",
+    "new-year": "Feliz Ano Novo",
+    "lunar-new-year": "Feliz Ano Novo Lunar",
+    "valentines": "Feliz Dia dos Namorados",
+    "easter": "Feliz Páscoa",
+    "halloween": "Feliz Halloween"
+  }
+}

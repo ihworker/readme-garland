@@ -1,0 +1,7 @@
+{
+  "name": "Easter",
+  "easter": "western",
+  "before": 7,
+  "after": 1,
+  "calendars": { "orthodox": { "easter": "orthodox" } }
+}

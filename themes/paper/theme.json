@@ -1,0 +1,78 @@
+{
+  "name": "Paper",
+  "description": "A paper theatre: cut-out sky above, a small town below. Day in the light theme, night in the dark one.",
+  "author": "readme-garland",
+  "license": "MIT",
+  "holidays": {
+    "christmas": true,
+    "new-year": true
+  },
+  "header": {
+    "wide": {
+      "above": 34,
+      "below": 118
+    },
+    "narrow": {
+      "above": 30,
+      "below": 106
+    }
+  },
+  "lettering": {
+    "kind": "outline",
+    "fonts": {
+      "Latin": [
+        "elsie",
+        "yeseva"
+      ],
+      "Cyrillic": [
+        "yeseva"
+      ],
+      "Arabic": [
+        "rakkas"
+      ],
+      "Hans": [
+        "noto-serif-sc"
+      ],
+      "Hant": [
+        "noto-serif-tc"
+      ],
+      "Japanese": [
+        "kaisei-decol"
+      ],
+      "Korean": [
+        "gowun-batang"
+      ]
+    },
+    "scale": {
+      "Arabic": 1.35,
+      "Hans": 1.1,
+      "Hant": 1.1,
+      "Japanese": 0.95,
+      "Korean": 0.98
+    },
+    "threads": {
+      "from": -4,
+      "at": [
+        0.05,
+        0.5,
+        0.94
+      ]
+    },
+    "wide": {
+      "x": 440,
+      "y": 130,
+      "size": 60,
+      "max": 520
+    },
+    "narrow": {
+      "x": 180,
+      "y": 103,
+      "size": 33.5,
+      "max": 286
+    },
+    "digits": {
+      "font": "elsie",
+      "size": 100
+    }
+  }
+}

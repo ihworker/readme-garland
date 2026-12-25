@@ -1,0 +1,12 @@
+{
+  "name": "繁體中文",
+  "aliases": ["tw", "zh-hant", "zh-hk", "zhtw", "hant"],
+  "greetings": {
+    "christmas": "聖誕快樂",
+    "new-year": "新年快樂",
+    "lunar-new-year": "春節快樂",
+    "valentines": "情人節快樂",
+    "easter": "復活節快樂",
+    "halloween": "萬聖節快樂"
+  }
+}

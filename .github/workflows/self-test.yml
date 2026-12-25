@@ -1,0 +1,58 @@
+# The real thing, on GitHub: puts awkward READMEs on a throwaway branch, dresses them, changes the
+# holiday, takes everything down and compares every byte.
+name: Self-test
+
+on:
+  push:
+    paths-ignore: ["README*.md", "docs/**", ".github/readme-garland/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: self-test-${{ github.ref }}
+
+env:
+  SCRATCH: garland-self-test-${{ github.run_id }}
+
+jobs:
+  cycle:
+    if: github.event.repository.fork == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make a throwaway branch
+        run: node test/fixtures/make.mjs "$RUNNER_TEMP/scratch" && cd "$RUNNER_TEMP/scratch" && git init -q -b "$SCRATCH" && git config core.autocrlf false && git add -A && git -c user.name=self-test -c user.email=self-test@users.noreply.github.com commit -qm "Self-test" && git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$SCRATCH"
+      - name: Dress for Christmas
+        id: christmas
+        uses: ./
+        with: { date: 2026-12-20, branch: "${{ env.SCRATCH }}" }
+      - name: Change to New Year
+        id: new-year
+        uses: ./
+        with: { date: 2026-12-30, branch: "${{ env.SCRATCH }}", look: paper }
+      - name: Look again on the same day
+        id: again
+        uses: ./
+        with: { date: 2026-12-30, branch: "${{ env.SCRATCH }}", look: paper }
+      - name: Dress the header instead
+        id: header
+        uses: ./
+        with: { date: 2026-12-20, branch: "${{ env.SCRATCH }}", mode: header, look: knit }
+      - name: Keep the dressed version for a look
+        run: cd "$RUNNER_TEMP/scratch" && git pull -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$SCRATCH" && ls -R .github && cat README.md
+      - name: After the holidays
+        id: after
+        uses: ./
+        with: { date: 2027-02-01, branch: "${{ env.SCRATCH }}" }
+      - name: Compare
+        run: |
+          cd "$RUNNER_TEMP/scratch"
+          git pull -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$SCRATCH"
+          git log --format='%h %s'
+          test "${{ steps.christmas.outputs.changed }}${{ steps.new-year.outputs.changed }}${{ steps.again.outputs.changed }}${{ steps.header.outputs.changed }}${{ steps.after.outputs.changed }}" = truetruefalsetruetrue
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "$(git rev-list --max-parents=0 HEAD)^{tree}")"
+          echo "Every byte is back: tree $(git rev-parse 'HEAD^{tree}')" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Remove the branch
+        if: always()
+        run: git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" --delete "$SCRATCH"

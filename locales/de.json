@@ -1,0 +1,12 @@
+{
+  "name": "Deutsch",
+  "aliases": ["de-de", "de-at", "de-ch"],
+  "greetings": {
+    "christmas": "Frohe Weihnachten",
+    "new-year": "Frohes neues Jahr",
+    "lunar-new-year": "Frohes Mondneujahr",
+    "valentines": "Alles Liebe zum Valentinstag",
+    "easter": "Frohe Ostern",
+    "halloween": "Happy Halloween"
+  }
+}

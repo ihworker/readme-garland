@@ -1,0 +1,12 @@
+{
+  "name": "日本語",
+  "aliases": ["jp", "ja-jp"],
+  "greetings": {
+    "christmas": "メリー​クリスマス",
+    "new-year": "あけまして​おめでとう",
+    "lunar-new-year": "春節おめでとう",
+    "valentines": "ハッピーバレンタイン",
+    "easter": "ハッピーイースター",
+    "halloween": "ハッピーハロウィン"
+  }
+}
