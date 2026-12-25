@@ -31,7 +31,8 @@ export function settings(input = {}) {
   const asked = words(input.holidays), holidays = asked.includes("all") ? Object.keys(HOLIDAYS) : asked.length ? asked : defaults;
   holidays.forEach((h) => choice("holidays", h, [...Object.keys(HOLIDAYS), "all"]));
   const look = words(input.look).length ? words(input.look) : ["evergreen"];
-  look.forEach((l) => choice("look", l, Object.keys(LOOKS)));
+  const wide = Object.values(LOOKS).sort((a, b) => Object.keys(b.holidays).length - Object.keys(a.holidays).length || a.id.localeCompare(b.id)); // the ones worth choosing come first
+  look.forEach((l) => choice("look", l, wide.map((x) => x.id)));
   const language = input.language && input.language !== "auto" ? matchLanguage(input.language, LANGUAGES) : null;
   if (input.language && input.language !== "auto" && !language) throw new Error(`language: "${input.language}" is not one of auto, ${Object.keys(LANGUAGES).join(", ")}.`);
   return {
