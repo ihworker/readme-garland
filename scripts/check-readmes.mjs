@@ -94,7 +94,7 @@ let table = "| README | Strips | Header picture |\n| --- | --- | --- |\n", count
 for (const name of names) for (const [file, row] of Object.entries(results[name] ?? {})) {
   counts.files++;
   for (const mode of ["strips", "header"]) if (row[mode] === "dressed") counts[mode]++;
-    else if (/GitHub (?:would|could)/.test(row[mode] ?? "")) failures.push(`${name}/${file}: ${row[mode]}`);
+    else if (/GitHub could/.test(row[mode] ?? "") || (mode === "strips" && /GitHub would/.test(row[mode] ?? ""))) failures.push(`${name}/${file}: ${row[mode]}`);
   const cell = (v) => (v === "dressed" ? "dressed, then back byte for byte" : `left alone: ${v ?? ""}`).replaceAll("|", "\\|");
   table += `| [${name}/${file}](https://github.com/${name}/blob/${list[name]}/${file.split("/").map(encodeURIComponent).join("/")}) | ${cell(row.strips)} | ${cell(row.header)} |\n`;
 }

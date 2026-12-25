@@ -28,8 +28,8 @@ const choice = (name, value, allowed) => {
 /** Read the settings and complain about typing mistakes in plain words. */
 export function settings(input = {}) {
   const defaults = Object.values(HOLIDAYS).filter((h) => h.default).map((h) => h.id);
-  const holidays = words(input.holidays).length ? words(input.holidays) : defaults;
-  holidays.forEach((h) => choice("holidays", h, Object.keys(HOLIDAYS)));
+  const asked = words(input.holidays), holidays = asked.includes("all") ? Object.keys(HOLIDAYS) : asked.length ? asked : defaults;
+  holidays.forEach((h) => choice("holidays", h, [...Object.keys(HOLIDAYS), "all"]));
   const look = words(input.look).length ? words(input.look) : ["evergreen"];
   look.forEach((l) => choice("look", l, Object.keys(LOOKS)));
   const language = input.language && input.language !== "auto" ? matchLanguage(input.language, LANGUAGES) : null;

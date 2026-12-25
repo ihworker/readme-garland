@@ -6,24 +6,24 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { Leave } from "./errors.mjs";
 import { readImage } from "./image.mjs";
-import { inspect } from "./block.mjs";
+import { inspect, lineEnding } from "./block.mjs";
 import { FOLDER, dressPicture } from "./looks.mjs";
 
 const LIMIT = 2 * 1024 * 1024;
 const COLUMN = 838; // width of the README column on a desktop page
 const BADGE = /shields\.io|badge|codecov\.io|coveralls|travis-ci|circleci|fossa\.com|opencollective\.com|contrib\.rocks|trendshift|star-history|producthunt|deepwiki|gitpod|sonarcloud|hits\.|komarev|readme-stats|skillicons|\/actions\/workflows\//i;
-const OPEN = "<picture><!-- readme-garland:header -->", CLOSE = "</picture><!-- readme-garland:/header -->", QUIET = "<!-- readme-garland:quiet -->";
+const MARK = "<!-- readme-garland:header -->", CLOSE = "</picture><!-- readme-garland:/header -->", QUIET = "<!-- readme-garland:quiet -->";
 const reduced = "(prefers-reduced-motion: reduce)", dark = "(prefers-color-scheme: dark)";
 
 const encode = (s) => s.replace(/[^A-Za-z0-9_.~\/:-]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`);
 const decode = (s) => s.replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 
 const SOURCE = `<source media="[^"]*" srcset="[^"]*${FOLDER}/header-[^"]*">`;
-const OPEN_RE = new RegExp(`${OPEN}(?:${SOURCE})*`, "g");
+const OPEN_RE = new RegExp(`<picture>(?:\\r?\\n)?${MARK}(?:${SOURCE})*`, "g");
 const QUIET_RE = new RegExp(`${QUIET}${SOURCE}`, "g");
 const WAS_RE = new RegExp(`[^\\s"'()<>,]*${FOLDER}/header-[a-z0-9-]+\\.svg#was=([A-Za-z0-9_.~%/:-]*)`, "g");
 
-export const hasDressedHeader = (text) => text.includes(`${FOLDER}/header-`) || text.includes("<!-- readme-garland:header -->");
+export const hasDressedHeader = (text) => text.includes(`${FOLDER}/header-`) || text.includes(MARK);
 
 /** Put the original addresses back and drop the tags that were added around them. */
 export const undressHeader = (text) => text.replace(OPEN_RE, "").replaceAll(CLOSE, "").replace(QUIET_RE, "").replace(WAS_RE, (_, was) => decode(was));
@@ -142,13 +142,16 @@ async function dressOne(text, found, { look, holiday, year, still, base, load })
       const sources = still
         ? `<source media="${dark}" srcset="${make("dark", true)}">`
         : `<source media="${dark} and ${reduced}" srcset="${make("dark", true)}"><source media="${reduced}" srcset="${make("light", true)}"><source media="${dark}" srcset="${make("dark", false)}">`;
-      edits.push({ at: found.start, cut: 0, put: OPEN + sources }, { at: found.end, cut: 0, put: CLOSE });
+      edits.push({ at: found.start, cut: 0, put: `<picture>${ownLine(text, found) ? lineEnding(text) : ""}${MARK}${sources}` }, { at: found.end, cut: 0, put: CLOSE });
     }
   }
   const out = edits.sort((a, b) => b.at - a.at || b.cut - a.cut).reduce((s, e) => s.slice(0, e.at) + e.put + s.slice(e.at + e.cut), text);
   if (undressHeader(out) !== text) throw no("could not be put back exactly in a dry run");
   return { text: out, files };
 }
+
+/** A tag alone on its line starts an HTML block. The wrapper has to start one too, or Markdown adds a paragraph. */
+const ownLine = (text, { start, end, kind }) => kind === "img" && /(?:^|\n) {0,3}$/.test(text.slice(0, start)) && /^[ \t]*(?:\r?\n|$)/.test(text.slice(end));
 
 /** Turn an address from a README into a path in the repository, or null for a web address. */
 export function repoPath(url, file) {

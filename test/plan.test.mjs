@@ -107,6 +107,7 @@ const HEADERS = {
   "picture": '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="art/dark.png">\n  <img src="art/banner.png">\n</picture>\n',
   "odd characters in the address": "![x](art/my%20banner,1.png?raw=true&x=1)\r\n",
   "badges first": "[![b](https://img.shields.io/x.svg)](y)\n\n![x](/art/banner.png)\n",
+  "a tag alone on its line": '<img src="art/banner.png">\r\n\r\n# A\r\n',
   "single quotes": "<img alt='a > b' src='art/banner.png'>\n",
 };
 for (const [name, text] of Object.entries(HEADERS))

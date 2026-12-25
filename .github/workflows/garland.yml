@@ -1,0 +1,40 @@
+# This repository wears its own garland. Yours only needs the last step, see the README.
+name: README garland
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Pretend it is this day, for example 2026-12-25"
+      look:
+        description: "Which look"
+        type: choice
+        options: [evergreen, paper, knit]
+      mode:
+        description: "Strips around the README, or the header picture"
+        type: choice
+        options: [strips, header]
+      take-down:
+        description: "Take everything down now"
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency: readme-garland
+
+jobs:
+  garland:
+    if: github.event.repository.fork == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        with:
+          look: ${{ inputs.look || 'evergreen' }}
+          mode: ${{ inputs.mode || 'strips' }}
+          holidays: all
+          date: ${{ inputs.date }}
+          take-down: ${{ inputs.take-down || false }}

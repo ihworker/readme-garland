@@ -9,7 +9,7 @@ inputs:
     description: "How it looks: evergreen, paper or knit."
     default: evergreen
   holidays:
-    description: "Which holidays to dress for: christmas, new-year, lunar-new-year, valentines, easter, halloween."
+    description: "Which holidays to dress for: christmas, new-year, lunar-new-year, valentines, easter, halloween. Or all."
     default: christmas, new-year
   mode:
     description: "strips: a strip above and below the README. header: decorate your own header picture."

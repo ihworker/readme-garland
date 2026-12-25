@@ -16,3 +16,19 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+
+  build:
+    # The drawings and the lettering in the repository are what the scripts make.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/cache@v4
+        with:
+          path: art/.cache
+          key: fonts-${{ hashFiles('art/fonts.json') }}
+      - run: npm ci
+      - run: npm run build
+      - run: git diff --exit-code --stat

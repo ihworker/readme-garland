@@ -5,12 +5,21 @@
   "description": "Dresses a GitHub README for the holidays and puts everything back afterwards.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
-  "bin": { "readme-garland": "src/cli.mjs" },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "readme-garland": "src/cli.mjs"
+  },
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "build": "node art/build.mjs && node art/letter.mjs",
-    "check-readmes": "node scripts/check-readmes.mjs"
+    "build": "node art/build.mjs && node art/letter.mjs && npm run previews",
+    "check-readmes": "node scripts/check-readmes.mjs",
+    "previews": "node scripts/previews.mjs"
   },
-  "devDependencies": { "harfbuzzjs": "1.6.4" }
+  "devDependencies": {
+    "harfbuzzjs": "1.6.4"
+  },
+  "author": "ihworker",
+  "repository": "github:ihworker/readme-garland"
 }
