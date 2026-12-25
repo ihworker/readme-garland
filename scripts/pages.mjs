@@ -27,8 +27,8 @@ for (const [prefix, holidays] of [["", ""], ["all/", "all"]])
       if (!holiday) { names.forEach((n) => put(folder + n, BLANK)); continue; }
       const set = strips({ look: lookFor(holiday.id, [look.id], LOOKS), holiday: holiday.id, language: language.id, year: +holiday.day.slice(0, 4), still: false });
       for (const [name, svg] of Object.entries(set)) {
-        const [, part, narrow, theme, quiet] = /-(top|bottom)(?:-[a-z]{2}(?:-[a-z]{2})?)?(-narrow)?-(light|dark)(-calm)?\.svg$/.exec(name);
-        put(`${folder}${part}${narrow ?? ""}${theme === "dark" ? "-dark" : ""}${quiet ?? ""}.svg`, svg);
+        const [, part, narrow, theme, quiet] = /-(top|bottom)-(narrow-)?(light|dark)(-calm)?\.svg$/.exec(name.replace(`-top-${language.id.toLowerCase()}-`, "-top-"));
+        put(`${folder}${part}${narrow ? "-narrow" : ""}${theme === "dark" ? "-dark" : ""}${quiet ?? ""}.svg`, svg);
       }
     }
 put("index.html", `<!doctype html><meta charset="utf-8"><title>README garland</title><meta http-equiv="refresh" content="0; url=${HOME}"><a href="${HOME}">README garland</a>\n`);

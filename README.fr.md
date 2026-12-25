@@ -14,12 +14,12 @@ Cela marche avec n'importe quel README, même s'il ne contient que du texte. Une
 
 Il y en a trois. Choisissez-en un et écrivez son nom dans le fichier de la section suivante. Les pages claires et sombres, les téléphones et les lecteurs qui préfèrent sans animation ont chacun leur version.
 
-Ces images sont immobiles. Cliquez sur l'une d'elles pour la voir bouger. Sur votre page, tout bouge pendant une vingtaine de secondes puis se repose, pour ne ralentir personne.
+Ces images sont immobiles. Cliquez sur l'une d'elles pour la voir bouger. Sur votre page, tout bouge pendant une demi-minute au plus puis se repose, pour ne ralentir personne.
 
 ### Evergreen
 
-<a href="docs/previews/evergreen-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><img src="docs/previews/evergreen-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
-<a href="docs/previews/evergreen-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><img src="docs/previews/evergreen-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-christmas-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><img src="docs/previews/evergreen-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/evergreen-christmas-bottom-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><img src="docs/previews/evergreen-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: evergreen
@@ -29,8 +29,8 @@ C'est celui que vous aurez si vous ne choisissez rien.
 
 ### Paper
 
-<a href="docs/previews/paper-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><img src="docs/previews/paper-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
-<a href="docs/previews/paper-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><img src="docs/previews/paper-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/paper-christmas-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><img src="docs/previews/paper-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/paper-christmas-bottom-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><img src="docs/previews/paper-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: paper
@@ -40,8 +40,8 @@ Avec le thème clair, c'est une journée d'hiver ; avec le thème sombre, la mê
 
 ### Knit
 
-<a href="docs/previews/knit-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><img src="docs/previews/knit-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
-<a href="docs/previews/knit-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><img src="docs/previews/knit-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/knit-christmas-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><img src="docs/previews/knit-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/knit-christmas-bottom-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><img src="docs/previews/knit-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: knit
@@ -51,7 +51,7 @@ Chaque lettre et chaque renne sont comptés maille par maille.
 
 Le 27 décembre, chaque style passe tout seul à sa version du Nouvel An :
 
-<a href="docs/previews/evergreen-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><img src="docs/previews/evergreen-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/paper-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><img src="docs/previews/paper-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/knit-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><img src="docs/previews/knit-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a>
+<a href="docs/previews/evergreen-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><img src="docs/previews/evergreen-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/paper-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><img src="docs/previews/paper-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/knit-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><img src="docs/previews/knit-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a>
 
 ## Ajoutez-le à votre dépôt
 
@@ -91,7 +91,7 @@ Si votre README commence par une grande image, la guirlande peut se poser autour
 
 <a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-Votre image reste entière : seule la neige tombe dessus. Après la fête, l'original reprend sa place. Un README sans image reste tel quel, et l'exécution le signale.
+Votre image reste entière : seule la neige tombe dessus. Après la fête, l'original reprend sa place. Un README sans image reste tel quel, et l'exécution le signale. Les copies décorées contiennent votre image et restent dans l'historique du dépôt : comptez environ cinq fois sa taille par fête. Les images de plus de 1 Mo ne sont pas touchées.
 
 ## Fêtes
 
@@ -112,16 +112,16 @@ holidays: christmas, new-year, halloween
 
 Ou `holidays: all`. Ces quatre fêtes ont chacune leur style :
 
-<a href="docs/previews/lanterns-lunar-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light-calm.svg" width="100%" alt="Nouvel An lunaire"></picture></a>
-<a href="docs/previews/thread-valentines-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><img src="docs/previews/thread-valentines-top-light-calm.svg" width="100%" alt="Saint-Valentin"></picture></a>
-<a href="docs/previews/eggs-easter-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><img src="docs/previews/eggs-easter-top-light-calm.svg" width="100%" alt="Pâques"></picture></a>
-<a href="docs/previews/linocut-halloween-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><img src="docs/previews/linocut-halloween-top-light-calm.svg" width="100%" alt="Halloween"></picture></a>
+<a href="docs/previews/lanterns-lunar-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light-calm.svg" width="100%" alt="Nouvel An lunaire"></picture></a>
+<a href="docs/previews/thread-valentines-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><img src="docs/previews/thread-valentines-top-light-calm.svg" width="100%" alt="Saint-Valentin"></picture></a>
+<a href="docs/previews/eggs-easter-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><img src="docs/previews/eggs-easter-top-light-calm.svg" width="100%" alt="Pâques"></picture></a>
+<a href="docs/previews/linocut-halloween-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><img src="docs/previews/linocut-halloween-top-light-calm.svg" width="100%" alt="Halloween"></picture></a>
 
 ## Langues
 
 Chaque traduction reçoit ses propres vœux. La langue vient du nom du fichier : `README.ar.md`, `README.ja.md` et `README.ru.md` dans un même dépôt donnent ceci :
 
-<a href="docs/previews/language-ar-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><img src="docs/previews/language-ar-light-calm.svg" width="32%" alt="العربية"></picture></a> <a href="docs/previews/language-ja-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><img src="docs/previews/language-ja-light-calm.svg" width="32%" alt="日本語"></picture></a> <a href="docs/previews/language-ru-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><img src="docs/previews/language-ru-light-calm.svg" width="32%" alt="Русский"></picture></a>
+<a href="docs/previews/language-ar-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><img src="docs/previews/language-ar-light-calm.svg" width="32%" alt="العربية"></picture></a> <a href="docs/previews/language-ja-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><img src="docs/previews/language-ja-light-calm.svg" width="32%" alt="日本語"></picture></a> <a href="docs/previews/language-ru-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><img src="docs/previews/language-ru-light-calm.svg" width="32%" alt="Русский"></picture></a>
 
 Anglais, allemand, espagnol, français, portugais, turc, russe, arabe, chinois simplifié et traditionnel, japonais et coréen. Un README russe fête Noël le 7 janvier ; `calendar: western` permet de changer cela.
 
@@ -133,7 +133,7 @@ Si un fichier ne peut pas être décoré sans risque, il n'est pas touché et l'
 
 Essayé sur [141 README de 52 projets connus](docs/checked-readmes.md). 138 ont été décorés puis rendus à l'octet près. Trois n'ont pas été touchés : deux sont des liens vers un autre fichier et un n'est pas en Markdown.
 
-Les images se trouvent dans `.github/readme-garland` pendant la fête et partent avec elle. Aucune dépendance, et rien n'est chargé depuis d'autres serveurs.
+Les images se trouvent dans `.github/readme-garland` pendant la fête et partent avec elle. Aucune dépendance, et rien n'est chargé depuis d'autres serveurs. Si vous publiez aussi le README ailleurs, par exemple sur npm, retirez d'abord les décorations : les images ne voyagent pas avec lui.
 
 ## Une simple ligne, pour les dépôts calmes ou protégés
 
@@ -142,11 +142,11 @@ Dans les dépôts publics, GitHub met en pause les workflows planifiés après 6
 Si vous préférez ne pas y penser, ou si votre branche principale n'accepte pas les commits d'Actions, collez une ligne en haut du README et une en bas. Aucun workflow n'est nécessaire. Les images changent toutes seules et sont vides en dehors des fêtes.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 Remplacez `evergreen` par `paper` ou `knit`, et `en` par votre langue. Pour toutes les fêtes, ajoutez `all/` devant : `readme-garland/all/paper/fr`.
@@ -158,8 +158,8 @@ Remplacez `evergreen` par `paper` ou `knit`, et `en` par votre langue. Pour tout
 | `look` | `evergreen` | `evergreen`, `paper` ou `knit` |
 | `holidays` | `christmas, new-year` | noms du tableau ci-dessus, ou `all` |
 | `mode` | `strips` | `strips` autour du README, ou `header` autour de votre image |
-| `timezone` | `UTC` | par exemple `Europe/Paris`, pour que le jour change en même temps que chez vous |
-| `language` | `auto` | `auto` lit le nom du fichier ; ou indiquez-en une, par exemple `fr` |
+| `timezone` | `UTC` | par exemple `Europe/Paris` ; détermine quel jour on est. L'heure de départ dépend de la ligne `cron`, en UTC |
+| `language` | `auto` | la langue d'un README dont le nom ne la précise pas, par exemple `fr` ; `auto` signifie anglais |
 | `calendar` | `auto` | `auto` suit la langue ; `western` ou `orthodox` s'applique à tous les fichiers |
 | `motion` | `auto` | `off` rend toutes les images immobiles pour tout le monde |
 | `link` | `true` | `false` si un clic sur la bande ne doit pas mener à cette page |
@@ -176,5 +176,5 @@ Un style est un dossier de dessins, une langue est un petit fichier. Aucun code 
 MIT. Tous les dessins ont été faits pour ce projet. Les vœux sont dessinés avec des [polices sous licence libre](art/fonts.json).
 
 <!-- readme-garland:bottom pad=1 eol=1 (added for the holiday, goes away by itself; write outside these marks) -->
-<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/christmas-bottom-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark.svg"><img src=".github/readme-garland/christmas-bottom-light.svg" width="100%" alt=""></picture></a></p>
+<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/christmas-bottom-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark.svg"><img src=".github/readme-garland/christmas-bottom-light.svg" width="100%" alt="README garland"></picture></a></p>
 <!-- readme-garland:/bottom -->

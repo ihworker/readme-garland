@@ -14,12 +14,12 @@
 
 세 가지가 있습니다. 하나를 골라 다음 절의 파일에 그 이름을 적으세요. 밝은 페이지, 어두운 페이지, 휴대전화, 움직임을 원하지 않는 독자에게 각각 알맞은 그림이 나옵니다.
 
-여기 그림은 멈춰 있습니다. 누르면 움직이는 모습을 볼 수 있습니다. 실제 페이지에서는 20초쯤 움직인 뒤 멈추므로 화면이 느려지지 않습니다.
+여기 그림은 멈춰 있습니다. 누르면 움직이는 모습을 볼 수 있습니다. 실제 페이지에서는 길어도 30초쯤 움직인 뒤 멈추므로 화면이 느려지지 않습니다.
 
 ### Evergreen
 
-<a href="docs/previews/evergreen-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><img src="docs/previews/evergreen-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
-<a href="docs/previews/evergreen-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><img src="docs/previews/evergreen-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/evergreen-christmas-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><img src="docs/previews/evergreen-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/evergreen-christmas-bottom-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><img src="docs/previews/evergreen-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: evergreen
@@ -29,8 +29,8 @@ look: evergreen
 
 ### Paper
 
-<a href="docs/previews/paper-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><img src="docs/previews/paper-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
-<a href="docs/previews/paper-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><img src="docs/previews/paper-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/paper-christmas-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><img src="docs/previews/paper-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/paper-christmas-bottom-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><img src="docs/previews/paper-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: paper
@@ -40,8 +40,8 @@ look: paper
 
 ### Knit
 
-<a href="docs/previews/knit-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><img src="docs/previews/knit-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
-<a href="docs/previews/knit-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><img src="docs/previews/knit-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
+<a href="docs/previews/knit-christmas-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><img src="docs/previews/knit-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/knit-christmas-bottom-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><img src="docs/previews/knit-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: knit
@@ -51,7 +51,7 @@ look: knit
 
 12월 27일이 되면 각 디자인이 저절로 새해 모습으로 바뀝니다.
 
-<a href="docs/previews/evergreen-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><img src="docs/previews/evergreen-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/paper-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><img src="docs/previews/paper-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/knit-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><img src="docs/previews/knit-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a>
+<a href="docs/previews/evergreen-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><img src="docs/previews/evergreen-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/paper-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><img src="docs/previews/paper-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/knit-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><img src="docs/previews/knit-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a>
 
 ## 저장소에 추가하기
 
@@ -91,7 +91,7 @@ README가 큰 그림으로 시작한다면 그 그림 둘레를 꾸밀 수도 �
 
 <a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
-그림은 온전히 보이고 그 위에는 눈만 내립니다. 기념일이 지나면 원래 그림이 제자리로 돌아옵니다. 그림이 없는 README는 그대로 두며, 실행 결과에도 그렇게 표시됩니다.
+그림은 온전히 보이고 그 위에는 눈만 내립니다. 기념일이 지나면 원래 그림이 제자리로 돌아옵니다. 그림이 없는 README는 그대로 두며, 실행 결과에도 그렇게 표시됩니다. 꾸민 그림에는 원래 그림이 들어 있고 저장소 기록에 남습니다. 기념일마다 원본 크기의 약 다섯 배가 늘어난다고 보면 됩니다. 1 MB가 넘는 그림은 건드리지 않습니다.
 
 ## 기념일
 
@@ -112,16 +112,16 @@ holidays: christmas, new-year, halloween
 
 `holidays: all`이라고 적어도 됩니다. 아래 네 가지에는 저마다 하나씩 디자인이 있습니다.
 
-<a href="docs/previews/lanterns-lunar-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light-calm.svg" width="100%" alt="설날"></picture></a>
-<a href="docs/previews/thread-valentines-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><img src="docs/previews/thread-valentines-top-light-calm.svg" width="100%" alt="밸런타인데이"></picture></a>
-<a href="docs/previews/eggs-easter-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><img src="docs/previews/eggs-easter-top-light-calm.svg" width="100%" alt="부활절"></picture></a>
-<a href="docs/previews/linocut-halloween-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><img src="docs/previews/linocut-halloween-top-light-calm.svg" width="100%" alt="핼러윈"></picture></a>
+<a href="docs/previews/lanterns-lunar-new-year-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light-calm.svg" width="100%" alt="설날"></picture></a>
+<a href="docs/previews/thread-valentines-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><img src="docs/previews/thread-valentines-top-light-calm.svg" width="100%" alt="밸런타인데이"></picture></a>
+<a href="docs/previews/eggs-easter-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><img src="docs/previews/eggs-easter-top-light-calm.svg" width="100%" alt="부활절"></picture></a>
+<a href="docs/previews/linocut-halloween-top-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><img src="docs/previews/linocut-halloween-top-light-calm.svg" width="100%" alt="핼러윈"></picture></a>
 
 ## 언어
 
 번역본마다 그 언어의 인사말이 들어갑니다. 언어는 파일 이름으로 알아냅니다. 한 저장소에 있는 `README.ar.md`, `README.ja.md`, `README.ru.md`는 이렇게 보입니다.
 
-<a href="docs/previews/language-ar-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><img src="docs/previews/language-ar-light-calm.svg" width="32%" alt="العربية"></picture></a> <a href="docs/previews/language-ja-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><img src="docs/previews/language-ja-light-calm.svg" width="32%" alt="日本語"></picture></a> <a href="docs/previews/language-ru-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><img src="docs/previews/language-ru-light-calm.svg" width="32%" alt="Русский"></picture></a>
+<a href="docs/previews/language-ar-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><img src="docs/previews/language-ar-light-calm.svg" width="32%" alt="العربية"></picture></a> <a href="docs/previews/language-ja-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><img src="docs/previews/language-ja-light-calm.svg" width="32%" alt="日本語"></picture></a> <a href="docs/previews/language-ru-light.svg?raw=true"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><img src="docs/previews/language-ru-light-calm.svg" width="32%" alt="Русский"></picture></a>
 
 영어, 독일어, 스페인어, 프랑스어, 포르투갈어, 튀르키예어, 러시아어, 아랍어, 중국어 간체와 번체, 일본어, 한국어를 지원합니다. 러시아어 README는 1월 7일에 크리스마스를 기념하며, `calendar: western`으로 바꿀 수 있습니다.
 
@@ -133,7 +133,7 @@ holidays: christmas, new-year, halloween
 
 [잘 알려진 프로젝트 52곳의 README 141개](docs/checked-readmes.md)로 시험했습니다. 138개는 꾸민 뒤 1바이트도 다르지 않게 돌아왔습니다. 세 개는 건드리지 않았습니다. 두 개는 다른 파일을 가리키는 링크였고 하나는 Markdown이 아니었습니다.
 
-그림은 기념일 동안에만 `.github/readme-garland`에 있다가 함께 사라집니다. 의존 패키지가 없고 다른 서버에서 불러오는 것도 없습니다.
+그림은 기념일 동안에만 `.github/readme-garland`에 있다가 함께 사라집니다. 의존 패키지가 없고 다른 서버에서 불러오는 것도 없습니다. README를 npm 같은 다른 곳에도 올린다면 먼저 장식을 내리세요. 그림은 함께 옮겨지지 않습니다.
 
 ## 한 줄로 쓰기: 조용하거나 보호된 저장소용
 
@@ -142,11 +142,11 @@ holidays: christmas, new-year, halloween
 신경 쓰고 싶지 않거나 기본 브랜치가 Actions의 커밋을 받지 않는다면, README 맨 위와 맨 아래에 한 줄씩 붙여 넣으세요. 워크플로는 필요 없습니다. 그림은 저절로 바뀌고, 기념일이 아닐 때는 비어 있습니다.
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/top-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/top.svg" width="100%" alt=""></picture>
 ```
 
 ```html
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="https://ihworker.github.io/readme-garland/evergreen/en/bottom-dark.svg"><img src="https://ihworker.github.io/readme-garland/evergreen/en/bottom.svg" width="100%" alt=""></picture>
 ```
 
 `evergreen`을 `paper`나 `knit`으로, `en`을 원하는 언어로 바꾸세요. 모든 기념일을 쓰려면 앞에 `all/`을 붙입니다. 예: `readme-garland/all/paper/ko`
@@ -158,8 +158,8 @@ holidays: christmas, new-year, halloween
 | `look` | `evergreen` | `evergreen`, `paper`, `knit` 가운데 하나 |
 | `holidays` | `christmas, new-year` | 위 표의 이름 또는 `all` |
 | `mode` | `strips` | README를 감싸는 `strips`, 또는 내 그림을 감싸는 `header` |
-| `timezone` | `UTC` | 예: `Asia/Seoul`. 날짜가 내 지역에 맞춰 바뀝니다 |
-| `language` | `auto` | `auto`는 파일 이름을 보고, `ko`처럼 직접 적을 수도 있습니다 |
+| `timezone` | `UTC` | 예: `Asia/Seoul`. 오늘이 며칠인지 정합니다. 실행 시작 시각은 `cron` 줄이 정하며 UTC 기준입니다 |
+| `language` | `auto` | 파일 이름으로 언어를 알 수 없는 README의 언어. 예: `ko`. `auto`는 영어입니다 |
 | `calendar` | `auto` | `auto`는 언어를 따르고, `western`이나 `orthodox`는 모든 파일에 적용됩니다 |
 | `motion` | `auto` | `off`는 모든 그림을 누구에게나 멈춰 있게 합니다 |
 | `link` | `true` | 띠를 눌렀을 때 이 페이지로 오지 않게 하려면 `false` |
@@ -176,5 +176,5 @@ holidays: christmas, new-year, halloween
 MIT. 모든 그림은 이 프로젝트를 위해 그렸습니다. 인사말은 [공개 라이선스 글꼴](art/fonts.json)로 그렸습니다.
 
 <!-- readme-garland:bottom pad=1 eol=1 (added for the holiday, goes away by itself; write outside these marks) -->
-<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/christmas-bottom-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark.svg"><img src=".github/readme-garland/christmas-bottom-light.svg" width="100%" alt=""></picture></a></p>
+<p align="center"><a href="https://github.com/ihworker/readme-garland"><picture><source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark-calm.svg"><source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-narrow-light-calm.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-narrow-dark.svg"><source media="(max-width: 640px)" srcset=".github/readme-garland/christmas-bottom-narrow-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme-garland/christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/readme-garland/christmas-bottom-dark.svg"><img src=".github/readme-garland/christmas-bottom-light.svg" width="100%" alt="README garland"></picture></a></p>
 <!-- readme-garland:/bottom -->

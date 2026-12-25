@@ -23,13 +23,13 @@ function fake(files, quirks = {}) {
     return id;
   };
   const start = (flat, parent) => { const id = sha("commit", Buffer.from(JSON.stringify([...flat]) + parent)); commits.set(id, { tree: { sha: build(flat) }, committer: { date: "2026-12-01T00:00:00Z" }, flat }); return id; };
-  let head = start(new Map(Object.entries(files).map(([p, b]) => [p, { mode: "100644", sha: blob(Buffer.from(b)) }])), "");
+  let head = start(new Map(Object.entries(files).map(([p, b]) => [p, { mode: quirks.modes?.[p] ?? "100644", sha: blob(Buffer.from(b)) }])), "");
   const first = head;
   const answers = {
     "GET ref/heads/main": () => ({ object: { sha: head } }),
     "POST blobs": (b) => ({ sha: blob(Buffer.from(b.content, "base64")) }),
     "POST trees": (b) => { const flat = new Map([...commits.values()].find((c) => c.tree.sha === b.base_tree).flat); for (const e of b.tree) e.sha === null ? flat.delete(e.path) : flat.set(e.path, { mode: e.mode, sha: e.sha ?? blob(Buffer.from(e.content)) }); const id = build(flat); trees.get(id).pending = flat; return { sha: id }; },
-    "POST commits": (b) => { const id = start(trees.get(b.tree).pending, b.parents[0]); commits.get(id).message = b.message; return { sha: id }; },
+    "POST commits": (b) => { assert.deepEqual(b.parents, [head], "the commit continues the branch"); const id = start(trees.get(b.tree).pending, b.parents[0]); commits.get(id).message = b.message; return { sha: id }; },
     "PATCH refs/heads/main": (b) => { if (quirks.refuse) { const [status, message] = quirks.refuse; if (!quirks.once || !quirks.done) { quirks.done = true; return [status, { message }]; } } assert.equal(b.force, false); head = b.sha; return {}; },
   };
   const server = createServer(async (req, res) => {
@@ -38,7 +38,9 @@ function fake(files, quirks = {}) {
     const json = body ? JSON.parse(body) : null, route = req.url.replace("/repos/me/it/git/", "");
     calls.push(`${req.method} ${route.replace(/[0-9a-f]{40}/, "*")}`);
     let out;
-    if (req.url === "/markdown") out = quirks.render ? quirks.render(json.text) : `<div>${json.text.length > 0 ? json.text.replace(/<!--[\s\S]*?-->/g, "") : ""}</div>`;
+    const trouble = quirks.trouble?.(req.method, route);
+    if (trouble) out = trouble;
+    else if (req.url === "/markdown") out = quirks.render ? quirks.render(json.text) : `<div>${json.text.length > 0 ? json.text.replace(/<!--[\s\S]*?-->/g, "") : ""}</div>`;
     else if (/^commits\//.test(route) && req.method === "GET") out = commits.get(route.slice(8));
     else if (/^trees\//.test(route) && req.method === "GET") out = { tree: trees.get(route.slice(6)) };
     else if (/^blobs\//.test(route) && req.method === "GET") out = { content: blobs.get(route.slice(6)).toString("base64") };
@@ -47,7 +49,7 @@ function fake(files, quirks = {}) {
     res.writeHead(status, quirks.headers ?? {});
     res.end(typeof payload === "string" ? payload : JSON.stringify(payload));
   });
-  return { server, calls, get head() { return head; }, first, read: (p) => { const e = commits.get(head).flat.get(p); return e ? blobs.get(e.sha).toString("latin1") : null; }, files: () => [...commits.get(head).flat.keys()], message: () => commits.get(head).message };
+  return { server, calls, get head() { return head; }, first, read: (p) => { const e = commits.get(head).flat.get(p); return e ? blobs.get(e.sha).toString("latin1") : null; }, files: () => [...commits.get(head).flat.keys()], mode: (p) => commits.get(head).flat.get(p).mode, message: () => commits.get(head).message };
 }
 
 async function run(files, inputs, quirks) {
@@ -58,7 +60,7 @@ async function run(files, inputs, quirks) {
   writeFileSync(summary, "");
   writeFileSync(output, "");
   const go = async (more = {}) => {
-    const env = { PATH: process.env.PATH, GITHUB_API_URL: `http://127.0.0.1:${repo.server.address().port}`, GITHUB_REPOSITORY: "me/it", GITHUB_REF_NAME: "main", GITHUB_STEP_SUMMARY: summary, GITHUB_OUTPUT: output, INPUT_TOKEN: "t", ...Object.fromEntries(Object.entries({ ...inputs, ...more }).map(([k, v]) => [`INPUT_${k.toUpperCase()}`, v])) };
+    const env = { PATH: process.env.PATH, GITHUB_API_URL: `http://127.0.0.1:${repo.server.address().port}`, GITHUB_REPOSITORY: "me/it", GITHUB_REF_NAME: "main", GITHUB_STEP_SUMMARY: summary, GITHUB_OUTPUT: output, INPUT_TOKEN: "t", ...quirks?.env, ...Object.fromEntries(Object.entries({ ...inputs, ...more }).map(([k, v]) => [`INPUT_${k.toUpperCase()}`, v])) };
     const child = spawn(process.execPath, [path.join(import.meta.dirname, "../src/action.mjs")], { env });
     let log = "";
     child.stdout.on("data", (d) => (log += d));
@@ -123,5 +125,71 @@ test("a typing mistake in the settings stops before anything is read", async () 
   assert.equal(r.code, 1);
   assert.equal(r.repo.calls.length, 0);
   assert.match(r.log, /look: "evergren" is not one of evergreen/);
+  r.close();
+});
+
+test("a file that may be run stays that way", async () => {
+  const r = await run(files, { date: "2026-12-20" }, { modes: { "README.md": "100755" } });
+  assert.match(r.repo.read("README.md"), /Merry Christmas/);
+  assert.equal(r.repo.mode("README.md"), "100755");
+  r.close();
+});
+
+test("GitHub cannot preview today: nothing changes, and it says so", async () => {
+  const quirks = {}, r = await run(files, {}, quirks);
+  assert.equal((await r.go({ date: "2026-12-20" })).code, 0);
+  const head = r.repo.head;
+  quirks.render = () => [400, { message: "Problems" }];
+  const next = await r.go({ date: "2026-12-28" });
+  assert.equal(next.code, 0);
+  assert.equal(r.repo.head, head, "still dressed for Christmas");
+  assert.match(next.log, /could not preview it right now \(400\); the next run tries again/);
+  r.close();
+});
+
+test("a server error that goes away is waited out", async () => {
+  let left = 1;
+  const r = await run(files, { date: "2026-12-20" }, { trouble: (method, route) => (route.startsWith("commits/") && left-- > 0 ? [502, { message: "Bad gateway" }] : null) });
+  assert.equal(r.code, 0, r.log);
+  assert.match(r.repo.read("README.md"), /Merry Christmas/);
+  r.close();
+});
+
+test("a branch that does not exist and a busy GitHub have their own messages", async () => {
+  const none = await run(files, { date: "2026-12-20", branch: "nope" });
+  assert.equal(none.code, 1);
+  assert.match(none.log, /there is no branch "nope"/);
+  none.close();
+  const busy = await run(files, { date: "2026-12-20" }, { trouble: () => [403, { message: "API rate limit exceeded" }], headers: { "x-ratelimit-remaining": "0", "x-ratelimit-reset": String(Math.round(Date.now() / 1000) + 3000) } });
+  assert.equal(busy.code, 1);
+  assert.match(busy.log, /asks to slow down, so nothing was changed/);
+  assert.doesNotMatch(busy.log, /contents: write/);
+  busy.close();
+});
+
+test("take-down understands true and false, nothing else", async () => {
+  const r = await run(files, { date: "2026-12-20", "take-down": "yes" });
+  assert.equal(r.code, 1);
+  assert.match(r.log, /take-down: "yes" is not one of true, false/);
+  assert.equal(r.repo.calls.length, 0);
+  r.close();
+});
+
+test("decorations that outlive the holiday turn the run red", async () => {
+  const dressed = await run(files, { date: "2026-12-20" });
+  const broken = dressed.repo.read("README.md").replace("<!-- readme-garland:/top -->", "");
+  dressed.close();
+  const r = await run({ "README.md": broken }, { date: "2027-06-01" });
+  assert.equal(r.code, 1);
+  assert.match(r.log, /::error title=README\.md is still dressed::the readme-garland marks around the top strip are damaged/);
+  assert.equal(r.repo.read("README.md"), broken);
+  r.close();
+});
+
+test("a sleepy repository is told before GitHub pauses the schedule", async () => {
+  const r = await run(files, { date: "2027-01-25" }, { env: { GITHUB_EVENT_NAME: "schedule" } }); // the last commit is from December 1
+  assert.equal(r.code, 0, r.log);
+  assert.match(r.log, /::warning title=This schedule is about to be paused::.*2027-01-30.*2027-12-15/);
+  assert.match(r.summary, /Quiet repository\?/);
   r.close();
 });

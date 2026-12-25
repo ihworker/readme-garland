@@ -6,7 +6,7 @@
 
 **Moving dates.** Easter is calculated. The Lunar New Year is a list up to 2060 in `holidays/lunar-new-year.json`, taken from the new moon in Beijing time. Do not replace it with `Intl.DateTimeFormat`: it is one day off in 2027 and 2030. A test fails when fewer than five years are left.
 
-**A new version.** People use `@v1`, so nothing reaches them until that tag moves. When `main` is ready:
+**A new version.** People use `@v1`, so nothing reaches them until that tag moves. Wait until **Test** and **Self-test** are green on the commit you want to release: that is the last look at it before people get it. Then:
 
 ```bash
 git tag v1.0.1 && git tag -f v1 && git push origin v1.0.1 && git push -f origin v1

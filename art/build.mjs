@@ -1,5 +1,5 @@
 // Draws the built-in looks into themes/. Usage: node art/build.mjs [look ...]
-// A look does not have to come from here: any folder with the same SVG files works, see docs/looks.md.
+// A look does not have to come from here: any folder with the same SVG files works, see CONTRIBUTING.md.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import path from "node:path";

@@ -12,7 +12,7 @@ const MOTION = [
   cycle("lit", 5, 10, (t) => `opacity:${n(1 - 0.42 * dip(t), 2)}`, { variants: { l1: 0.3, l2: 0.6 } }),
   cycle("fl", 7, 28, (t) => `transform:translate(${n(3.5 * swing(t), 1)}px,${n(-1.3 * swing(t), 1)}px)rotate(${n(1.5 * swing(t), 1)}deg)`, { variants: { f1: 0.3, f2: 0.6 } }),
   ".swim{animation-name:swim}@keyframes swim{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}",
-  cycle("tail", 1.6, 8, (t) => `transform:skewY(${n(9 * swing(t), 1)}deg)`, { run: 30 }).replace("{", "{transform-origin:-17px 0;"),
+  cycle("tail", 1.6, 8, (t) => `transform:skewY(${n(9 * swing(t), 1)}deg)`, { run: 29 }).replace("{", "{transform-origin:-17px 0;"),
 ].join("\n");
 const STILL = `${RAIN}.swim{transform:translateX(var(--rest))}`;
 
@@ -97,7 +97,7 @@ const fish = (w, narrow, line, still) => {
     const t = trip(seconds, (rest + 60) / (w + 120));
     return `<g class="swim" style="--rest:${n(t.share * (w + 120) - 60)}px;--a:-60px;--b:${w + 60}px;${t.style}"><g transform="translate(0 ${y})">${koi(k, patch)}</g></g>`;
   };
-  return go(narrow ? 120 : 330, line + 26, narrow ? 0.72 : 0.92, "#c3272b", 26) + go(narrow ? 250 : 520, line + 42, narrow ? 0.58 : 0.74, "#d9583f", 32);
+  return go(narrow ? 120 : 330, line + 26, narrow ? 0.72 : 0.92, "#c3272b", 26) + go(narrow ? 250 : 520, line + 42, narrow ? 0.58 : 0.74, "#d9583f", 30);
 };
 
 function bottom({ theme, narrow }) {

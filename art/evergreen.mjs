@@ -93,8 +93,8 @@ const MOTION = [
   FALL, RAIN_MOVES,
   cycle("k", 9, 45, (t) => `transform:rotate(${n(along([[0, 0], [0.44, 0], [0.47, -7], [0.51, -7], [0.54, 4], [0.58, 4], [0.61, 0], [1, 0]])(t))}deg)`),
   cycle("sway", 6, 20, (t) => `transform:rotate(${n(2.4 * swing(t), 2)}deg)`, { variants: { s1: 0.3, s2: 0.6 } }),
-  // The clock keeps going for a while and then simply stops where it is.
-  ".tick,.sec{animation:tick 20s steps(20) 1 forwards}.sec{animation-name:sec}@keyframes tick{from{transform:rotate(-30deg)}to{transform:rotate(-28deg)}}@keyframes sec{to{transform:rotate(120deg)}}",
+  // The clock runs the last twenty seconds up to where it rests.
+  ".tick,.sec{animation:tick 20s steps(20) 1}.sec{animation-name:sec}@keyframes tick{from{transform:rotate(-32deg)}to{transform:rotate(-30deg)}}@keyframes sec{from{transform:rotate(-120deg)}to{transform:rotate(0deg)}}",
   cycle("boom", 6, 20, (t) => { const v = (t + 0.4) % 1, size = Math.min(1, 0.1 + 2.3 * v), seen = v < 0.62 ? Math.min(1, 0.2 + v * 8) : 0; return `transform:scale(${n(size, 2)});opacity:${n(seen, 1)}`; }, { variants: { b1: 0.25, b2: 0.5, b3: 0.75 } }),
 ].join("\n").replace(".k{", ".k{transform-box:fill-box;transform-origin:45% 95%;");
 

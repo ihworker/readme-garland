@@ -2,7 +2,7 @@
 
 Every README below was dressed and undressed again with `npm run check-readmes`. The files belong to their projects and are not stored here, the links point to the exact commits. Nothing was sent to any of these repositories.
 
-52 repositories, 141 READMEs. Strips: 138 dressed and back byte for byte, 3 left alone. Header: 91 dressed and back, 50 left alone. Failures: 0. GitHub's own renderer confirmed that the rest of each dressed README looks the same.
+52 repositories, 141 READMEs. Strips: 138 dressed and back byte for byte, 3 left alone. Header: 89 dressed and back, 52 left alone. Failures: 0. GitHub's own renderer confirmed that the rest of each dressed README looks the same.
 
 | README | Strips | Header picture |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Every README below was dressed and undressed again with `npm run check-readmes`.
 | [immich-app/immich/readme_i18n/README_zh_CN.md](https://github.com/immich-app/immich/blob/85f70ad871b60e01142c2cb24b626e4c8292b557/readme_i18n/README_zh_CN.md) | dressed, then back byte for byte | dressed, then back byte for byte |
 | [immich-app/immich/readme_i18n/README_zh_TW.md](https://github.com/immich-app/immich/blob/85f70ad871b60e01142c2cb24b626e4c8292b557/readme_i18n/README_zh_TW.md) | dressed, then back byte for byte | dressed, then back byte for byte |
 | [immich-app/immich/readme_i18n/README_ru_RU.md](https://github.com/immich-app/immich/blob/85f70ad871b60e01142c2cb24b626e4c8292b557/readme_i18n/README_ru_RU.md) | dressed, then back byte for byte | dressed, then back byte for byte |
-| [immich-app/immich/readme_i18n/README_pt_BR.md](https://github.com/immich-app/immich/blob/85f70ad871b60e01142c2cb24b626e4c8292b557/readme_i18n/README_pt_BR.md) | dressed, then back byte for byte | dressed, then back byte for byte |
+| [immich-app/immich/readme_i18n/README_pt_BR.md](https://github.com/immich-app/immich/blob/85f70ad871b60e01142c2cb24b626e4c8292b557/readme_i18n/README_pt_BR.md) | dressed, then back byte for byte | left alone: the picture near the top (../design/immich-logo-stacked-light.svg) is only 150 pixels wide on the page. Use mode: strips instead |
 | [immich-app/immich/readme_i18n/README_ar_JO.md](https://github.com/immich-app/immich/blob/85f70ad871b60e01142c2cb24b626e4c8292b557/readme_i18n/README_ar_JO.md) | dressed, then back byte for byte | dressed, then back byte for byte |
 | [jesseduffield/lazygit/README.md](https://github.com/jesseduffield/lazygit/blob/2edbc5edcdf0fe93cdb046454191a621ed71dcbb/README.md) | dressed, then back byte for byte | dressed, then back byte for byte |
 | [junegunn/fzf/README.md](https://github.com/junegunn/fzf/blob/1ae21f2e1d85d7a9f1065bb4f2ac1ab38df90c45/README.md) | dressed, then back byte for byte | dressed, then back byte for byte |
@@ -146,4 +146,4 @@ Every README below was dressed and undressed again with `npm run check-readmes`.
 | [vuejs/core/README.md](https://github.com/vuejs/core/blob/20e2eef27b04b2a2195c8cadffd3f7b00631512d/README.md) | dressed, then back byte for byte | left alone: there is no header picture near the top. Use mode: strips instead |
 | [withastro/astro/README.md](https://github.com/withastro/astro/blob/828cedfc8053dff8adc671cd2b62734de5cfa228/README.md) | dressed, then back byte for byte | dressed, then back byte for byte |
 | [yt-dlp/yt-dlp/README.md](https://github.com/yt-dlp/yt-dlp/blob/525b8ebc637f3b8c85172755d6a606bd741b4080/README.md) | dressed, then back byte for byte | dressed, then back byte for byte |
-| [zed-industries/zed/README.md](https://github.com/zed-industries/zed/blob/51241d4560e98778bbf56a645655652b45993e96/README.md) | dressed, then back byte for byte | dressed, then back byte for byte |
+| [zed-industries/zed/README.md](https://github.com/zed-industries/zed/blob/51241d4560e98778bbf56a645655652b45993e96/README.md) | dressed, then back byte for byte | left alone: the picture near the top (./assets/readme/screenshot.png) weighs 1.2 MB. The dressed copy has to carry it inside, and the limit is 1 MB. Use mode: strips instead |

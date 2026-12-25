@@ -113,7 +113,7 @@ export const tidy = (svg) => svg.replace(/\n\s*/g, "\n").replace(/\n+/g, "\n").t
  * A browser repaints a whole SVG picture whenever anything in it changes, so every change costs as
  * much as drawing all of it again. Three rules keep a page with these pictures light:
  *   1. All motion in a picture shares one slow clock. Between two ticks nothing changes.
- *   2. Motion ends by itself after about twenty seconds, in the resting position.
+ *   2. Motion ends by itself within half a minute, in the resting position.
  *   3. The resting position is the drawing without its motion styles, which is also the still version.
  */
 export const RUN = 20;

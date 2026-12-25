@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
@@ -35,10 +37,15 @@ test("pictures load nothing, run nothing, stay light and have a still version", 
 test("motion is slow, shares one clock and comes to an end", () => {
   for (const look of Object.values(LOOKS)) for (const holiday of Object.keys(look.holidays)) for (const part of PARTS) {
     const name = `${look.id}/${holiday}/${part}`, svg = readFileSync(path.join(look.dir, holiday, part), "utf8");
-    assert.ok(!/infinite|<animate/.test(svg), `${name} never stops`);
+    assert.ok(!/infinite|forwards|<animate/.test(svg), `${name} never stops`);
     for (const [, time] of svg.matchAll(/animation(?:-duration|-delay)?:[^;}"]*?(-?[\d.]+)s\b/g)) assert.ok(Math.abs(time * 10 - Math.round(time * 10)) < 1e-6, `${name}: ${time}s is not on the clock`);
     assert.ok(!/animation[^;}"]*(?:ease|linear|cubic)/.test(svg), `${name} moves on every frame`);
-    for (const [, css] of svg.matchAll(/style="([^"]*animation-duration[^"]*)"/g)) assert.match(css, /animation-timing-function:steps\(\d+\);.*animation-iteration-count:[\d.]+/, name);
+    for (const [, css] of svg.matchAll(/style="([^"]*animation-duration[^"]*)"/g)) {
+      const get = (key) => parseFloat(new RegExp(`${key}:(-?[\\d.]+)`).exec(css)?.[1]);
+      assert.match(css, /animation-timing-function:steps\(\d+\)/, name);
+      assert.ok(get("animation-duration") * get("animation-iteration-count") + get("animation-delay") <= 30.01, `${name}: ${css}`);
+    }
+    for (const [, time, rounds] of svg.matchAll(/animation:\w+ ([\d.]+)s \S+ (\d+)/g)) assert.ok(time * rounds <= 30.01, `${name}: ${time}s, ${rounds} times`);
   }
 });
 
@@ -81,4 +88,17 @@ test("the README names real looks, holidays and pictures", () => {
     for (const [, src] of text.matchAll(/(?:src|srcset)="(docs\/[^"]+)"/g)) assert.ok(existsSync(path.join(root, src)), `${file}: ${src}`);
     assert.ok(!/[\u2013\u2014]/.test(text), `${file} has a long dash`);
   }
+});
+
+test("the one-line pictures are complete, also for a language with a long tag", () => {
+  const root = path.join(import.meta.dirname, ".."), copy = mkdtempSync(path.join(tmpdir(), "pages-")), site = path.join(copy, "site");
+  for (const dir of ["src", "scripts", "themes", "lettering", "locales", "holidays"]) cpSync(path.join(root, dir), path.join(copy, dir), { recursive: true });
+  for (const id of ["es-419", "fil"]) cpSync(path.join(root, "locales/es.json"), path.join(copy, "locales", `${id}.json`));
+  execFileSync(process.execPath, [path.join(copy, "scripts/pages.mjs"), site, "--date", "2026-12-25"]);
+  const names = readdirSync(path.join(site, "evergreen/en")).sort();
+  assert.equal(names.length, 16);
+  for (const id of ["ru", "zh-CN", "es-419", "fil"]) assert.deepEqual(readdirSync(path.join(site, "evergreen", id)).sort(), names, id);
+  assert.equal(readFileSync(path.join(site, "evergreen/fil/top-narrow-dark-calm.svg"), "utf8"), readFileSync(path.join(site, "evergreen/en/top-narrow-dark-calm.svg"), "utf8"));
+  assert.notEqual(readFileSync(path.join(site, "evergreen/en/top-narrow.svg"), "utf8"), readFileSync(path.join(site, "evergreen/en/top.svg"), "utf8"));
+  rmSync(copy, { recursive: true });
 });

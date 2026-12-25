@@ -14,6 +14,7 @@ async function main() {
   const options = settings(Object.fromEntries(["holidays", "look", "language", "mode", "motion", "calendar", "link", "files"].map((k) => [k, input(k)])));
   const date = input("date") || today(input("timezone") || "UTC");
   parse(date);
+  if (!["", "true", "false"].includes(input("take-down"))) throw new Error(`take-down: "${input("take-down")}" is not one of true, false.`);
   const down = input("take-down") === "true";
   const branch = input("branch") || process.env.GITHUB_REF_NAME;
   const repo = github({ token: input("token"), repository: process.env.GITHUB_REPOSITORY, branch, api: process.env.GITHUB_API_URL });
@@ -31,6 +32,11 @@ async function main() {
     }
   }
   summary({ ...result, date, down, sha, options, repo, branch });
+  // A green run tells nobody anything. Decorations that outlive their holiday are worth a red one.
+  for (const r of result.report.filter((r) => r.stuck)) {
+    console.log(`::error title=${escape(r.file)} is still dressed::${escape(r.why)}`);
+    process.exitCode = 1;
+  }
 }
 
 const message = ({ report, holiday }, down) => {
@@ -48,7 +54,7 @@ function summary({ report, holiday, date, down, sha, options, repo, branch }) {
   }
   if (next) lines.push("", `Next change: ${next.date}${next.holiday ? `, ${HOLIDAYS[next.holiday].name}` : ", the decorations come down"}.`);
   // GitHub pauses schedules in public repositories after 60 days without activity.
-  const pause = Date.parse(repo.lastCommit) + 60 * DAY;
+  const pause = (sha ? Date.now() : Date.parse(repo.lastCommit)) + 60 * DAY;
   if (process.env.GITHUB_EVENT_NAME === "schedule" && next?.holiday && parse(next.date) > pause) {
     const day = show(pause);
     lines.push("", `**Quiet repository?** Your holidays leave a gap of up to ${quiet.days} days. If nothing is pushed here, GitHub pauses this schedule around ${day}, before the next holiday. Open the Actions tab and press "Enable workflow" when that happens, or use the one-line version, which needs no schedule.`);
