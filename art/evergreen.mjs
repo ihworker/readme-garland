@@ -245,8 +245,8 @@ function bottom({ theme, narrow }, scene = null) {
 }
 
 /** The garland for a header: swags in its own room above the picture, dipping only a little over it. */
-function header({ theme, narrow }, { extra = () => "", spotsAt = [] } = {}) {
-  const p = PALETTE[theme], r = rng(narrow ? 98 : 99), w = narrow ? 440 : 880, above = narrow ? 42 : 48;
+function header({ theme, narrow, room }, { extra = () => "", spotsAt = [] } = {}) {
+  const p = PALETTE[theme], r = rng(narrow ? 98 : 99), w = narrow ? 440 : 880, { above } = room;
   const curves = narrow
     ? [[20, 30, 90, 58, 150, 58, 222, 32], [218, 32, 290, 58, 350, 58, 420, 30]]
     : [[24, 34, 100, 66, 210, 68, 300, 36], [288, 36, 380, 66, 500, 66, 592, 36], [580, 36, 670, 68, 780, 66, 856, 34]];
@@ -356,10 +356,10 @@ function newYearBottom({ theme, narrow }) {
   });
 }
 
-const newYearHeader = ({ theme, narrow }) => {
+const newYearHeader = ({ theme, narrow, room }) => {
   const at = narrow ? [[62, 40, "ball", "berry", 3, 0.42], [132, 44, "ball", "gold", 3, 0.4], [308, 44, "ball", "teal", 3, 0.4], [378, 40, "ball", "navy", 3, 0.42]]
     : [[90, 54, "ball", "berry", 8, 0.66], [160, 62, "drop", "gold", 6, 0.62], [226, 58, "ball", "teal", 6, 0.52], [654, 58, "ball", "gold", 6, 0.52], [720, 62, "drop", "teal", 6, 0.62], [790, 54, "ball", "navy", 8, 0.66]];
-  return header({ theme, narrow }, {
+  return header({ theme, narrow, room }, {
     spotsAt: [[narrow ? 220 : 440, narrow ? 34 : 44, 34]],
     extra: () => `<defs>${glassDefs}</defs>` + at.map(([x, y, kind, tone, drop, k], i) => hanging(x, y, i, glass(kind, tone, drop, k))).join("") + (narrow ? "" : `<g transform="translate(440 42)">${clock(30)}</g>`),
   });

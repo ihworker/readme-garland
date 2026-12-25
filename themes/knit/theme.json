@@ -8,14 +8,8 @@
     "new-year": true
   },
   "header": {
-    "wide": {
-      "above": 62,
-      "below": 128
-    },
-    "narrow": {
-      "above": 50,
-      "below": 100
-    }
+    "wide": { "above": 86, "below": 154 },
+    "narrow": { "above": 70, "below": 122 }
   },
   "lettering": {
     "kind": "stitches",

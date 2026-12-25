@@ -246,11 +246,11 @@ function christmasBottom({ theme, narrow }) {
 }
 
 /** The owner's header becomes the backdrop on this stage: sky hangs in front of it, the town stands before it. */
-function christmasHeader({ theme, narrow }) {
-  const p = PALETTE[theme], r = rng(12), w = narrow ? 440 : 880, above = narrow ? 30 : 34, tall = narrow ? 150 : 170, sink = narrow ? 44 : 52;
+function christmasHeader({ theme, narrow, room }) {
+  const p = PALETTE[theme], r = rng(12), w = narrow ? 440 : 880, { above } = room, tall = narrow ? 150 : 170;
   const y = (base, depth, pow) => (x) => base + depth * Math.abs((2 * x) / w - 1) ** pow, q = narrow ? 0.78 : 1;
   const sky = [[y(30 * q, 22 * q, 3), 40 * q, 70 * q, 2], [y(18 * q, 20 * q, 3.4), 34 * q, 60 * q, 1], [y(6 * q, 18 * q, 4), 28 * q, 48 * q, 0]].map(([f, a, b, c]) => layer(curtain(r, w, f, a, b), p.sky[c], p, 0.8));
-  const at = narrow ? [[13, 68, 5, 7, RED, 3], [427, 72, 5, 7, GOLD, 1], [220, 48, 8, 9, GOLD, 2]] : [[22, 92, 5, 9, RED, 3], [856, 96, 5, 9, GOLD, 1], [440, 62, 8, 12, GOLD, 2], [404, 48, 5, 6, PAPER, 0], [478, 50, 5, 6, RED, 1]];
+  const at = narrow ? [[13, 58, 5, 6, RED, 3], [427, 60, 5, 6, GOLD, 1], [220, 42, 8, 9, GOLD, 2]] : [[20, 74, 5, 8, RED, 3], [860, 76, 5, 8, GOLD, 1], [440, 52, 8, 11, GOLD, 2], [404, 44, 5, 6, PAPER, 0], [478, 46, 5, 6, RED, 1]];
   const stars = at.map(([x, yy, k, R, [a, b], i]) => hung(x, -6, yy, shadowed(star(k, R, R * (k === 8 ? 0.34 : 0.45), a, b)), p, i)).join("");
   return open(w, "{{total}}", `${FLAKE}<clipPath id="cp"><path d="M0-${tall}H${w}V${p.night ? `-6Q${w} 0 ${w - 6} 0H6Q0 0 0-6` : "0H0"}Z"/></clipPath><clipPath id="hc"><path d="M0 0H${w}V{{height}}H0Z"/></clipPath>`) + picture(w, above) +
     `<g transform="translate(0 ${above})" clip-path="url(#hc)"><g style="--h:{{height}}">${snow(rng(9), w, 0, narrow ? 16 : 30, p, true)}</g></g>${sky[0]}${stars}${sky[1]}${sky[2]}` +
@@ -361,8 +361,8 @@ function newYearBottom({ theme, narrow }) {
     `<g class="r" style="--rest:${rest}px;--a:${w + 110}px;--b:-110px;animation-delay:-${n((46 * (w + 110 - rest)) / (w + 220))}s"><g class="bob"><g transform="translate(0 ${narrow ? 34 : 40})">${airship(p, k)}</g></g></g></g></svg>`;
 }
 
-function newYearHeader({ theme, narrow }) {
-  const p = PALETTE[theme], q = PARTY[theme], w = narrow ? 440 : 880, above = narrow ? 30 : 34, tall = narrow ? 150 : 170;
+function newYearHeader({ theme, narrow, room }) {
+  const p = PALETTE[theme], q = PARTY[theme], w = narrow ? 440 : 880, { above } = room, tall = narrow ? 150 : 170;
   const list = narrow
     ? [[0, -6, 48, 0], [440, -6, 48, 3], [66, -12, 40, 2], [374, -12, 40, 0], [130, -16, 40, 1], [310, -16, 40, 2], [184, -20, 40, 3], [256, -20, 40, 1], [220, -20, 46, 0]]
     : [[0, -4, 62, 0], [880, -4, 62, 3], [84, -12, 54, 2], [796, -12, 54, 0], [168, -18, 54, 1], [712, -18, 54, 2], [250, -20, 52, 3], [630, -20, 52, 1], [330, -20, 50, 0], [550, -20, 50, 3], [440, -24, 64, 2], [386, -14, 34, 4], [494, -14, 34, 4]];

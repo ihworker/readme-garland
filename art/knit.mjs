@@ -322,9 +322,9 @@ function christmasBottom({ theme, narrow }) {
 }
 
 /** The owner's header puts on a line of knits, lights and a scarf. */
-function christmasHeader({ theme, narrow }) {
+function christmasHeader({ theme, narrow, room }) {
   seq = 0;
-  const p = PALETTE[theme], G = narrow ? GAUGE.narrow : GAUGE.wide, r = rng(31), w = narrow ? 440 : 880, above = narrow ? 50 : 62;
+  const p = PALETTE[theme], G = narrow ? GAUGE.narrow : GAUGE.wide, r = rng(31), w = narrow ? 440 : 880, { above } = room;
   const s = scarf(narrow ? 100 : 166, G, p, narrow, narrow ? 20 : 52), rise = narrow ? 126 : 158;
   let snow = "";
   for (let i = 0; i < (narrow ? 16 : 30); i++) {
@@ -470,9 +470,9 @@ function newYearBottom({ theme, narrow }) {
   return open(w, h, G) + `<g transform="translate(${n((w - s.w) / 2)} 6)">${s.body}</g></svg>`;
 }
 
-function newYearHeader({ theme, narrow }) {
+function newYearHeader({ theme, narrow, room }) {
   seq = 0;
-  const p = { ...PALETTE[theme], ...PARTY[theme] }, G = narrow ? GAUGE.narrow : GAUGE.wide, r = rng(31), w = narrow ? 440 : 880, above = narrow ? 50 : 62;
+  const p = { ...PALETTE[theme], ...PARTY[theme] }, G = narrow ? GAUGE.narrow : GAUGE.wide, r = rng(31), w = narrow ? 440 : 880, { above } = room;
   const s = midnight(narrow ? 100 : 166, G, { ...p }, false), rise = narrow ? 126 : 158, other = p.ground === "b" ? "r" : "b";
   const wool = theme === "light" ? ["#c3d6e6", "#9dbbd4"] : ["#ffffff", "#c9d8e8"];
   let snow = "";

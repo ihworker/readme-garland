@@ -83,10 +83,13 @@ export function stripHtml({ part, holiday, language, base, alt, still, link }) {
   return `<p align="center">${link ? `<a href="${HOME}">${picture}</a>` : picture}</p>`;
 }
 
+/** How much room a look needs above and below the owner's picture. Nothing solid ever lies on the picture itself. */
+export const headerRoom = (look, holiday, narrow) => look.header[holiday]?.[narrow ? "narrow" : "wide"] ?? look.header[narrow ? "narrow" : "wide"];
+
 /** The owner's picture with the look around it. `shown` is how wide it appears on the page, in pixels. */
 export function dressPicture({ look, holiday, theme, still, image, bytes, shown, year }) {
   const narrow = shown < 560, width = narrow ? 440 : 880;
-  const { above, below } = look.header[narrow ? "narrow" : "wide"];
+  const { above, below } = headerRoom(look, holiday, narrow);
   const h = Math.round((image.height / image.width) * width);
   const svg = fill(text(path.join(look.dir, holiday, `header-${size(narrow)}${theme}.svg`)), {
     picture: `data:${image.type};base64,${bytes.toString("base64")}`,

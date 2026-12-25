@@ -112,6 +112,7 @@ export async function dressHeader(text, options) {
 async function dressOne(text, found, { look, holiday, year, still, base, load }) {
   const url = found.urls.at(-1).url, name = url.length > 80 ? `${url.slice(0, 77)}...` : url;
   const no = (why) => new Leave(`the picture near the top (${name}) ${why}. Use mode: strips instead`);
+  if (found.urls.some((u) => /#gh-(?:dark|light)-mode-only/i.test(u.url))) throw no("is switched by GitHub with #gh-dark-mode-only, which only works on the original address");
   if (found.shared) throw no("is used more than once in this file");
   if (attr(found.img, "align")?.value.match(/^(?:left|right)$/i)) throw no("sits beside the text, not above it");
   if (attr(found.img, "height")) throw no("has a fixed height, so there is no room for a garland");

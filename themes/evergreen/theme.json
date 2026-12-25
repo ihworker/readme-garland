@@ -8,13 +8,11 @@
     "new-year": "home"
   },
   "header": {
-    "wide": {
-      "above": 48,
-      "below": 10
-    },
-    "narrow": {
-      "above": 42,
-      "below": 8
+    "wide": { "above": 66, "below": 34 },
+    "narrow": { "above": 56, "below": 26 },
+    "new-year": {
+      "wide": { "above": 100, "below": 34 },
+      "narrow": { "above": 62, "below": 26 }
     }
   },
   "lettering": {
