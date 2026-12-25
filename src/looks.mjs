@@ -93,7 +93,7 @@ export function dressPicture({ look, holiday, theme, still, image, bytes, shown,
   const h = Math.round((image.height / image.width) * width);
   const svg = fill(text(path.join(look.dir, holiday, `header-${size(narrow)}${theme}.svg`)), {
     picture: `data:${image.type};base64,${bytes.toString("base64")}`,
-    height: h, total: above + h + below, ...digits(look, narrow, year),
+    height: h, foot: above + h, total: above + h + below, ...digits(look, narrow, year),
   });
   return still ? calm(svg) : svg;
 }

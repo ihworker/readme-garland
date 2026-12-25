@@ -1,0 +1,44 @@
+{
+  "name": "Red Thread",
+  "description": "One red thread ties a heart above. Below, two cats watch the moon and a kitten has found the ball.",
+  "author": "readme-garland",
+  "license": "MIT",
+  "holidays": {
+    "valentines": "home"
+  },
+  "header": {
+    "wide": { "above": 100, "below": 162 },
+    "narrow": { "above": 64, "below": 138 }
+  },
+  "lettering": {
+    "kind": "outline",
+    "fonts": {
+      "Latin": ["marck"],
+      "Cyrillic": ["marck"],
+      "Arabic": ["aref-ruqaa"],
+      "Hans": ["ma-shan-zheng"],
+      "Hant": ["lxgw-wenkai-tc"],
+      "Japanese": ["yuji-syuku"],
+      "Korean": ["song-myung"]
+    },
+    "scale": {
+      "Arabic": 1.3,
+      "Hans": 1.1,
+      "Hant": 1.02,
+      "Japanese": 0.9,
+      "Korean": 0.95
+    },
+    "wide": {
+      "x": 440,
+      "y": 156,
+      "size": 56,
+      "max": 520
+    },
+    "narrow": {
+      "x": 180,
+      "y": 126,
+      "size": 35,
+      "max": 310
+    }
+  }
+}

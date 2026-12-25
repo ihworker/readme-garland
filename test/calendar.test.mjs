@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { easter, holidayOn, longestQuiet, nextChange, parse, rulesFor, show, today, windows } from "../src/calendar.mjs";
 import { HOLIDAYS, LANGUAGES, rules, settings } from "../src/garland.mjs";
@@ -79,4 +80,15 @@ test("mistakes in the settings are explained", () => {
   assert.throws(() => settings({ look: "neon" }), /look: "neon" is not one of/);
   assert.throws(() => settings({ mode: "both" }), /strips, header/);
   assert.throws(() => settings({ language: "xx" }), /language: "xx"/);
+});
+
+test("moving dates agree with independent calendars from 2025 to 2060", () => {
+  const known = JSON.parse(readFileSync(new URL("./fixtures/dates.json", import.meta.url), "utf8"));
+  for (const d of known.western) assert.equal(show(easter(+d.slice(0, 4), false)), d);
+  for (const d of known.orthodox) assert.equal(show(easter(+d.slice(0, 4), true)), d);
+  assert.deepEqual(HOLIDAYS["lunar-new-year"].dates, known.lunar);
+});
+
+test("lists of dates reach at least five years ahead", () => {
+  for (const h of Object.values(HOLIDAYS)) if (h.dates) assert.ok(+h.dates.at(-1).slice(0, 4) >= new Date().getUTCFullYear() + 5, `holidays/${h.id}.json is running out of dates`);
 });

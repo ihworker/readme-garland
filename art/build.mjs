@@ -7,7 +7,7 @@ import { headerRoom } from "../src/looks.mjs";
 import { tidy } from "./lib.mjs";
 
 const themes = path.join(import.meta.dirname, "../themes");
-const all = { evergreen: "./evergreen.mjs", paper: "./paper.mjs", knit: "./knit.mjs" };
+const all = { evergreen: "./evergreen.mjs", paper: "./paper.mjs", knit: "./knit.mjs", lanterns: "./lanterns.mjs", eggs: "./eggs.mjs", linocut: "./linocut.mjs", thread: "./thread.mjs" };
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(all);
 
 for (const look of wanted) {

@@ -1,0 +1,45 @@
+{
+  "name": "Linocut",
+  "description": "Bare branches, bats and a full moon, a crooked house on the hill below. Carved in black and bone with one ghostly green.",
+  "author": "readme-garland",
+  "license": "MIT",
+  "holidays": {
+    "halloween": "home"
+  },
+  "header": {
+    "wide": { "above": 96, "below": 186 },
+    "narrow": { "above": 62, "below": 140 }
+  },
+  "lettering": {
+    "kind": "outline",
+    "fonts": {
+      "Arabic": ["rakkas"],
+      "Hans": ["noto-serif-sc"],
+      "Hant": ["noto-serif-tc"],
+      "Japanese": ["kaisei-decol"],
+      "Korean": ["gowun-batang"],
+      "Latin": ["grenze", "yeseva"],
+      "Cyrillic": ["ruslan"]
+    },
+    "scale": {
+      "Arabic": 1.3,
+      "Hans": 1.05,
+      "Hant": 1.05,
+      "Japanese": 0.9,
+      "Korean": 0.95,
+      "Cyrillic": 0.9
+    },
+    "wide": {
+      "x": 440,
+      "y": 158,
+      "size": 70,
+      "max": 440
+    },
+    "narrow": {
+      "x": 180,
+      "y": 128,
+      "size": 42,
+      "max": 262
+    }
+  }
+}

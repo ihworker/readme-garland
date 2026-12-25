@@ -1,0 +1,45 @@
+{
+  "name": "Painted Eggs",
+  "description": "Pussy willow and painted eggs on ribbons, a spring meadow with a hare below.",
+  "author": "readme-garland",
+  "license": "MIT",
+  "holidays": {
+    "easter": "home"
+  },
+  "header": {
+    "wide": { "above": 70, "below": 132 },
+    "narrow": { "above": 46, "below": 112 }
+  },
+  "lettering": {
+    "kind": "outline",
+    "fonts": {
+      "Arabic": ["aref-ruqaa"],
+      "Hans": ["ma-shan-zheng"],
+      "Hant": ["lxgw-wenkai-tc"],
+      "Japanese": ["yuji-syuku"],
+      "Korean": ["song-myung"],
+      "Latin": ["berkshire", "yeseva"],
+      "Cyrillic": ["kurale"]
+    },
+    "scale": {
+      "Arabic": 1.3,
+      "Hans": 1.15,
+      "Hant": 1.08,
+      "Japanese": 0.95,
+      "Korean": 1.0,
+      "Cyrillic": 1.05
+    },
+    "wide": {
+      "x": 440,
+      "y": 136,
+      "size": 60,
+      "max": 440
+    },
+    "narrow": {
+      "x": 180,
+      "y": 122,
+      "size": 36,
+      "max": 250
+    }
+  }
+}

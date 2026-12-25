@@ -1,0 +1,44 @@
+{
+  "name": "Lanterns",
+  "description": "Plum blossom and silk lanterns, a river with koi and floating lights below.",
+  "author": "readme-garland",
+  "license": "MIT",
+  "holidays": {
+    "lunar-new-year": "home"
+  },
+  "header": {
+    "wide": { "above": 88, "below": 138 },
+    "narrow": { "above": 58, "below": 134 }
+  },
+  "lettering": {
+    "kind": "outline",
+    "fonts": {
+      "Arabic": ["aref-ruqaa"],
+      "Hans": ["ma-shan-zheng"],
+      "Hant": ["lxgw-wenkai-tc"],
+      "Japanese": ["yuji-syuku"],
+      "Korean": ["song-myung"],
+      "Latin": ["yeseva"],
+      "Cyrillic": ["yeseva"]
+    },
+    "scale": {
+      "Arabic": 1.3,
+      "Hans": 1.35,
+      "Hant": 1.2,
+      "Japanese": 0.95,
+      "Korean": 1.0
+    },
+    "wide": {
+      "x": 440,
+      "y": 152,
+      "size": 48,
+      "max": 400
+    },
+    "narrow": {
+      "x": 180,
+      "y": 122,
+      "size": 30,
+      "max": 236
+    }
+  }
+}
