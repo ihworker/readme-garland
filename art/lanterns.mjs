@@ -1,16 +1,19 @@
 // Lanterns: plum blossom and silk lanterns for the Lunar New Year, a river with koi and floating lights below.
-import { FALL, RAIN, RAIN_MOVES, falling, fallingIn, n, picture, rng, sheet } from "./lib.mjs";
+import { FALL, RAIN, RAIN_MOVES, clock, dip, n, picture, rng, sheet, swing } from "./lib.mjs";
 
+const { trip, cycle, falling, fallingIn } = clock(0.1);
 const PALETTE = {
   light: { text: "#a81c22", edge: "#d9a441", wood: ["#4b2c2a", "#7a4a40"], petal: ["#fbe3e6", "#ef9fb0", "#c9475f"], leafless: "#5b3631", gold: ["#d39a34", "#f1cf82"], hills: ["#cfe3e1", "#9cc7c4", "#5f9f9f"], hillTop: ["#7fb3b1", "#3f8587", "#1f5f66"], water: ["#dcecee", "#b7d7dc"], wave: "#5c9ea6", night: false, glow: 0.5 },
   dark: { text: "#ffd98a", edge: "#a8303a", wood: ["#6a4540", "#94685c"], petal: ["#ffdfe4", "#f08ba0", "#c23f59"], leafless: "#6a4540", gold: ["#d9a441", "#ffe0a0"], hills: ["#142b3a", "#1a3d4a", "#22525c"], hillTop: ["#2d5866", "#3b7480", "#4b8f95"], water: ["#0f2430", "#163543"], wave: "#3f7d8a", night: true, glow: 1 },
 };
-const MOTION = `${FALL}${RAIN_MOVES}
-.sw{animation:sw 6.4s ease-in-out infinite}.s1{animation-duration:7.6s;animation-delay:-2.2s}.s2{animation-duration:5.6s;animation-delay:-3.8s}@keyframes sw{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
-.lit{animation:lit 4.6s ease-in-out infinite}.l1{animation-delay:-1.4s}.l2{animation-delay:-3s}@keyframes lit{0%,100%{opacity:1}50%{opacity:.55}}
-.fl{animation:fl 7s ease-in-out infinite}.f1{animation-delay:-2.4s}.f2{animation-delay:-4.7s}@keyframes fl{0%,100%{transform:translate(0,0)rotate(-1.5deg)}50%{transform:translate(7px,-2.5px)rotate(1.5deg)}}
-.swim{animation:swim 34s linear infinite}.w1{animation-duration:43s}@keyframes swim{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
-.tail{animation:tail 1.5s ease-in-out infinite;transform-origin:-17px 0}@keyframes tail{0%,100%{transform:skewY(-9deg)}50%{transform:skewY(9deg)}}`;
+const MOTION = [
+  FALL, RAIN_MOVES,
+  cycle("sw", 6, 20, (t) => `transform:rotate(${n(2.6 * swing(t), 2)}deg)`, { variants: { s1: 0.35, s2: 0.65 } }),
+  cycle("lit", 5, 10, (t) => `opacity:${n(1 - 0.42 * dip(t), 2)}`, { variants: { l1: 0.3, l2: 0.6 } }),
+  cycle("fl", 7, 28, (t) => `transform:translate(${n(3.5 * swing(t), 1)}px,${n(-1.3 * swing(t), 1)}px)rotate(${n(1.5 * swing(t), 1)}deg)`, { variants: { f1: 0.3, f2: 0.6 } }),
+  ".swim{animation-name:swim}@keyframes swim{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}",
+  cycle("tail", 1.6, 8, (t) => `transform:skewY(${n(9 * swing(t), 1)}deg)`, { run: 30 }).replace("{", "{transform-origin:-17px 0;"),
+].join("\n");
 const STILL = `${RAIN}.swim{transform:translateX(var(--rest))}`;
 
 const defs = (p) => `
@@ -90,8 +93,11 @@ function river(p, w, h, narrow) {
   };
 }
 const fish = (w, narrow, line, still) => {
-  const go = (rest, y, k, patch, cls) => `<g class="swim ${cls}" style="--rest:${rest}px;--a:-60px;--b:${w + 60}px;animation-delay:-${n(((cls ? 43 : 34) * (rest + 60)) / (w + 120))}s"><g transform="translate(0 ${y})">${koi(k, patch)}</g></g>`;
-  return go(narrow ? 120 : 330, line + 26, narrow ? 0.72 : 0.92, "#c3272b", "") + go(narrow ? 250 : 520, line + 42, narrow ? 0.58 : 0.74, "#d9583f", "w1");
+  const go = (rest, y, k, patch, seconds) => {
+    const t = trip(seconds, (rest + 60) / (w + 120));
+    return `<g class="swim" style="--rest:${n(t.share * (w + 120) - 60)}px;--a:-60px;--b:${w + 60}px;${t.style}"><g transform="translate(0 ${y})">${koi(k, patch)}</g></g>`;
+  };
+  return go(narrow ? 120 : 330, line + 26, narrow ? 0.72 : 0.92, "#c3272b", 26) + go(narrow ? 250 : 520, line + 42, narrow ? 0.58 : 0.74, "#d9583f", 32);
 };
 
 function bottom({ theme, narrow }) {

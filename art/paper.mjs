@@ -1,7 +1,8 @@
 // Paper: the README becomes the air in a paper theatre, cut-out sky above it, a town below.
 // Light theme is a winter day, dark theme is the same town at night with the windows lit.
-import { FALL, RAIN, RAIN_MOVES, falling, fallingIn, n, picture, rng, sheet, tidy } from "./lib.mjs";
+import { FALL, RAIN, RAIN_MOVES, clock, n, picture, rng, sheet, swing } from "./lib.mjs";
 
+const { trip, cycle, falling, fallingIn } = clock(0.1);
 const PALETTE = {
   light: {
     sky: ["#3f7ea6", "#6aa5c6", "#9cc8de", "#cfe6f0"], text: "#b01f2e", textLit: "#d8434c",
@@ -51,15 +52,16 @@ function star(points, outer, inner, lit, dim) {
 }
 
 const STILL = `${RAIN}.r{transform:translateX(var(--rest))}`;
-const MOTION = `.z{animation:z 7s ease-in-out infinite;transform-origin:0 0}.z1{animation-duration:8.600s;animation-delay:-3s}.z2{animation-duration:6.200s;animation-delay:-4.500s}.z3{animation-duration:9.400s;animation-delay:-1.500s}
-${FALL}${RAIN_MOVES}.r{animation:r 46s linear infinite}.u{animation:u 5s ease-out infinite}.u1{animation-delay:-1.250s}.u2{animation-delay:-2.500s}.u3{animation-delay:-3.750s}
-.v{animation:v 23s steps(1) infinite}.v1{animation-delay:-5s}.v2{animation-delay:-11s}.v3{animation-delay:-17s}
-.pop{animation:pop 6.4s ease-out infinite}.o1{animation-delay:-1.7s}.o2{animation-delay:-3.3s}.o3{animation-delay:-4.9s}@keyframes pop{0%{transform:scale(0)rotate(-40deg);opacity:0}8%{opacity:1}34%,70%{transform:scale(1);opacity:1}90%,100%{transform:scale(1.06);opacity:0}}
-.bob{animation:bob 7s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-@keyframes z{0%,100%{transform:rotate(-2.600deg)}50%{transform:rotate(2.600deg)}}
-@keyframes r{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}
-@keyframes u{from{transform:translate(0,0)scale(.35);opacity:0}18%{opacity:1}to{transform:translate(26px,-20px)scale(1.250);opacity:0}}
-@keyframes v{0%,62%{opacity:1}63%,88%{opacity:.12}89%{opacity:1}}`.replace(/(\.\d)00/g, "$1").replace(/(\.\d\d)0/g, "$1");
+const MOTION = [
+  cycle("z", 7, 28, (t) => `transform:rotate(${n(2.6 * swing(t), 2)}deg)`, { variants: { z1: 0.25, z2: 0.5, z3: 0.75 } }),
+  FALL, RAIN_MOVES, ".r{animation-name:r}@keyframes r{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}",
+  cycle("u", 1.6, 8, (t) => `transform:translateY(${n(-1.4 * swing(t), 1)}px)`, { variants: { u1: 0.25, u2: 0.5, u3: 0.75 } }),
+  cycle("v", 20, 10, (t) => `opacity:${t >= 0.6 && t < 0.8 ? 0.12 : 1}`, { variants: { v1: 0.2, v2: 0.5, v3: 0.7 } }),
+  cycle("pop", 6, 20, (t) => { const v = (t + 0.4) % 1, size = Math.min(1, v * 4); return `transform:scale(${n(size, 2)})rotate(${n(40 * (size - 1), 0)}deg);opacity:${v < 0.05 || v > 0.86 ? 0 : 1}`; }, { variants: { o1: 0.25, o2: 0.5, o3: 0.75 } }),
+  cycle("bob", 7, 28, (t) => `transform:translateY(${n(3.5 * swing(t), 1)}px)`),
+].join("\n");
+/** Something that crosses the whole strip once and comes back to where it rests. */
+const crossing = (from, to, rest, seconds) => { const t = trip(seconds, (rest - from) / (to - from)); return `style="--rest:${n(from + t.share * (to - from))}px;--a:${from}px;--b:${to}px;${t.style}"`; };
 
 const open = (w, h, defs = "") => sheet(w, h, STILL, MOTION, defs);
 
@@ -174,7 +176,7 @@ function church(x, y, k, p) {
 function train(p) {
   const wheels = (xs, R = 2.6) => xs.map((x) => `<circle cx="${x}" cy="${-R}" r="${R}" fill="#20242d"/><circle cx="${x}" cy="${-R}" r="${n(R * 0.4)}" fill="#d8c08a"/>`).join("");
   const car = (x, c, i) => `<path d="M${x}-4.500V-17Q${x}-19 ${x + 2}-19H${x + 34}Q${x + 36}-19 ${x + 36}-17V-4.500Z" fill="${c}"/><path d="M${x}-8H${x + 36}" stroke="#ead7a4" stroke-width=".8"/><path d="${[4, 12, 20, 28].map((o) => `M${x + o}-15.500h5v5h-5Z`).join("")}" fill="${p.window}"/><path d="M${x - 1}-18.500Q${x + 6}-22 ${x + 18}-21T${x + 37}-18.500Z" fill="${p.snow}"/>${wheels([x + 7, x + 13, x + 24, x + 30])}<path d="M${x - 4}-5H${x}" stroke="#20242d" stroke-width="1.400"/>`;
-  const puffs = [0, 1, 2, 3].map((i) => `<g transform="translate(8 -26)"><circle class="u u${i}" r="${5 + (i % 2)}" transform="translate(${3 + i * 7} ${-i * 4})scale(${n(0.5 + i * 0.22, 2)})" fill="${p.smoke}"/></g>`).join("");
+  const puffs = [0, 1, 2, 3].map((i) => `<g transform="translate(${11 + i * 7} ${-26 - i * 4})scale(${n(0.5 + i * 0.22, 2)})"><circle class="u u${i}" r="${5 + (i % 2)}" fill="${p.smoke}"/></g>`).join("");
   const body = `<path d="M-1-4 5-4 5-8 2-8Z" fill="#8c2230"/><path d="M4-15H25V-6H4Z" fill="#23402f"/><path d="M4-15Q1-10.500 4-6Z" fill="#c9972f"/><path d="M11-15V-6M18-15V-6" stroke="#c9972f" stroke-width="1"/><path d="M6-15V-21H4.500V-23H11.500V-21H10V-15Z" fill="#20242d"/><path d="M14.500-15q2.500-4 5 0Z" fill="#c9972f"/><path d="M25-5V-21H38V-5Z" fill="#8c2230"/><path d="M28-18h7v6h-7Z" fill="${p.window}"/><path d="M23-20.500Q31-25 40-20.500Z" fill="${p.snow}"/><path d="M4-6H38V-4H4Z" fill="#8c2230"/>${wheels([9, 16, 23], 3.4)}${wheels([33], 2.8)}<path d="M9-3.400H23" stroke="#d8c08a" stroke-width="1.100"/><circle cx="3" cy="-14" r="1.600" fill="#fff2c0"/>`;
   return `${puffs}${body}${car(44, p.walls[4], 0)}${car(84, p.night ? "#2b5666" : "#2f6572", 1)}${car(124, p.walls[4], 2)}`.replace(/(\.\d)00/g, "$1");
 }
@@ -222,7 +224,7 @@ function town(r, w, h, narrow, p, party = false) {
   for (let x = 4; x < w; x += 9) sleepers += `M${x} ${h - 38}h4`;
   out += layer(bank, p.hills[2], p, 0.6) + `<path d="${sleepers}" stroke="${p.night ? "#24406c" : "#8a7566"}" stroke-width="2.200"/><path d="M0 ${h - 40}H${w}" stroke="${p.night ? "#c4d6ec" : "#5d6b78"}" stroke-width="1.300"/>`.replace(/(\.\d)00/g, "$1");
   const rest = narrow ? 84 : 232;
-  if (!party) out += `<g class="r" style="--rest:${rest}px;--a:${w + 10}px;--b:-190px;animation-delay:-${n((46 * (w + 10 - rest)) / (w + 200))}s"><g transform="translate(0 ${h - 40})scale(${s})">${train(p)}</g></g>`;
+  if (!party) out += `<g class="r" ${crossing(w + 10, -190, rest, 30)}><g transform="translate(0 ${h - 40})scale(${s})">${train(p)}</g></g>`;
   out += layer(near, p.hills[3], p, 0.9, p.hillEdge);
   const front = narrow ? [[34, 24, 0.95, 0], [66, 18, 0.66, 0], [322, 24, 0.9, 0]] : [[40, 24, 1.2, 0], [84, 20, 0.84, 0], [690, 14, 0.74, 0], [806, 20, 1.02, 0], [846, 26, 1.26, 0]];
   front.forEach(([x, y, k, t]) => { out += fir(x, h - y + 8, k, p.tree[t], p); });
@@ -358,7 +360,7 @@ function airship(p, k) {
 function newYearBottom({ theme, narrow }) {
   const p = PALETTE[theme], q = PARTY[theme], r = rng(narrow ? 6 : 3), [w, h] = narrow ? [360, 214] : [880, 226], k = narrow ? 0.74 : 0.86, rest = narrow ? 196 : 640;
   return open(w, h, `<clipPath id="cp"><path d="${frame(w, h, p)}"/></clipPath>`) + `<g clip-path="url(#cp)">${confetti(rng(9), w, h - 60, narrow ? 12 : 30, q)}${town(r, w, h, narrow, p, true)}` +
-    `<g class="r" style="--rest:${rest}px;--a:${w + 110}px;--b:-110px;animation-delay:-${n((46 * (w + 110 - rest)) / (w + 220))}s"><g class="bob"><g transform="translate(0 ${narrow ? 34 : 40})">${airship(p, k)}</g></g></g></g></svg>`;
+    `<g class="r" ${crossing(w + 110, -110, rest, 30)}><g class="bob"><g transform="translate(0 ${narrow ? 34 : 40})">${airship(p, k)}</g></g></g></g></svg>`;
 }
 
 function newYearHeader({ theme, narrow, room }) {

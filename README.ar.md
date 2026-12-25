@@ -10,10 +10,12 @@
 
 هناك ثلاثة أشكال. اختر واحدًا واكتب اسمه في الملف الموجود في القسم التالي. للصفحات الفاتحة والداكنة وللهواتف ولمن يفضّل عدم الحركة نسخة خاصة لكل منها.
 
+الصور هنا ساكنة. انقر على أي منها لتراها تتحرك. في صفحتك يتحرك كل شيء نحو عشرين ثانية ثم يهدأ، حتى لا تبطؤ الصفحة لدى أحد.
+
 ### Evergreen
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark.svg"><img src="docs/previews/evergreen-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark.svg"><img src="docs/previews/evergreen-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/evergreen-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><img src="docs/previews/evergreen-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/evergreen-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><img src="docs/previews/evergreen-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: evergreen
@@ -23,8 +25,8 @@ look: evergreen
 
 ### Paper
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark.svg"><img src="docs/previews/paper-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark.svg"><img src="docs/previews/paper-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/paper-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><img src="docs/previews/paper-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/paper-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><img src="docs/previews/paper-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: paper
@@ -34,8 +36,8 @@ look: paper
 
 ### Knit
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark.svg"><img src="docs/previews/knit-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark.svg"><img src="docs/previews/knit-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/knit-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><img src="docs/previews/knit-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/knit-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><img src="docs/previews/knit-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: knit
@@ -45,7 +47,7 @@ look: knit
 
 في 27 ديسمبر يتحول كل شكل من تلقاء نفسه إلى نسخة رأس السنة:
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark.svg"><img src="docs/previews/evergreen-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark.svg"><img src="docs/previews/paper-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark.svg"><img src="docs/previews/knit-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture>
+<a href="docs/previews/evergreen-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><img src="docs/previews/evergreen-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/paper-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><img src="docs/previews/paper-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/knit-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><img src="docs/previews/knit-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a>
 
 ## أضفه إلى مستودعك
 
@@ -83,7 +85,7 @@ jobs:
 
 إذا كان ملف README يبدأ بصورة كبيرة، يمكن أن توضع الزينة حول تلك الصورة. اكتب `mode: header`.
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-header-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark.svg"><img src="docs/previews/evergreen-header-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
 تبقى صورتك كاملة، ولا يتساقط فوقها سوى الثلج. بعد العيد تعود الصورة الأصلية إلى مكانها. أما الملف الذي لا صورة فيه فيبقى كما هو، ويخبرك التشغيل بذلك.
 
@@ -106,16 +108,16 @@ holidays: christmas, new-year, halloween
 
 أو `holidays: all`. لكل واحد من هذه الأربعة شكل خاص به:
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/lanterns-lunar-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light.svg" width="100%" alt="رأس السنة القمرية"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/thread-valentines-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark.svg"><img src="docs/previews/thread-valentines-top-light.svg" width="100%" alt="عيد الحب"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/eggs-easter-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark.svg"><img src="docs/previews/eggs-easter-top-light.svg" width="100%" alt="عيد الفصح"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/linocut-halloween-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark.svg"><img src="docs/previews/linocut-halloween-top-light.svg" width="100%" alt="هالوين"></picture>
+<a href="docs/previews/lanterns-lunar-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light-calm.svg" width="100%" alt="رأس السنة القمرية"></picture></a>
+<a href="docs/previews/thread-valentines-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><img src="docs/previews/thread-valentines-top-light-calm.svg" width="100%" alt="عيد الحب"></picture></a>
+<a href="docs/previews/eggs-easter-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><img src="docs/previews/eggs-easter-top-light-calm.svg" width="100%" alt="عيد الفصح"></picture></a>
+<a href="docs/previews/linocut-halloween-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><img src="docs/previews/linocut-halloween-top-light-calm.svg" width="100%" alt="هالوين"></picture></a>
 
 ## اللغات
 
 لكل ترجمة تهنئتها الخاصة، وتُعرف اللغة من اسم الملف. هكذا تبدو `README.ar.md` و`README.ja.md` و`README.ru.md` في مستودع واحد:
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ar-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark.svg"><img src="docs/previews/language-ar-light.svg" width="32%" alt="العربية"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ja-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark.svg"><img src="docs/previews/language-ja-light.svg" width="32%" alt="日本語"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ru-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark.svg"><img src="docs/previews/language-ru-light.svg" width="32%" alt="Русский"></picture>
+<a href="docs/previews/language-ar-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><img src="docs/previews/language-ar-light-calm.svg" width="32%" alt="العربية"></picture></a> <a href="docs/previews/language-ja-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><img src="docs/previews/language-ja-light-calm.svg" width="32%" alt="日本語"></picture></a> <a href="docs/previews/language-ru-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><img src="docs/previews/language-ru-light-calm.svg" width="32%" alt="Русский"></picture></a>
 
 الإنجليزية والألمانية والإسبانية والفرنسية والبرتغالية والتركية والروسية والعربية والصينية المبسطة والتقليدية واليابانية والكورية. يحتفل الملف الروسي بعيد الميلاد في 7 يناير، ويمكن تغيير ذلك بكتابة `calendar: western`.
 

@@ -10,10 +10,12 @@ Funciona con cualquier README, también con uno que solo tenga texto. Una franja
 
 Hay tres. Elige uno y escribe su nombre en el archivo de la sección siguiente. Las páginas claras y oscuras, los móviles y quienes prefieren no ver movimiento reciben cada uno su versión.
 
+Estas imágenes están quietas. Haz clic en una para verla moverse. En tu página todo se mueve unos veinte segundos y luego descansa, para que nada vaya lento.
+
 ### Evergreen
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark.svg"><img src="docs/previews/evergreen-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark.svg"><img src="docs/previews/evergreen-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/evergreen-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><img src="docs/previews/evergreen-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/evergreen-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><img src="docs/previews/evergreen-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: evergreen
@@ -23,8 +25,8 @@ Es el que tendrás si no eliges nada.
 
 ### Paper
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark.svg"><img src="docs/previews/paper-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark.svg"><img src="docs/previews/paper-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/paper-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><img src="docs/previews/paper-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/paper-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><img src="docs/previews/paper-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: paper
@@ -34,8 +36,8 @@ Con el tema claro es un día de invierno; con el oscuro, el mismo pueblo de noch
 
 ### Knit
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark.svg"><img src="docs/previews/knit-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark.svg"><img src="docs/previews/knit-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/knit-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><img src="docs/previews/knit-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/knit-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><img src="docs/previews/knit-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: knit
@@ -45,7 +47,7 @@ Cada letra y cada reno están contados punto por punto.
 
 El 27 de diciembre cada estilo pasa por sí solo a su versión de Año Nuevo:
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark.svg"><img src="docs/previews/evergreen-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark.svg"><img src="docs/previews/paper-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark.svg"><img src="docs/previews/knit-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture>
+<a href="docs/previews/evergreen-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><img src="docs/previews/evergreen-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/paper-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><img src="docs/previews/paper-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/knit-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><img src="docs/previews/knit-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a>
 
 ## Añádelo a tu repositorio
 
@@ -83,7 +85,7 @@ Para verlo ahora mismo, abre **Actions**, elige **README garland**, pulsa **Run 
 
 Si tu README empieza con una imagen grande, la guirnalda puede ir alrededor de esa imagen. Escribe `mode: header`.
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-header-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark.svg"><img src="docs/previews/evergreen-header-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
 Tu imagen se ve entera: solo le cae nieve por encima. Después de la fiesta, la original vuelve a su sitio. Un README sin imagen se queda como está, y la ejecución lo avisa.
 
@@ -106,16 +108,16 @@ holidays: christmas, new-year, halloween
 
 O `holidays: all`. Estas cuatro tienen un estilo cada una:
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/lanterns-lunar-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light.svg" width="100%" alt="Año Nuevo Lunar"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/thread-valentines-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark.svg"><img src="docs/previews/thread-valentines-top-light.svg" width="100%" alt="San Valentín"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/eggs-easter-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark.svg"><img src="docs/previews/eggs-easter-top-light.svg" width="100%" alt="Pascua"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/linocut-halloween-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark.svg"><img src="docs/previews/linocut-halloween-top-light.svg" width="100%" alt="Halloween"></picture>
+<a href="docs/previews/lanterns-lunar-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light-calm.svg" width="100%" alt="Año Nuevo Lunar"></picture></a>
+<a href="docs/previews/thread-valentines-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><img src="docs/previews/thread-valentines-top-light-calm.svg" width="100%" alt="San Valentín"></picture></a>
+<a href="docs/previews/eggs-easter-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><img src="docs/previews/eggs-easter-top-light-calm.svg" width="100%" alt="Pascua"></picture></a>
+<a href="docs/previews/linocut-halloween-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><img src="docs/previews/linocut-halloween-top-light-calm.svg" width="100%" alt="Halloween"></picture></a>
 
 ## Idiomas
 
 Cada traducción recibe su propia felicitación. El idioma sale del nombre del archivo: `README.ar.md`, `README.ja.md` y `README.ru.md` en un mismo repositorio se ven así:
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ar-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark.svg"><img src="docs/previews/language-ar-light.svg" width="32%" alt="العربية"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ja-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark.svg"><img src="docs/previews/language-ja-light.svg" width="32%" alt="日本語"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ru-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark.svg"><img src="docs/previews/language-ru-light.svg" width="32%" alt="Русский"></picture>
+<a href="docs/previews/language-ar-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><img src="docs/previews/language-ar-light-calm.svg" width="32%" alt="العربية"></picture></a> <a href="docs/previews/language-ja-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><img src="docs/previews/language-ja-light-calm.svg" width="32%" alt="日本語"></picture></a> <a href="docs/previews/language-ru-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><img src="docs/previews/language-ru-light-calm.svg" width="32%" alt="Русский"></picture></a>
 
 Inglés, alemán, español, francés, portugués, turco, ruso, árabe, chino simplificado y tradicional, japonés y coreano. Un README en ruso celebra la Navidad el 7 de enero; con `calendar: western` lo cambias.
 

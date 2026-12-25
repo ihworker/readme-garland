@@ -32,6 +32,16 @@ test("pictures load nothing, run nothing, stay light and have a still version", 
   }
 });
 
+test("motion is slow, shares one clock and comes to an end", () => {
+  for (const look of Object.values(LOOKS)) for (const holiday of Object.keys(look.holidays)) for (const part of PARTS) {
+    const name = `${look.id}/${holiday}/${part}`, svg = readFileSync(path.join(look.dir, holiday, part), "utf8");
+    assert.ok(!/infinite|<animate/.test(svg), `${name} never stops`);
+    for (const [, time] of svg.matchAll(/animation(?:-duration|-delay)?:[^;}"]*?(-?[\d.]+)s\b/g)) assert.ok(Math.abs(time * 10 - Math.round(time * 10)) < 1e-6, `${name}: ${time}s is not on the clock`);
+    assert.ok(!/animation[^;}"]*(?:ease|linear|cubic)/.test(svg), `${name} moves on every frame`);
+    for (const [, css] of svg.matchAll(/style="([^"]*animation-duration[^"]*)"/g)) assert.match(css, /animation-timing-function:steps\(\d+\);.*animation-iteration-count:[\d.]+/, name);
+  }
+});
+
 test("every language has every greeting, drawn for every look", () => {
   for (const language of Object.values(LANGUAGES)) {
     assert.deepEqual(Object.keys(language.greetings).sort(), Object.keys(HOLIDAYS).sort(), language.id);

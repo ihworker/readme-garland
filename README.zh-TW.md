@@ -10,10 +10,12 @@
 
 共有三種。選好之後，把它的名字寫進下一節的檔案裡。淺色頁面、深色頁面、手機，以及不喜歡動畫的讀者，都有各自的版本。
 
+這裡的圖片是靜止的，點擊任意一張可以看到動畫。在你的頁面上，動畫大約持續二十秒，然後靜止，不會拖慢任何人的頁面。
+
 ### Evergreen
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark.svg"><img src="docs/previews/evergreen-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark.svg"><img src="docs/previews/evergreen-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/evergreen-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-top-dark-calm.svg"><img src="docs/previews/evergreen-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/evergreen-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-christmas-bottom-dark-calm.svg"><img src="docs/previews/evergreen-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: evergreen
@@ -23,8 +25,8 @@ look: evergreen
 
 ### Paper
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark.svg"><img src="docs/previews/paper-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark.svg"><img src="docs/previews/paper-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/paper-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-top-dark-calm.svg"><img src="docs/previews/paper-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/paper-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-christmas-bottom-dark-calm.svg"><img src="docs/previews/paper-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: paper
@@ -34,8 +36,8 @@ look: paper
 
 ### Knit
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-christmas-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark.svg"><img src="docs/previews/knit-christmas-top-light.svg" width="100%" alt="Merry Christmas"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-christmas-bottom-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark.svg"><img src="docs/previews/knit-christmas-bottom-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/knit-christmas-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-top-dark-calm.svg"><img src="docs/previews/knit-christmas-top-light-calm.svg" width="100%" alt="Merry Christmas"></picture></a>
+<a href="docs/previews/knit-christmas-bottom-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-christmas-bottom-dark-calm.svg"><img src="docs/previews/knit-christmas-bottom-light-calm.svg" width="100%" alt=""></picture></a>
 
 ```yaml
 look: knit
@@ -45,7 +47,7 @@ look: knit
 
 到了 12 月 27 日，每種風格都會自動換成新年版：
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark.svg"><img src="docs/previews/evergreen-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/paper-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark.svg"><img src="docs/previews/paper-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/knit-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark.svg"><img src="docs/previews/knit-new-year-top-light.svg" width="32%" alt="Happy New Year"></picture>
+<a href="docs/previews/evergreen-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-new-year-top-dark-calm.svg"><img src="docs/previews/evergreen-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/paper-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/paper-new-year-top-dark-calm.svg"><img src="docs/previews/paper-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a> <a href="docs/previews/knit-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/knit-new-year-top-dark-calm.svg"><img src="docs/previews/knit-new-year-top-light-calm.svg" width="32%" alt="Happy New Year"></picture></a>
 
 ## 加入你的儲存庫
 
@@ -83,7 +85,7 @@ jobs:
 
 如果你的 README 以一張大圖開頭，裝飾也可以圍繞這張圖。寫上 `mode: header` 即可。
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/evergreen-header-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark.svg"><img src="docs/previews/evergreen-header-light.svg" width="100%" alt=""></picture>
+<a href="docs/previews/evergreen-header-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/evergreen-header-dark-calm.svg"><img src="docs/previews/evergreen-header-light-calm.svg" width="100%" alt=""></picture></a>
 
 你的圖片始終完整可見，上面只會飄雪。節日過後，原圖回到原處。沒有圖片的 README 會保持不變，執行紀錄裡也會說明。
 
@@ -106,16 +108,16 @@ holidays: christmas, new-year, halloween
 
 也可以寫 `holidays: all`。這四個節日各有一種風格：
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/lanterns-lunar-new-year-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light.svg" width="100%" alt="春節"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/thread-valentines-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark.svg"><img src="docs/previews/thread-valentines-top-light.svg" width="100%" alt="情人節"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/eggs-easter-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark.svg"><img src="docs/previews/eggs-easter-top-light.svg" width="100%" alt="復活節"></picture>
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/linocut-halloween-top-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark.svg"><img src="docs/previews/linocut-halloween-top-light.svg" width="100%" alt="萬聖節"></picture>
+<a href="docs/previews/lanterns-lunar-new-year-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/lanterns-lunar-new-year-top-dark-calm.svg"><img src="docs/previews/lanterns-lunar-new-year-top-light-calm.svg" width="100%" alt="春節"></picture></a>
+<a href="docs/previews/thread-valentines-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/thread-valentines-top-dark-calm.svg"><img src="docs/previews/thread-valentines-top-light-calm.svg" width="100%" alt="情人節"></picture></a>
+<a href="docs/previews/eggs-easter-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/eggs-easter-top-dark-calm.svg"><img src="docs/previews/eggs-easter-top-light-calm.svg" width="100%" alt="復活節"></picture></a>
+<a href="docs/previews/linocut-halloween-top-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/linocut-halloween-top-dark-calm.svg"><img src="docs/previews/linocut-halloween-top-light-calm.svg" width="100%" alt="萬聖節"></picture></a>
 
 ## 語言
 
 每個譯本都有自己的祝福語，語言由檔名決定。同一個儲存庫裡的 `README.ar.md`、`README.ja.md` 和 `README.ru.md` 看起來是這樣：
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ar-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark.svg"><img src="docs/previews/language-ar-light.svg" width="32%" alt="العربية"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ja-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark.svg"><img src="docs/previews/language-ja-light.svg" width="32%" alt="日本語"></picture> <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><source media="(prefers-reduced-motion: reduce)" srcset="docs/previews/language-ru-light-calm.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark.svg"><img src="docs/previews/language-ru-light.svg" width="32%" alt="Русский"></picture>
+<a href="docs/previews/language-ar-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ar-dark-calm.svg"><img src="docs/previews/language-ar-light-calm.svg" width="32%" alt="العربية"></picture></a> <a href="docs/previews/language-ja-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ja-dark-calm.svg"><img src="docs/previews/language-ja-light-calm.svg" width="32%" alt="日本語"></picture></a> <a href="docs/previews/language-ru-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/previews/language-ru-dark-calm.svg"><img src="docs/previews/language-ru-light-calm.svg" width="32%" alt="Русский"></picture></a>
 
 支援英語、德語、西班牙語、法語、葡萄牙語、土耳其語、俄語、阿拉伯語、簡體中文、繁體中文、日語和韓語。俄語 README 在 1 月 7 日慶祝聖誕節，可用 `calendar: western` 更改。
 

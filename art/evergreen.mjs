@@ -1,6 +1,7 @@
 // Evergreen: a fir garland hung over the page like over a front door, a snowy evening below it.
-import { FALL, RAIN, RAIN_MOVES, alongCubic, falling, fallingIn, n, picture, rng, sheet, tidy } from "./lib.mjs";
+import { FALL, RAIN, RAIN_MOVES, along, alongCubic, clock, dip, n, picture, rng, sheet, swing } from "./lib.mjs";
 
+const { cycle, falling, fallingIn } = clock(0.2);
 const PALETTE = {
   light: {
     back: ["#1c4a38", "#12372a"], mid: ["#2f6d50", "#1b4b37"], front: ["#4b9068", "#28634a"],
@@ -22,7 +23,7 @@ function spray(r, len, shoots) {
     const tip = [x + Math.cos(a) * length, y + Math.sin(a) * length];
     const mid = [x + Math.cos(a) * length * 0.55 - Math.sin(a) * bend, y + Math.sin(a) * length * 0.55 + Math.cos(a) * bend];
     stem += `M${n(x)} ${n(y)}Q${n(mid[0])} ${n(mid[1])} ${n(tip[0])} ${n(tip[1])}`;
-    const steps = Math.round(length / 1.75);
+    const steps = Math.round(length / 2.15);
     for (let i = 1; i <= steps; i++) {
       const t = i / steps, u = 1 - t;
       const px = u * u * x + 2 * u * t * mid[0] + t * t * tip[0];
@@ -39,7 +40,7 @@ function spray(r, len, shoots) {
   };
   const at = branch(0, 0, 0, len, 10.5, r.range(-5, 5));
   shoots.forEach(([t, side, k]) => { const [x, y] = at(t); branch(x, y, side * r.range(36, 46), len * k, 8.6, side * -3); });
-  return `<path d="${stem}" stroke="var(--s)" stroke-width="2"/><path d="${dim}" stroke="var(--d)"/><path d="${lit}" stroke="var(--l)"/>`;
+  return `<path d="${stem}" fill="none" stroke="var(--s)" stroke-width="2"/><path d="${dim}" stroke="var(--d)" stroke-width="1.15"/><path d="${lit}" stroke="var(--l)" stroke-width="1.15"/>`;
 }
 
 /** Pine cone seen from the side, scales laid row by row from the tip up. */
@@ -84,17 +85,18 @@ const CRYSTAL = [0, 60, 120].map((a) => `<path transform="rotate(${a})" d="M0-5V
 
 const css = (p) => `
 .g{--s:${p.stem}}.b{--l:${p.back[0]};--d:${p.back[1]}}.m{--l:${p.mid[0]};--d:${p.mid[1]}}.f{--l:${p.front[0]};--d:${p.front[1]}}
-.i{--l:${p.snowTop};--d:${p.snowLow};--s:none}.i path{stroke-width:1.7}
+.i{--l:${p.snowTop};--d:${p.snowLow};--s:none}
 .h{--hl:${p.night ? "#3f8a5c" : "#35784f"};--hd:${p.night ? "#1d5538" : "#174a30"}}
-.g path{fill:none;stroke-linecap:round;stroke-width:1.35}${RAIN}.tick{transform:rotate(-30deg)}`;
-const MOTION = `
-.w{animation:w 4.8s ease-in-out infinite}.w1{animation-delay:-1.3s}.w2{animation-delay:-2.7s}.w3{animation-delay:-3.9s}
-${FALL}${RAIN_MOVES}.k{animation:k 9s ease-in-out infinite;transform-box:fill-box;transform-origin:45% 95%}
-@keyframes w{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes k{0%,44%,60%,100%{transform:none}47%,50%{transform:rotate(-7deg)}53%,57%{transform:rotate(4deg)}}
-.sway{animation:sway 6s ease-in-out infinite}.s1{animation-duration:7.2s;animation-delay:-2s}.s2{animation-duration:5.4s;animation-delay:-3.5s}@keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
-.tick{animation:tick 60s steps(60) infinite}@keyframes tick{from{transform:rotate(-30deg)}to{transform:rotate(0)}}.sec{animation:sec 60s steps(60) infinite}@keyframes sec{to{transform:rotate(360deg)}}
-.boom{animation:boom 5.6s ease-out infinite}.b1{animation-delay:-1.5s}.b2{animation-delay:-2.9s}.b3{animation-delay:-4.2s}@keyframes boom{0%{transform:scale(.08);opacity:0}6%{opacity:1}48%{transform:scale(1);opacity:1}78%,100%{transform:scale(1.1);opacity:0}}`;
+${RAIN}.tick{transform:rotate(-30deg)}`;
+const MOTION = [
+  cycle("w", 4.8, 12, (t) => `opacity:${n(1 - 0.62 * dip(t), 2)}`, { variants: { w1: 0.27, w2: 0.56, w3: 0.81 } }),
+  FALL, RAIN_MOVES,
+  cycle("k", 9, 45, (t) => `transform:rotate(${n(along([[0, 0], [0.44, 0], [0.47, -7], [0.51, -7], [0.54, 4], [0.58, 4], [0.61, 0], [1, 0]])(t))}deg)`),
+  cycle("sway", 6, 20, (t) => `transform:rotate(${n(2.4 * swing(t), 2)}deg)`, { variants: { s1: 0.3, s2: 0.6 } }),
+  // The clock keeps going for a while and then simply stops where it is.
+  ".tick,.sec{animation:tick 20s steps(20) 1 forwards}.sec{animation-name:sec}@keyframes tick{from{transform:rotate(-30deg)}to{transform:rotate(-28deg)}}@keyframes sec{to{transform:rotate(120deg)}}",
+  cycle("boom", 6, 20, (t) => { const v = (t + 0.4) % 1, size = Math.min(1, 0.1 + 2.3 * v), seen = v < 0.62 ? Math.min(1, 0.2 + v * 8) : 0; return `transform:scale(${n(size, 2)});opacity:${n(seen, 1)}`; }, { variants: { b1: 0.25, b2: 0.5, b3: 0.75 } }),
+].join("\n").replace(".k{", ".k{transform-box:fill-box;transform-origin:45% 95%;");
 
 const defs = (p, r) => `
 <g id="s0">${spray(r, 74, [[0.16, 1, 0.5], [0.3, -1, 0.5], [0.48, 1, 0.4], [0.6, -1, 0.34]])}</g>
@@ -288,7 +290,7 @@ function glass(kind, tone, drop, k = 1) {
 const hanging = (x, y, i, body) => `<g transform="translate(${x} ${y})"><g class="sway s${i % 3}">${body}</g></g>`;
 
 /** A brass clock, five minutes to midnight. Its minute hand really moves. */
-function clock(R) {
+function dial(R) {
   let ticks = "";
   for (let i = 0; i < 60; i++) {
     const a = (i / 60) * 2 * Math.PI, long = i % 5 === 0, from = R * (long ? 0.68 : 0.76), to = R * 0.82;
@@ -321,7 +323,7 @@ function newYearTop({ theme, narrow }) {
     : [[58, 44, "ball", "berry", 36, 1.02], [104, 58, "drop", "gold", 46, 1], [150, 68, "icicle", "silver", 14, 0.95], [196, 76, "ball", "teal", 40, 0.72], [276, 78, "ball", "gold", 5, 0.5], [604, 78, "ball", "berry", 5, 0.5], [684, 76, "ball", "gold", 40, 0.72], [730, 68, "icicle", "silver", 14, 0.95], [776, 58, "drop", "teal", 46, 1], [822, 44, "ball", "navy", 36, 1.02]];
   return open(w, h, p, r, glassDefs) + flakes(rng(5), w, h, narrow ? 10 : 22, p) + dust(rng(6), w, h, narrow ? 8 : 20) +
     toys.map(([x, y, kind, tone, drop, k], i) => hanging(x, y, i, glass(kind, tone, drop, k))).join("") + a.greens + c.greens + a.wire + c.wire + a.bulbs + c.bulbs +
-    `<g transform="translate(${mid} ${cy})">${clock(R)}</g>` + cluster(mid - R * 0.92, cy + R * 0.5, 30, narrow ? 0.44 : 0.66, { cones: 0, leaves: [-160, 100], berries: 3 }) + cluster(mid + R * 0.92, cy + R * 0.5, -30, narrow ? 0.44 : 0.66, { cones: 0, leaves: [-20, 80], berries: 3 }) + GREETING(p);
+    `<g transform="translate(${mid} ${cy})">${dial(R)}</g>` + cluster(mid - R * 0.92, cy + R * 0.5, 30, narrow ? 0.44 : 0.66, { cones: 0, leaves: [-160, 100], berries: 3 }) + cluster(mid + R * 0.92, cy + R * 0.5, -30, narrow ? 0.44 : 0.66, { cones: 0, leaves: [-20, 80], berries: 3 }) + GREETING(p);
 }
 
 /** Fireworks: rays that end in sparks. */
@@ -361,7 +363,7 @@ const newYearHeader = ({ theme, narrow, room }) => {
     : [[90, 54, "ball", "berry", 8, 0.66], [160, 62, "drop", "gold", 6, 0.62], [226, 58, "ball", "teal", 6, 0.52], [654, 58, "ball", "gold", 6, 0.52], [720, 62, "drop", "teal", 6, 0.62], [790, 54, "ball", "navy", 8, 0.66]];
   return header({ theme, narrow, room }, {
     spotsAt: [[narrow ? 220 : 440, narrow ? 34 : 44, 34]],
-    extra: () => `<defs>${glassDefs}</defs>` + at.map(([x, y, kind, tone, drop, k], i) => hanging(x, y, i, glass(kind, tone, drop, k))).join("") + (narrow ? "" : `<g transform="translate(440 42)">${clock(30)}</g>`),
+    extra: () => `<defs>${glassDefs}</defs>` + at.map(([x, y, kind, tone, drop, k], i) => hanging(x, y, i, glass(kind, tone, drop, k))).join("") + (narrow ? "" : `<g transform="translate(440 42)">${dial(30)}</g>`),
   });
 };
 

@@ -1,18 +1,21 @@
 // Painted eggs: pussy willow and ribbons above, a spring meadow with a hare below. Folk painting, flat and bright.
-import { FALL, RAIN, RAIN_MOVES, falling, fallingIn, n, picture, rng, sheet } from "./lib.mjs";
+import { FALL, RAIN, RAIN_MOVES, along, clock, dip, n, picture, rng, sheet, swing } from "./lib.mjs";
 
+const { cycle, falling, fallingIn } = clock(0.1);
 const PALETTE = {
   light: { text: "#2f6b4f", under: "#f4c9d2", twig: "#7a5540", fur: ["#e9e6e4", "#c9c2c0"], grass: ["#4f9a5b", "#73b56a", "#2f7a4a"], ground: ["#8cc47c", "#5da665"], hare: ["#b08d74", "#8e6d57", "#f3e7dc"], line: "#5a4335", night: false },
   dark: { text: "#ffe9b5", under: "#5f3247", twig: "#a07c62", fur: ["#f1eeec", "#bdb4b4"], grass: ["#3f8551", "#5fa164", "#2a6340"], ground: ["#2f6345", "#214b37"], hare: ["#b99a83", "#8e6d57", "#f3e7dc"], line: "#2b201a", night: true },
 };
 const PAINTS = [["#d5405b", "#ffe3a3", "#ffffff"], ["#2f7f9f", "#ffd76a", "#ffffff"], ["#e8b83f", "#c03a55", "#fff7e0"], ["#5a9a62", "#fff0c2", "#e8637a"], ["#7d5ba6", "#ffd76a", "#ffffff"], ["#e98aa0", "#ffffff", "#2f7f9f"]].map((c, i) => (i === 4 ? ["#30507f", "#f2b6c1", "#ffffff"] : c));
-const MOTION = `${FALL}${RAIN_MOVES}
-.sw{animation:sw 5.8s ease-in-out infinite}.s1{animation-duration:6.9s;animation-delay:-2s}.s2{animation-duration:5.2s;animation-delay:-3.4s}@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-.wing{animation:wing .7s ease-in-out infinite alternate}@keyframes wing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
-.fly{animation:fly 13s ease-in-out infinite}.y1{animation-duration:17s;animation-delay:-6s}@keyframes fly{0%,100%{transform:translate(0,0)}25%{transform:translate(26px,-12px)}50%{transform:translate(48px,4px)}75%{transform:translate(20px,12px)}}
-.ear{animation:ear 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.e1{animation-delay:-.2s}@keyframes ear{0%,70%,100%{transform:none}76%{transform:rotate(-9deg)}82%{transform:rotate(5deg)}}
-.nod{animation:nod 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.n1{animation-delay:-1.8s}.n2{animation-delay:-3.3s}@keyframes nod{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-.peep{animation:peep 7s ease-in-out infinite}@keyframes peep{0%,55%,100%{transform:translateY(0)}62%,88%{transform:translateY(-4px)}}`;
+const MOTION = [
+  FALL, RAIN_MOVES,
+  cycle("sw", 6, 20, (t) => `transform:rotate(${n(3 * swing(t), 2)}deg)`, { variants: { s1: 0.35, s2: 0.65 } }),
+  cycle("wing", 0.8, 4, (t) => `transform:scaleX(${n(1 - 0.62 * dip(t), 2)})`),
+  cycle("fly", 14, 70, (t) => `transform:translate(${n(24 * (1 - Math.cos(t * 2 * Math.PI)), 1)}px,${n(-12 * swing(t), 1)}px)`, { variants: { y1: 0.4 } }),
+  cycle("ear", 6, 30, (t) => `transform:rotate(${n(along([[0, 0], [0.7, 0], [0.76, -9], [0.83, 5], [0.9, 0], [1, 0]])(t))}deg)`).replace("{", "{transform-box:fill-box;transform-origin:50% 100%;"),
+  cycle("nod", 5, 10, (t) => `transform:rotate(${n(2.5 * swing(t), 1)}deg)`, { variants: { n1: 0.3, n2: 0.6 } }).replace("{", "{transform-box:fill-box;transform-origin:50% 100%;"),
+  cycle("peep", 7, 14, (t) => `transform:translateY(${t > 0.55 && t < 0.9 ? -4 : 0}px)`),
+].join("\n");
 
 const EGG = "M0-24C9-24 17-8 17 4 17 16 9 23 0 23S-17 16-17 4C-17-8-9-24 0-24Z";
 /** A painted egg, 34 by 47, centred on (0, 0). Six patterns. */

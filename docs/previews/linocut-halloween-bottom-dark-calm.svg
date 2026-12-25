@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 204">
-<style>.rain{transform:translateY(calc(var(--h)*var(--y)*1px))}</style>
+<style>.rain{transform:translate(calc(var(--x)*(var(--y) - .5)),calc(var(--h)*var(--y)*1px + 28px*var(--y) - 14px))}</style>
 <defs><g id="wing"><path d="M0-1C4-7 8-8 12-7 13-11 18-14 25-14 22-11 21-8 22-4 18-6 15-4 14 0 11-3 7-2 5 3 3 1 1 1 0 3Z"/></g>
 <g id="bat"><g class="flap"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/></g><path d="M-2.6-5-2-1.5V4Q0 8 2 4V-1.5L2.6-5 .9-3H-.9Z"/></g>
 <radialGradient id="aura"><stop offset="0" stop-color="#c4e04a" stop-opacity=".5"/><stop offset="1" stop-color="#c4e04a" stop-opacity="0"/></radialGradient><clipPath id="fr"><path d="M0 0H880V198Q880 204 874 204H6Q0 204 0 198Z"/></clipPath></defs>

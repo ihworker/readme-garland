@@ -59,6 +59,7 @@ Placeholders are filled in when a README is dressed:
 
 A few rules keep the promise to the people who use it:
 
+- A browser repaints the whole picture for every change in it, so motion has to be slow and has to end. Use `steps()` or `step-end`, keep every duration and delay on one clock of at most ten ticks a second, and let it stop in the resting position after about twenty seconds. The tests check this.
 - Put all motion into `<style id="motion">`. The still version is the same file without that element, so it has to look finished on its own.
 - Nothing solid may cover the owner's picture. Falling snow or petals are fine.
 - Leave the background transparent, or make it work on both white and near-black pages.

@@ -107,26 +107,80 @@ export function alongCubic([x0, y0, x1, y1, x2, y2, x3, y3], count) {
 /** Collapse the indentation used in the generators. */
 export const tidy = (svg) => svg.replace(/\n\s*/g, "\n").replace(/\n+/g, "\n").trim() + "\n";
 
-/**
- * Falling things. Each one rests at (x, y) so the still version looks right, and the motion
- * carries it from above the frame to below it, starting from that same spot.
+/*
+ * Motion.
+ *
+ * A browser repaints a whole SVG picture whenever anything in it changes, so every change costs as
+ * much as drawing all of it again. Three rules keep a page with these pictures light:
+ *   1. All motion in a picture shares one slow clock. Between two ticks nothing changes.
+ *   2. Motion ends by itself after about twenty seconds, in the resting position.
+ *   3. The resting position is the drawing without its motion styles, which is also the still version.
  */
-export function falling(r, w, h, time, size = 10) {
-  const x = r.range(8, w - 8), y = r.range(4, h - 4), t = r.range(...time), part = (y + size) / (h + 2 * size), drift = r.range(-34, 34);
-  return {
-    x, y,
-    attrs: `class="fall" style="--a:${n(-drift * part)}px;--b:${n(-(y + size))}px;--c:${n(drift * (1 - part))}px;--d:${n(h + size - y)}px;animation-duration:${n(t)}s;animation-delay:-${n(t * part)}s"`,
+export const RUN = 20;
+
+/** The motion helpers for one look. `tick` is the time between two changes, in seconds. */
+export function clock(tick) {
+  const ticks = (seconds) => Math.max(1, Math.round(seconds / tick)), sec = (count) => n(count * tick, 1);
+
+  /**
+   * One trip from `from` to `to`, starting and ending where the thing rests. `rest` is the share of
+   * the way (0 to 1) at which it rests; returns the share that falls on a tick.
+   */
+  function trip(seconds, rest, steps = null) {
+    const all = steps ?? ticks(seconds), each = steps ? Math.max(1, Math.round(ticks(seconds) / steps)) : 1, before = Math.round(all * rest);
+    return { share: before / all, style: `animation-duration:${sec(all * each)}s;animation-timing-function:steps(${all});animation-delay:-${sec(before * each)}s;animation-iteration-count:${n(1 + before / all, 4)}` };
+  }
+
+  /**
+   * Something that swings, breathes or blinks. `frame` maps a phase (0 to 1) to a declaration; it is
+   * sampled `count` times per round. Phase 0 has to be the resting state.
+   * @returns the CSS for `.name`, plus variants that start later in the round
+   */
+  function cycle(name, seconds, count, frame, { variants = {}, run = RUN } = {}) {
+    const step = Math.max(1, Math.round(ticks(seconds) / count)), round = step * count, times = Math.max(1, Math.round(ticks(run) / round));
+    let css = `.${name}{animation:${name} ${sec(round)}s step-end ${times}}@keyframes ${name}{`, last = null;
+    for (let i = 0; i < count; i++) {
+      const f = frame(i / count);
+      if (f !== last) css += `${n((i / count) * 100, 3)}%{${f}}`;
+      last = f;
+    }
+    css += `100%{${frame(0)}}}`;
+    for (const [variant, share] of Object.entries(variants)) css += `.${variant}{animation-delay:-${sec(Math.round(count * share) * step)}s}`;
+    return css;
+  }
+
+  /** Falling things rest at (x, y), leave the frame below and come in again from above, once. */
+  function falling(r, w, h, time, size = 10) {
+    const x = r.range(8, w - 8), at = r.range(4, h - 4), t = trip(Math.min(RUN, r.range(...time)), (at + size) / (h + 2 * size)), drift = r.range(-34, 34);
+    const y = t.share * (h + 2 * size) - size;
+    return { x, y, attrs: `class="fall" style="--a:${n(-drift * t.share)}px;--b:${n(-(y + size))}px;--c:${n(drift * (1 - t.share))}px;--d:${n(h + size - y)}px;${t.style}"` };
+  }
+
+  /** The same inside a header, whose height is only known when it is dressed. Wrap in <g style="--h:{{height}}">. */
+  function fallingIn(r, w, time) {
+    const at = r.range(0.04, 0.94), t = trip(Math.min(RUN, r.range(...time)), at), drift = r.range(-30, 30);
+    return { x: r.range(10, w - 10), attrs: `class="rain" style="--y:${n(t.share, 3)};--x:${n(drift, 0)}px;${t.style}"` };
+  }
+  return { trip, cycle, falling, fallingIn };
+}
+/** A soft swing between -1 and 1 that starts in the middle. */
+export const swing = (phase) => Math.sin(phase * 2 * Math.PI);
+/** A soft dip from 0 to 1 and back. */
+export const dip = (phase) => (1 - Math.cos(phase * 2 * Math.PI)) / 2;
+/** Value at a phase, read from [phase, value] pairs. */
+export function along(points) {
+  return (phase) => {
+    const i = points.findIndex(([p]) => p > phase);
+    if (i < 0) return points.at(-1)[1];
+    if (i === 0) return points[0][1];
+    const [p0, v0] = points[i - 1], [p1, v1] = points[i];
+    return v0 + ((v1 - v0) * (phase - p0)) / (p1 - p0);
   };
 }
-export const FALL = ".fall{animation:fall linear infinite}@keyframes fall{from{transform:translate(var(--a),var(--b))}to{transform:translate(var(--c),var(--d))}}";
 
-/** The same inside a header, whose height is only known when it is dressed. Wrap in <g style="--h:{{height}}">. */
-export function fallingIn(r, w, time) {
-  const y = r.range(0.04, 0.94), t = r.range(...time), drift = r.range(-30, 30);
-  return { x: r.range(10, w - 10), attrs: `class="rain" style="--y:${n(y, 2)};--x:${n(drift, 0)}px;animation-duration:${n(t)}s;animation-delay:-${n(t * y)}s"` };
-}
-export const RAIN = ".rain{transform:translateY(calc(var(--h)*var(--y)*1px))}";
-export const RAIN_MOVES = ".rain{animation:rain linear infinite}@keyframes rain{from{transform:translate(calc(var(--x)*-.5),-14px)}to{transform:translate(calc(var(--x)*.5),calc(var(--h)*1px + 14px))}}";
+export const FALL = ".fall{animation-name:fall}@keyframes fall{from{transform:translate(var(--a),var(--b))}to{transform:translate(var(--c),var(--d))}}";
+export const RAIN = ".rain{transform:translate(calc(var(--x)*(var(--y) - .5)),calc(var(--h)*var(--y)*1px + 28px*var(--y) - 14px))}";
+export const RAIN_MOVES = ".rain{animation-name:rain}@keyframes rain{from{transform:translate(calc(var(--x)*-.5),-14px)}to{transform:translate(calc(var(--x)*.5),calc(var(--h)*1px + 14px))}}";
 
 /** Open a drawing. Motion lives in its own style element, so the still version is the file without it. */
 export const sheet = (w, h, still, motion, defs) =>
