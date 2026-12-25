@@ -6,8 +6,8 @@ import { plan, settings } from "./garland.mjs";
 import { localDir } from "./localdir.mjs";
 
 const names = ["holidays", "look", "language", "mode", "motion", "calendar", "link", "files", "date", "timezone"];
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { ...Object.fromEntries(names.map((n) => [n, { type: "string" }])), "take-down": { type: "boolean" }, "dry-run": { type: "boolean" } } });
 try {
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { ...Object.fromEntries(names.map((n) => [n, { type: "string" }])), "take-down": { type: "boolean" }, "dry-run": { type: "boolean" } } });
   const date = values.date ?? today(values.timezone);
   parse(date);
   const repo = localDir(positionals[0] ?? ".");

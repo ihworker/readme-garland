@@ -1,5 +1,15 @@
 // Reads just enough of an image to know its type, its size and whether it moves.
 
+/** The chunk that makes a PNG move stands somewhere before the first pixels. */
+const apng = (b) => {
+  for (let i = 8; i + 8 <= b.length; i += 12 + b.readUInt32BE(i)) {
+    const kind = b.toString("latin1", i + 4, i + 8);
+    if (kind === "acTL") return true;
+    if (kind === "IDAT") return false;
+  }
+  return false;
+};
+
 const jpeg = (b) => {
   for (let i = 2; i + 9 < b.length; ) {
     if (b[i] !== 0xff) return null;
@@ -33,7 +43,7 @@ const svg = (b) => {
 export function readImage(b) {
   const is = (type, size) => (size && size.width > 0 && size.height > 0 ? { moves: false, ...size, type } : null);
   if (b.length < 30) return null;
-  if (b.toString("latin1", 1, 4) === "PNG") return is("image/png", { width: b.readUInt32BE(16), height: b.readUInt32BE(20), moves: b.subarray(0, 4096).includes("acTL") });
+  if (b.toString("latin1", 1, 4) === "PNG") return is("image/png", { width: b.readUInt32BE(16), height: b.readUInt32BE(20), moves: apng(b) });
   if (b[0] === 0xff && b[1] === 0xd8) return is("image/jpeg", jpeg(b));
   if (b.toString("latin1", 0, 3) === "GIF") return is("image/gif", { width: b.readUInt16LE(6), height: b.readUInt16LE(8), moves: b.toString("latin1").split("\x21\xf9\x04").length > 2 });
   if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") return is("image/webp", webp(b));

@@ -4,10 +4,10 @@
 // holiday. Nothing depends on what earlier runs did, so a missed day or a changed setting is fine.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { dress, isDressed, toBinary, undress } from "./block.mjs";
+import { dress, isDressed, toBinary, undress, withoutCode } from "./block.mjs";
 import { holidayOn, loadHolidays, longestQuiet, nextChange, rulesFor } from "./calendar.mjs";
 import { Leave } from "./errors.mjs";
-import { dressHeader, hasDressedHeader, repoPath, undressHeader } from "./header.mjs";
+import { dressHeader, hasDressedHeader, pictureInside, repoPath, undressHeader, wornHeader } from "./header.mjs";
 import { isMainReadme, linkedReadmes, loadLanguages, matchLanguage, tagOf } from "./languages.mjs";
 import { FOLDER, loadLooks, lookFor, stripHtml, strips } from "./looks.mjs";
 
@@ -18,6 +18,10 @@ export const LOOKS = loadLooks(path.join(ROOT, "themes"), path.join(ROOT, "lette
 
 const ASSETS = `.github/${FOLDER}`;
 const MANIFEST = `${ASSETS}/manifest.json`;
+
+const MARKDOWN = /\.(?:md|markdown)$/i;
+/** A path inside the repository, or null when it leads out of it. */
+const within = (file) => { const clean = path.posix.normalize(String(file)).replace(/^\/+/, ""); return clean.startsWith("..") ? null : clean; };
 
 const words = (value) => String(value ?? "").split(/[\s,]+/).filter(Boolean);
 const choice = (name, value, allowed) => {
@@ -35,13 +39,17 @@ export function settings(input = {}) {
   look.forEach((l) => choice("look", l, wide.map((x) => x.id)));
   const language = input.language && input.language !== "auto" ? matchLanguage(input.language, LANGUAGES) : null;
   if (input.language && input.language !== "auto" && !language) throw new Error(`language: "${input.language}" is not one of auto, ${Object.keys(LANGUAGES).join(", ")}.`);
+  const files = words(input.files).map((f) => {
+    if (!within(f)) throw new Error(`files: "${f}" is outside of this repository.`);
+    if (!MARKDOWN.test(f)) throw new Error(`files: "${f}" is not a Markdown file (.md or .markdown), and only those can be dressed.`);
+    return within(f);
+  });
   return {
-    holidays: [...new Set(holidays)], look, language,
+    holidays: [...new Set(holidays)], look, language, files,
     mode: choice("mode", input.mode || "strips", ["strips", "header"]),
     motion: choice("motion", input.motion || "auto", ["auto", "off"]),
     calendar: choice("calendar", input.calendar || "auto", ["auto", "western", "orthodox"]),
     link: choice("link", String(input.link || "true"), ["true", "false"]) === "true",
-    files: words(input.files),
   };
 }
 
@@ -68,7 +76,7 @@ async function targets(repo, options) {
   const found = new Map(), notes = [];
   const add = (file, extra = {}) => found.has(file) || found.set(file, { file, ...extra });
   if (options.files.length) {
-    for (const f of options.files) add(path.posix.normalize(f), { named: true });
+    for (const f of options.files) add(f, { named: true });
     return { list: [...found.values()], notes };
   }
   const main = await mainReadme(repo);
@@ -83,15 +91,37 @@ async function targets(repo, options) {
   return { list: [...found.values()], notes };
 }
 
-async function dressOne(file, clean, { repo, options, holiday, language, base }) {
+/**
+ * What the last run left behind. The list is only a file in the repository: anybody can edit it or
+ * leave a merge conflict in it. So only our own kind of names count, and when it cannot be read,
+ * the folder itself says which pictures are ours.
+ */
+async function lastRun(repo) {
+  const bytes = await repo.read(MANIFEST);
+  if (!bytes) return { readmes: [], files: [], listed: false };
+  const names = (list) => (Array.isArray(list) ? list.filter((x) => typeof x === "string") : []);
+  try {
+    const { readmes, files } = JSON.parse(bytes.toString("utf8"));
+    return { readmes: names(readmes).filter((f) => MARKDOWN.test(f) && within(f) === f), files: names(files).filter((f) => /^[a-z0-9-]+\.svg$/.test(f)), listed: true };
+  } catch {
+    const ours = new RegExp(`^(?:header-)?(?:${Object.keys(HOLIDAYS).join("|")})-[a-z0-9-]*(?:light|dark)(?:-calm)?\\.svg$`);
+    return { readmes: [], files: (await repo.list(ASSETS)).filter((e) => e.type === "file" && ours.test(e.name)).map((e) => e.name), listed: true };
+  }
+}
+
+async function dressOne(file, now, clean, { repo, options, holiday, language, base }) {
   const look = lookFor(holiday.id, options.look, LOOKS), still = options.motion === "off";
   const year = +holiday.day.slice(0, 4);
   if (options.mode === "header") {
     const load = async (url) => {
       const inside = repoPath(url, file);
-      if (inside === null) return repo.fetch(url);
+      if (inside === null) {
+        // Some outside pictures are drawn anew on every visit. The copy we took stays for the whole holiday.
+        const worn = wornHeader(now, url, holiday.id), copy = worn && (await repo.read(`${ASSETS}/${worn}`));
+        return (copy && pictureInside(copy.toString("latin1"))) || repo.fetch(url);
+      }
       const bytes = inside.startsWith("..") ? null : await repo.read(inside);
-      if (!bytes) throw new Error("there is no such file");
+      if (!bytes) throw new Leave("there is no such file");
       return bytes;
     };
     return dressHeader(clean, { look, holiday: holiday.id, year, still, base, load });
@@ -100,11 +130,14 @@ async function dressOne(file, clean, { repo, options, holiday, language, base })
   return {
     text: dress(clean, {
       top: toBinary(stripHtml({ ...shared, part: "top", alt: language.greetings[holiday.id].replaceAll("\u200b", "") })),
-      bottom: toBinary(stripHtml({ ...shared, part: "bottom", alt: "" })),
+      bottom: toBinary(stripHtml({ ...shared, part: "bottom", alt: options.link ? "README garland" : "" })),
     }),
     files: strips({ look, holiday: holiday.id, language: language.id, year, still }),
   };
 }
+
+/** Those of our pictures that a file shows. Examples in code do not count. */
+const pointsTo = (text, files) => (files.length ? [...new Set([...withoutCode(text).matchAll(/readme-garland\/([a-z0-9-]+\.svg)/g)].map((m) => m[1]))].filter((name) => files.includes(name)) : []);
 
 /**
  * @param repo what to read from: list(dir), read(path), fetch(url)
@@ -114,8 +147,8 @@ async function dressOne(file, clean, { repo, options, holiday, language, base })
  */
 export async function plan(repo, options, date, verify = async () => null) {
   const { list, notes: report } = await targets(repo, options);
-  const old = JSON.parse((await repo.read(MANIFEST))?.toString("utf8") ?? "{}");
-  for (const f of old.readmes ?? []) if (!list.some((t) => t.file === f)) list.push({ file: f, retired: true });
+  const old = await lastRun(repo);
+  for (const f of old.readmes) if (!list.some((t) => t.file === f)) list.push({ file: f, retired: true });
   const changes = new Map(), assets = {}, dressed = [], kept = new Set();
   let holidayToday = null;
 
@@ -132,18 +165,20 @@ export async function plan(repo, options, date, verify = async () => null) {
       continue;
     }
     const now = bytes.toString("latin1");
-    const language = options.language ?? matchLanguage(tagOf(file) ?? "en", LANGUAGES) ?? LANGUAGES.en;
+    // The file name knows best. The setting is for files that do not say, like a README.md in Chinese.
+    const language = matchLanguage(tagOf(file) ?? "", LANGUAGES) ?? options.language ?? LANGUAGES.en;
     const holiday = date && !target.retired ? holidayOn(date, rules(options, language)) : null;
     if (target.main || !holidayToday) holidayToday = holiday ?? holidayToday;
     const wore = isDressed(now) || hasDressedHeader(now);
-    let clean, next, status, why;
+    let clean, next, status, why, stuck = false;
     try {
-      clean = undress(undressHeader(now));
-      next = clean;
+      const bare = undress(undressHeader(now));
+      if (pointsTo(bare, old.files).length) throw new Leave("it still shows holiday pictures, but the readme-garland marks around them are gone; delete those pictures from the file by hand and the next run will carry on");
+      next = clean = bare;
       status = wore ? "undressed" : "nothing to do";
       if (holiday) {
         const base = path.posix.relative(path.posix.dirname(file), ASSETS) + "/";
-        const result = await dressOne(file, clean, { repo, options, holiday, language, base });
+        const result = await dressOne(file, now, clean, { repo, options, holiday, language, base });
         if (undress(undressHeader(result.text)) !== clean) throw new Leave("taking the decoration down again did not give the same bytes in a dry run");
         const doubt = result.text === now ? null : await verify(clean, result.text, file);
         if (doubt) throw new Leave(doubt);
@@ -157,11 +192,12 @@ export async function plan(repo, options, date, verify = async () => null) {
       if (!(error instanceof Leave)) throw error;
       next = error.later ? now : clean ?? now;
       [status, why] = ["left alone", error.message];
+      stuck = clean === undefined && !holiday; // decorations that should be down and cannot be taken down
     }
     // Pictures a file still points to must stay, whatever the reason it was left alone.
-    if (status === "left alone") for (const [, name] of next.matchAll(/readme-garland\/([a-z0-9-]+\.svg)/g)) if (old.files?.includes(name)) { kept.add(name); if (!dressed.includes(file)) dressed.push(file); }
+    if (status === "left alone") for (const name of pointsTo(next, old.files)) { kept.add(name); if (!dressed.includes(file)) dressed.push(file); }
     if (next !== now) changes.set(file, Buffer.from(next, "latin1"));
-    report.push({ file, status, why });
+    report.push({ file, status, why, ...(stuck && { stuck }) });
   }
 
   const files = [...new Set([...Object.keys(assets), ...kept])].sort();
@@ -170,7 +206,7 @@ export async function plan(repo, options, date, verify = async () => null) {
     const after = Buffer.from(svg, "utf8");
     if (!(await repo.same(`${ASSETS}/${name}`, after))) changes.set(`${ASSETS}/${name}`, after);
   }
-  for (const name of [...(old.files ?? []), ...(old.files ? ["manifest.json"] : [])]) if (!(name in assets) && !kept.has(name)) changes.set(`${ASSETS}/${name}`, null);
+  for (const name of [...old.files, ...(old.listed ? ["manifest.json"] : [])]) if (!(name in assets) && !kept.has(name)) changes.set(`${ASSETS}/${name}`, null);
   return { changes, report, holiday: holidayToday };
 }
 

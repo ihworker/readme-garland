@@ -7,9 +7,11 @@ import { Leave } from "./errors.mjs";
 const blobId = (bytes) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 
 export class ApiError extends Error {
-  constructor(status, message, where) {
+  constructor(status, message, where, limited = false) {
     super(`GitHub answered ${status} to ${where}: ${message}`);
     this.status = status;
+    this.where = where;
+    this.limited = limited;
     this.reason = message;
   }
 }
@@ -26,7 +28,7 @@ export function github({ token, repository, branch, api = "https://api.github.co
         });
       } catch (error) {
         if (attempt < 4) { await new Promise((r) => setTimeout(r, attempt * 2000)); continue; }
-        throw error;
+        throw new Error(`GitHub could not be reached (${error.cause?.code ?? error.message}), so nothing was changed. The next run tries again.`);
       }
       const limited = answer.status === 429 || (answer.status === 403 && (answer.headers.get("retry-after") || answer.headers.get("x-ratelimit-remaining") === "0"));
       if (limited && attempt < 6) {
@@ -39,7 +41,7 @@ export function github({ token, repository, branch, api = "https://api.github.co
       if (answer.ok) return accept.includes("json") && !route.startsWith("/markdown") ? JSON.parse(text || "{}") : text;
       let message = text;
       try { message = JSON.parse(text).message ?? text; } catch {}
-      throw new ApiError(answer.status, message, `${method} ${route.split("?")[0]}`);
+      throw new ApiError(answer.status, message, `${method} ${route.split("?")[0]}`, Boolean(limited));
     }
   }
   const git = `/repos/${repository}/git`;
@@ -109,7 +111,8 @@ export function github({ token, repository, branch, api = "https://api.github.co
         const mode = old?.mode === "100755" ? "100755" : "100644";
         if (old?.sha === blobId(bytes)) continue;
         // Our own pictures are plain ASCII and can travel inside the tree: one request for all of them.
-        if (/\.(?:svg|json)$/.test(p) && !bytes.some((c) => c > 126)) { items.push({ path: p, mode, type: "blob", content: bytes.toString("latin1") }); continue; }
+        // A dressed header carries the owner's picture and can be large, so it goes by itself.
+        if (bytes.length < 200000 && /\.(?:svg|json)$/.test(p) && !bytes.some((c) => c > 126)) { items.push({ path: p, mode, type: "blob", content: bytes.toString("latin1") }); continue; }
         const sha = (await call("POST", `${git}/blobs`, { content: bytes.toString("base64"), encoding: "base64" })).sha;
         items.push({ path: p, mode, type: "blob", sha });
       }
@@ -141,7 +144,9 @@ export function normalise(html) {
 /** Turn a refusal into something the owner can act on. */
 export function explain(error, { branch }) {
   if (!(error instanceof ApiError)) return error;
-  const { status, reason } = error;
+  const { status, reason, where, limited } = error;
+  if (limited || status === 429) return new Leave(`GitHub asks to slow down, so nothing was changed. The next run tries again. (GitHub said: ${reason})`);
+  if (status === 404 && /^GET .*\/git\/ref\/heads\//.test(where ?? "")) return new Leave(`there is no branch "${branch}" that this workflow can read, so nothing was changed. Check the setting "branch". (GitHub said: ${reason})`);
   if (/protected branch|rule violations|cannot update this protected ref|required status|pull request/i.test(reason))
     return new Leave(`the branch "${branch}" is protected and does not accept direct commits, so nothing was changed. Allow GitHub Actions to bypass the rule, or use the one-line version from the readme-garland README: it needs no commits at all. (GitHub said: ${reason})`);
   if (status === 403 || status === 404)

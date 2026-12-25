@@ -15,13 +15,13 @@ inputs:
     description: "strips: a strip above and below the README. header: decorate your own header picture."
     default: strips
   language:
-    description: "auto reads it from the file name (README.de.md). Or name one: de, ru, zh-CN."
+    description: "Language of a README whose name does not say it: de, ru, zh-CN. README.de.md is always German. auto means English."
     default: auto
   calendar:
     description: "auto follows the language. western: Christmas on December 25. orthodox: on January 7."
     default: auto
   timezone:
-    description: "Your time zone, for example Europe/Berlin."
+    description: "Your time zone, for example Europe/Berlin. It decides which day it is; when the run starts is up to the cron line, in UTC."
     default: UTC
   motion:
     description: "auto: gentle motion, still pictures for readers who prefer that. off: always still."
@@ -30,7 +30,7 @@ inputs:
     description: "Whether a click on a strip opens the readme-garland page."
     default: "true"
   files:
-    description: "Only dress these files. By default: the main README and its translations."
+    description: "Only dress these Markdown files. By default: the main README and its translations."
     default: ""
   date:
     description: "Pretend today is this day (YYYY-MM-DD). For trying things out."

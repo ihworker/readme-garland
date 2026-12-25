@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { Leave } from "./errors.mjs";
 import { readImage } from "./image.mjs";
-import { inspect, lineEnding } from "./block.mjs";
+import { blank, inspect, lineEnding, withoutCode } from "./block.mjs";
 import { FOLDER, dressPicture } from "./looks.mjs";
 
 const LIMIT = 1024 * 1024; // it ends up in up to four files, so this is already several megabytes for the repository
@@ -18,19 +18,46 @@ const reduced = "(prefers-reduced-motion: reduce)", dark = "(prefers-color-schem
 const encode = (s) => s.replace(/[^A-Za-z0-9_.~\/:-]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`);
 const decode = (s) => s.replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 
-const SOURCE = `<source media="[^"]*" srcset="[^"]*${FOLDER}/header-[^"]*">`;
-const OPEN_RE = new RegExp(`<picture>(?:\\r?\\n)?${MARK}(?:${SOURCE})*`, "g");
-const QUIET_RE = new RegExp(`${QUIET}${SOURCE}`, "g");
-const WAS_RE = new RegExp(`[^\\s"'()<>,]*${FOLDER}/header-[a-z0-9-]+\\.svg#was=([A-Za-z0-9_.~%/:-]*)`, "g");
+// Our own file names, so that a link to something similar is never taken for one.
+const NAME = `${FOLDER}/header-[a-z-]+-[0-9a-f]{10}-(?:light|dark)(?:-calm)?\\.svg`;
+const SOURCE = `<source media="[^"]*" srcset="[^"]*${NAME}"\\s*/?>`;
+const OURS_RE = new RegExp(`(?<open><picture>\\s*${MARK}(?:\\s*${SOURCE})*)|(?<close></picture>\\s*<!-- readme-garland:/header -->)|${QUIET}\\s*${SOURCE}|${NAME}#was=(?<was>[A-Za-z0-9_.~%/:-]*)`, "g");
+const LEFT_RE = new RegExp(`<!-- readme-garland:(?:/?header|quiet) -->|${NAME}`);
 
-export const hasDressedHeader = (text) => text.includes(`${FOLDER}/header-`) || text.includes(MARK);
+export const hasDressedHeader = (text) => LEFT_RE.test(text) && LEFT_RE.test(withoutCode(text));
 
-/** Put the original addresses back and drop the tags that were added around them. */
-export const undressHeader = (text) => text.replace(OPEN_RE, "").replaceAll(CLOSE, "").replace(QUIET_RE, "").replace(WAS_RE, (_, was) => decode(was));
+/**
+ * Put the original addresses back and drop the tags that were added around them.
+ * Throws Leave when somebody changed our tags so that a part of them would stay behind.
+ */
+export function undressHeader(text) {
+  if (!hasDressedHeader(text)) return text;
+  const plain = withoutCode(text);
+  let out = "", at = 0, open = 0;
+  for (const m of text.matchAll(OURS_RE)) {
+    if (plain.slice(m.index, m.index + m[0].length) !== m[0]) continue;
+    let from = m.index;
+    // The folder in front of our file name may have been written in any way: go back to where the address starts.
+    if (m.groups.was !== undefined) while (from > at && !/[\s"'()<>,]/.test(text[from - 1])) from--;
+    out += text.slice(at, from) + decode(m.groups.was ?? "");
+    at = m.index + m[0].length;
+    open += m.groups.open ? 1 : m.groups.close ? -1 : 0;
+  }
+  out += text.slice(at);
+  if (open || hasDressedHeader(out)) throw new Leave("the readme-garland tags around the header picture are damaged. Put your own picture back by hand (its address stands after #was=), delete the rest of those tags, and the next run will carry on");
+  return out;
+}
+
+/** The dressed copy of a picture that a README shows right now, or null. */
+export function wornHeader(text, url, holiday) {
+  for (const [, name, was] of text.matchAll(new RegExp(`${FOLDER}/(header-${holiday}-[0-9a-f]{10}-(?:light|dark)\\.svg)#was=([A-Za-z0-9_.~%/:-]*)`, "g"))) if (address(decode(was)) === url) return name;
+  return null;
+}
+/** The owner's picture out of its dressed copy. */
+export const pictureInside = (svg) => { const m = /"data:image\/[a-z+]+;base64,([A-Za-z0-9+/=]+)"/.exec(svg); return m && Buffer.from(m[1], "base64"); };
 
 /** Blank out code and comments, keeping every offset. */
-const mask = (text) =>
-  text.replace(/<!--[\s\S]*?-->|^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[^\n]*$|(`+)[^`\n][^\n]*?\2/gm, (m) => m.replace(/[^\n]/g, " "));
+const mask = (text) => withoutCode(text).replace(/<!--[\s\S]*?-->/g, blank);
 
 const attr = (tag, name) => {
   const m = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, "i").exec(tag);
@@ -87,7 +114,8 @@ function shownWidth(img, image) {
   return Math.min(COLUMN, image.width);
 }
 
-const unescape = (url) => url.replace(/&amp;/g, "&");
+/** An address as the README means it: bytes read as UTF-8, entities resolved. */
+const address = (url) => Buffer.from(url, "latin1").toString("utf8").replace(/&amp;/g, "&");
 
 /**
  * Dress the header: the first large picture near the top. `load(url)` returns the bytes of a
@@ -102,7 +130,7 @@ export async function dressHeader(text, options) {
     try {
       return await dressOne(text, found, options);
     } catch (error) {
-      if (!(error instanceof Leave)) throw error;
+      if (!(error instanceof Leave) || error.later) throw error;
       first ??= error;
     }
   }
@@ -119,7 +147,10 @@ async function dressOne(text, found, { look, holiday, year, still, base, load })
   const files = {}, edits = [];
   for (const u of found.urls) {
     if (u.set && /[\s,]/.test(u.url.trim())) throw no("comes in several sizes at once (srcset)");
-    const bytes = await load(unescape(u.url)).catch((e) => { throw no(`could not be read (${e.message})`); });
+    const bytes = await load(address(u.url)).catch((e) => {
+      if (e instanceof Leave && !e.later) throw no(`could not be read (${e.message})`);
+      throw new Leave(`the picture near the top (${name}) could not be read right now (${e.message}); the next run tries again`, true);
+    });
     if (bytes.toString("latin1", 0, 40).startsWith("version https://git-lfs")) throw no("is stored in Git LFS");
     const image = readImage(bytes);
     if (!image) throw no("is not a PNG, JPEG, WebP, GIF or SVG file");
@@ -156,6 +187,7 @@ const ownLine = (text, { start, end, kind }) => kind === "img" && /(?:^|\n) {0,3
 /** Turn an address from a README into a path in the repository, or null for a web address. */
 export function repoPath(url, file) {
   if (/^[a-z][a-z+.-]*:|^\/\//i.test(url)) return null;
-  const clean = decodeURIComponent(url.replace(/[?#].*$/, ""));
+  let clean = url.replace(/[?#].*$/, "");
+  try { clean = decodeURIComponent(clean); } catch {} // a "%" that is part of the name
   return clean.startsWith("/") ? path.posix.normalize(clean.slice(1)) : path.posix.normalize(path.posix.join(path.posix.dirname(file), clean));
 }

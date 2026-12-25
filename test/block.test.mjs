@@ -100,3 +100,35 @@ test("a picture the owner puts between the marks is kept", () => {
   const dressed = dress("# Title\n", strips).replace("<!-- readme-garland:/top -->", '<img src="mine.png">\n<!-- readme-garland:/top -->');
   assert.match(undress(dressed), /^<img src="mine\.png">\s+# Title\n$/);
 });
+
+test("our marks quoted in code are somebody's example and stay", () => {
+  const strip = dress("# A\n", strips);
+  for (const text of ["# Docs\n\n```html\n" + strip + "```\n", "# Docs\n\n~~~\n" + strip + "~~~\n\nend", "It ends with `<!-- readme-garland:/top -->`, always.\n", "# Docs\n\n    <!-- readme-garland:/top -->\n"]) {
+    assert.equal(isDressed(text), false, text);
+    assert.equal(undress(text), text);
+    const dressed = dress(text, strips);
+    assert.ok(isDressed(dressed));
+    assert.equal(undress(dressed), text);
+  }
+});
+
+test("a code block the owner forgets to close does not hide our marks", () => {
+  const dressed = dress("# A\n\ntext\n", strips).replace("text\n", "text\n\n```js\nlet a\n");
+  assert.equal(undress(dressed), "# A\n\ntext\n\n```js\nlet a\n");
+});
+
+test("the top strip never slips into the middle", () => {
+  for (const text of ["<!-- lint off --> <h1>Title</h1>\n\n## Usage\n\n<!-- toc -->\n\ntext\n", "---\n\n# Title\n\ntext\n\n---\n\nmore\n", "---\nJust a sentence.\n---\n"]) assert.equal(topOffset(text), 0, text);
+  for (const front of ["---\ntitle: A\ntags:\n  - b\n- c\n# note\n\n\"x y\": z\n---\n", "<!-- a -->\n<!-- b\nc -->\n", "<!-->\n"]) assert.equal(topOffset(`${front}# T\n`), front.length, front);
+});
+
+test("what the owner writes between the marks keeps every byte", () => {
+  const strip = '<p align="center"><img src="x/readme-garland/a.svg"></p>', mine = Buffer.from('<p align="center">Voil\u00e0</p>\nVoil\u00e0').toString("latin1");
+  const dressed = dress("# A\n", { top: strip, bottom: strip }).replace(strip, `${strip}\n${mine}`);
+  assert.ok(undress(dressed).startsWith(`${mine}\n`), JSON.stringify(undress(dressed)));
+});
+
+test("a mark mentioned in the text does not get in the way of the real one", () => {
+  const text = "# A\n\nThe strip ends with <!-- readme-garland:/top --> as you see.\n", dressed = dress("# A\n\n", strips).replace("# A\n\n", text);
+  assert.equal(undress(dressed), `${text}`);
+});
