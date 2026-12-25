@@ -116,7 +116,7 @@ export async function plan(repo, options, date, verify = async () => null) {
   const { list, notes: report } = await targets(repo, options);
   const old = JSON.parse((await repo.read(MANIFEST))?.toString("utf8") ?? "{}");
   for (const f of old.readmes ?? []) if (!list.some((t) => t.file === f)) list.push({ file: f, retired: true });
-  const changes = new Map(), assets = {}, dressed = [];
+  const changes = new Map(), assets = {}, dressed = [], kept = new Set();
   let holidayToday = null;
 
   for (const target of list) {
@@ -155,20 +155,22 @@ export async function plan(repo, options, date, verify = async () => null) {
       }
     } catch (error) {
       if (!(error instanceof Leave)) throw error;
-      next = clean ?? now;
+      next = error.later ? now : clean ?? now;
       [status, why] = ["left alone", error.message];
     }
+    // Pictures a file still points to must stay, whatever the reason it was left alone.
+    if (status === "left alone") for (const [, name] of next.matchAll(/readme-garland\/([a-z0-9-]+\.svg)/g)) if (old.files?.includes(name)) { kept.add(name); if (!dressed.includes(file)) dressed.push(file); }
     if (next !== now) changes.set(file, Buffer.from(next, "latin1"));
     report.push({ file, status, why });
   }
 
-  const files = Object.keys(assets).sort();
+  const files = [...new Set([...Object.keys(assets), ...kept])].sort();
   if (files.length) assets["manifest.json"] = `${JSON.stringify({ about: "Holiday pictures from readme-garland. They go away after the holiday.", readmes: dressed, files }, null, 2)}\n`;
   for (const [name, svg] of Object.entries(assets)) {
     const after = Buffer.from(svg, "utf8");
     if (!(await repo.same(`${ASSETS}/${name}`, after))) changes.set(`${ASSETS}/${name}`, after);
   }
-  for (const name of [...(old.files ?? []), ...(old.files ? ["manifest.json"] : [])]) if (!(name in assets)) changes.set(`${ASSETS}/${name}`, null);
+  for (const name of [...(old.files ?? []), ...(old.files ? ["manifest.json"] : [])]) if (!(name in assets) && !kept.has(name)) changes.set(`${ASSETS}/${name}`, null);
   return { changes, report, holiday: holidayToday };
 }
 

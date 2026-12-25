@@ -95,3 +95,8 @@ test("an editor that converts the line endings during the holiday changes nothin
   const dressed = dress("# Title\n\nText\n", strips).replaceAll("\n", "\r\n");
   assert.equal(undress(dressed), "# Title\r\n\r\nText\r\n");
 });
+
+test("a picture the owner puts between the marks is kept", () => {
+  const dressed = dress("# Title\n", strips).replace("<!-- readme-garland:/top -->", '<img src="mine.png">\n<!-- readme-garland:/top -->');
+  assert.match(undress(dressed), /^<img src="mine\.png">\s+# Title\n$/);
+});

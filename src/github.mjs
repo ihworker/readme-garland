@@ -95,7 +95,7 @@ export function github({ token, repository, branch, api = "https://api.github.co
         console.log(`Rendered differently from here on.\n  before: ${before.slice(Math.max(0, i - 60), i + 160)}\n  after:  ${after.slice(Math.max(0, i - 60), i + 160)}`);
         return "GitHub would show the rest of the file differently with a strip around it";
       } catch (error) {
-        if (error instanceof ApiError) return `GitHub could not preview it right now (${error.status}); the next run tries again`;
+        if (error instanceof ApiError) throw new Leave(`GitHub could not preview it right now (${error.status}); the next run tries again`, true);
         throw error;
       }
     },

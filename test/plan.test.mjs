@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, existsSync, symlinkS
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { Leave } from "../src/errors.mjs";
 import { plan, settings } from "../src/garland.mjs";
 import { localDir } from "../src/localdir.mjs";
 
@@ -154,4 +155,29 @@ test("motion: off leaves no animation anywhere", async () => {
   const dir = path.join(r.root, ".github/readme-garland");
   for (const f of readdirSync(dir)) assert.ok(!/@keyframes|animation:/.test(readFileSync(path.join(dir, f), "utf8")), f);
   assert.ok(!r.read("README.md").includes("reduced-motion"));
+});
+
+test("a mark deleted by accident: the pictures stay as long as the file points to them", async () => {
+  const r = repo({ "README.md": "# A\n", "README.de.md": "# A\n" });
+  await r.run("2026-12-20");
+  const broken = r.read("README.md").replace("<!-- readme-garland:/top -->", "");
+  writeFileSync(path.join(r.root, "README.md"), broken, "latin1");
+  const { of } = await r.run("2027-03-01");
+  assert.match(of("README.md").why, /damaged/);
+  assert.equal(r.read("README.md"), broken);
+  assert.equal(r.read("README.de.md"), "# A\n");
+  for (const [, name] of broken.matchAll(/readme-garland\/([a-z0-9-]+\.svg)/g)) assert.ok(existsSync(path.join(r.root, ".github/readme-garland", name)), name);
+  assert.ok(!existsSync(path.join(r.root, ".github/readme-garland/christmas-top-de-light.svg")));
+  writeFileSync(path.join(r.root, "README.md"), "# A\n");
+  await r.run("2027-03-02");
+  assert.ok(!existsSync(path.join(r.root, ".github")), "once the file is repaired, the rest goes too");
+});
+
+test("trouble for one day changes nothing", async () => {
+  const r = repo({ "README.md": "# A\n" });
+  await r.run("2026-12-20");
+  const before = r.snapshot(), { changes, report } = await plan(localDir(r.root), settings(), "2026-12-30", async () => { throw new Leave("GitHub could not preview it right now (503); the next run tries again", true); });
+  assert.equal(changes.size, 0);
+  assert.equal(report[0].status, "left alone");
+  assert.deepEqual(r.snapshot(), before);
 });

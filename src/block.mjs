@@ -98,7 +98,7 @@ export const isDressed = (text) => text.includes("<!-- readme-garland:top ") || 
 /** What somebody wrote between our marks, if anything. */
 function strangers(inside) {
   return inside
-    .replace(/<\/?(?:p|a|picture|source|img)\b[^>]*>/gi, "")
+    .replace(/<(?:source|img|a)\b[^>]*readme-garland[^>]*>|<\/?(?:p|picture)(?: align="center")?>|<\/a>/gi, "")
     .trim();
 }
 
