@@ -93,7 +93,7 @@ async function dressOne(file, clean, { repo, options, holiday, language, base })
       if (!bytes) throw new Error("there is no such file");
       return bytes;
     };
-    return dressHeader(clean, { look, holiday: holiday.id, still, base, load });
+    return dressHeader(clean, { look, holiday: holiday.id, year, still, base, load });
   }
   const shared = { holiday: holiday.id, language: language.id, still, base, link: options.link };
   return {

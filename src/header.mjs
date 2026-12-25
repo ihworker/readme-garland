@@ -90,15 +90,28 @@ function shownWidth(img, image) {
 const unescape = (url) => url.replace(/&amp;/g, "&");
 
 /**
- * Dress the header. `load(url)` returns the bytes of a picture named in the README.
+ * Dress the header: the first large picture near the top. `load(url)` returns the bytes of a
+ * picture named in the README.
  * @returns {Promise<{text: string, files: Record<string, string>}>}
  */
-export async function dressHeader(text, { look, holiday, still, base, load }) {
+export async function dressHeader(text, options) {
   inspect(text);
-  const found = pictures(text).find((p) => !BADGE.test(p.urls.at(-1).url));
-  if (!found) throw new Leave("there is no header picture near the top. Use mode: strips instead");
-  const name = found.urls.at(-1).url.length > 80 ? `${found.urls.at(-1).url.slice(0, 77)}...` : found.urls.at(-1).url;
-  const no = (why) => new Leave(`the first picture (${name}) ${why}. Use mode: strips instead`);
+  let first = null;
+  for (const found of pictures(text)) {
+    if (BADGE.test(found.urls.at(-1).url)) continue;
+    try {
+      return await dressOne(text, found, options);
+    } catch (error) {
+      if (!(error instanceof Leave)) throw error;
+      first ??= error;
+    }
+  }
+  throw first ?? new Leave("there is no header picture near the top. Use mode: strips instead");
+}
+
+async function dressOne(text, found, { look, holiday, year, still, base, load }) {
+  const url = found.urls.at(-1).url, name = url.length > 80 ? `${url.slice(0, 77)}...` : url;
+  const no = (why) => new Leave(`the picture near the top (${name}) ${why}. Use mode: strips instead`);
   if (found.shared) throw no("is used more than once in this file");
   if (attr(found.img, "align")?.value.match(/^(?:left|right)$/i)) throw no("sits beside the text, not above it");
   if (attr(found.img, "height")) throw no("has a fixed height, so there is no room for a garland");
@@ -115,7 +128,7 @@ export async function dressHeader(text, { look, holiday, still, base, load }) {
     if (shown < 300) throw no(`is only ${Math.round(shown)} pixels wide on the page`);
     if (image.width / image.height < 0.8 || image.width / image.height > 9) throw no("has a shape that leaves no room for a garland");
     const make = (theme, quiet) => {
-      const svg = dressPicture({ look, holiday, theme, still: quiet, image, bytes, shown });
+      const svg = dressPicture({ look, holiday, theme, still: quiet, image, bytes, shown, year });
       const file = `header-${holiday}-${createHash("sha256").update(svg).digest("hex").slice(0, 10)}-${theme}${quiet && !still ? "-calm" : ""}.svg`;
       files[file] = svg;
       return base + file;

@@ -36,13 +36,14 @@ function lettering(look, holiday, language, narrow, year) {
   const file = path.join(look.letters, `${language}.json`);
   const words = existsSync(file) ? JSON.parse(text(file)) : JSON.parse(text(path.join(look.letters, "en.json")));
   const own = words[holiday]?.[narrow ? "narrow" : "wide"] ?? {};
-  const digits = path.join(look.letters, "digits.json");
-  const out = { ...own };
-  if (existsSync(digits)) {
-    const set = JSON.parse(text(digits))[narrow ? "narrow" : "wide"];
-    String(year).split("").forEach((d, i) => { out[`digit${i + 1}`] = set[d]; });
-  }
-  return out;
+  return { ...own, ...digits(look, narrow, year) };
+}
+
+function digits(look, narrow, year) {
+  const file = path.join(look.letters, "digits.json");
+  if (!existsSync(file)) return {};
+  const set = JSON.parse(text(file))[narrow ? "narrow" : "wide"];
+  return Object.fromEntries([...String(year)].map((d, i) => [`digit${i + 1}`, set[d]]));
 }
 
 /** The strips for one README as { file name: svg }. */
@@ -83,13 +84,13 @@ export function stripHtml({ part, holiday, language, base, alt, still, link }) {
 }
 
 /** The owner's picture with the look around it. `shown` is how wide it appears on the page, in pixels. */
-export function dressPicture({ look, holiday, theme, still, image, bytes, shown }) {
+export function dressPicture({ look, holiday, theme, still, image, bytes, shown, year }) {
   const narrow = shown < 560, width = narrow ? 440 : 880;
   const { above, below } = look.header[narrow ? "narrow" : "wide"];
   const h = Math.round((image.height / image.width) * width);
   const svg = fill(text(path.join(look.dir, holiday, `header-${size(narrow)}${theme}.svg`)), {
     picture: `data:${image.type};base64,${bytes.toString("base64")}`,
-    height: h, foot: above + h, total: above + h + below,
+    height: h, total: above + h + below, ...digits(look, narrow, year),
   });
   return still ? calm(svg) : svg;
 }

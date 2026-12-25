@@ -1,0 +1,29 @@
+# Dresses and undresses the READMEs of well-known projects on every change to the core, and asks
+# GitHub's own renderer whether the rest of each page stays the same. Read-only: nothing is sent
+# to those projects.
+name: Check READMEs
+
+on:
+  push:
+    paths: ["src/**", "scripts/check-readmes.mjs", "test/readmes.json", ".github/workflows/check-readmes.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-readmes
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.repository.fork == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node scripts/check-readmes.mjs --github --report report.md; code=$?; cat report.md | tee -a "$GITHUB_STEP_SUMMARY"; exit $code
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
